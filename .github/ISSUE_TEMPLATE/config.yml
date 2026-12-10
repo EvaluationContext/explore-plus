@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://evaluationcontext.com/explore-plus/
+    about: How to install, use and contribute to Explore+
+  - name: Report a security problem
+    url: https://github.com/EvaluationContext/explore-plus/security/advisories/new
+    about: Privately, not as an issue

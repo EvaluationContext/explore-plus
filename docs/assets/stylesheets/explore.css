@@ -1,0 +1,139 @@
+/* Every page: the few theme touches that make the docs match the home page
+   (docs/assets/home/home.css). The greens are the same values as there, and
+   come from the app's own --xp-brand in src/styles/tokens.css.
+   Layout, sidebars, admonitions and code blocks stay the theme's own.
+
+   Portions copyright (c) 2026 Zure, used under the MIT licence.
+
+   The palette sets link colours per primary colour, on the same two
+   attributes used here; this file loads after it, so these win. */
+
+[data-md-color-scheme="default"][data-md-color-primary] {
+  --md-typeset-a-color: #117865;
+  --md-accent-fg-color: #117865;
+  --md-accent-fg-color--transparent: rgba(17, 120, 101, .10);
+}
+
+/* Links and the contents list take a quieter green than the accent: the
+   bright one is for highlights (the sidebar's current page), not running text. */
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-typeset-a-color: #4cb8a3;
+  --md-accent-fg-color: #5fd4bd;
+  --md-accent-fg-color--transparent: rgba(95, 212, 189, .12);
+}
+
+/* The sidebar's current page keeps the accent; the theme would otherwise
+   give it the link colour. */
+.md-nav--primary .md-nav__link--active {
+  color: var(--md-accent-fg-color);
+}
+
+/* Contents-list hover matches its current entry, not the accent. */
+.md-nav--secondary .md-nav__link[href]:hover,
+.md-nav--secondary .md-nav__link[href]:focus {
+  color: var(--md-typeset-a-color);
+}
+
+/* Headings: the home page's weight and tracking. */
+.md-typeset h1 {
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+.md-typeset h2 {
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+/* Every page opens with one sentence under its title that says what the page
+   is for. It is set a little larger and quieter than the text that follows. */
+.md-typeset h1 + p {
+  font-size: 1.1em;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Screenshots are mostly white, so they get a hairline frame. */
+.md-typeset a.glightbox > img,
+.md-typeset img.xp-shot {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 10px;
+}
+
+/* Cards (grid cards on index pages): a hairline border and a green edge on
+   hover, as on the home page, in place of a lifted shadow. */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 14px;
+}
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > ul > li:focus-within,
+.md-typeset .grid > .card:hover,
+.md-typeset .grid > .card:focus-within {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: none;
+}
+
+/* Numbered steps drawn from a plain Markdown list, in the home page's style.
+   Wrap an ordered list in <div class="xp-steps" markdown>; GitHub's Markdown
+   view ignores the class and shows the list. */
+
+.md-typeset .xp-steps > ol {
+  list-style: none;
+  margin: 1.2em 0;
+  padding: 0;
+  counter-reset: xp-step;
+}
+.md-typeset .xp-steps > ol > li {
+  position: relative;
+  counter-increment: xp-step;
+  margin: 0 0 .6rem 2.4rem;
+  padding: .7rem .9rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--md-default-fg-color) 3%, var(--md-default-bg-color));
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .xp-steps li > p { margin: .3em 0 0; }
+.md-typeset .xp-steps li > :first-child { margin-top: 0; }
+.md-typeset .xp-steps li strong { color: var(--md-default-fg-color); font-weight: 600; }
+
+/* Where a step happens: a pane, a view, a ribbon command. */
+.md-typeset .xp-where {
+  display: inline-block;
+  margin-right: .5em;
+  padding: 0 .55em;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  font-family: var(--md-code-font-family);
+  font-size: .85em;
+  color: var(--md-accent-fg-color);
+}
+
+/* The number, and the line that joins one step to the next. */
+.md-typeset .xp-steps > ol > li::before {
+  content: counter(xp-step, decimal-leading-zero);
+  position: absolute;
+  left: -2.4rem;
+  top: .65rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--md-accent-fg-color);
+  border-radius: 50%;
+  background: var(--md-default-bg-color);
+  font-family: var(--md-code-font-family);
+  font-size: .55rem;
+  color: var(--md-accent-fg-color);
+}
+.md-typeset .xp-steps > ol > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(-2.4rem + .75rem - 1px);
+  top: 2.15rem;
+  bottom: calc(-.6rem - .65rem);
+  width: 2px;
+  background: var(--md-accent-fg-color);
+  opacity: .3;
+}

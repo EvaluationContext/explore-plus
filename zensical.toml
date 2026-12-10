@@ -1,0 +1,157 @@
+# =============================================================================
+# Zensical site for Explore+ (https://zensical.org).
+# =============================================================================
+# Build:  pip install -r requirements-docs.txt && zensical serve
+# Check:  zensical build --clean --strict   (what .github/workflows/docs.yml runs)
+# Output: site/ (git-ignored)
+#
+# The home page is drawn by a template override, each section has an index
+# page, and one stylesheet makes every other page match the home page.
+# See docs/contributing/index.md.
+#
+# The site also carries a copy of the app that runs on made-up data and connects
+# to nothing (docs/try-it.md). It is built separately, after this build:
+#   npm run build:demo   (writes site/demo)
+# =============================================================================
+
+[project]
+site_name = "Explore+"
+site_description = "A community Fabric App: a Fabric-native way to explore a Power BI semantic model and take the result to Excel, with a query you can build, export and open again."
+site_author = "Jake Duddy"
+copyright = "Copyright &copy; 2026 Jake Duddy"
+
+# The GitHub repository is EvaluationContext/explore-plus. A project
+# repository's Pages site is served under the user site's custom domain, at
+# https://evaluationcontext.com/<repository name>/. If the repository ever gets
+# another name or owner, change the four values below (site_url, repo_name,
+# repo_url, and extra.og_image further down),
+# and the docs link in README.md.
+site_url = "https://evaluationcontext.com/explore-plus/"
+repo_name = "EvaluationContext/explore-plus"
+repo_url = "https://github.com/EvaluationContext/explore-plus"
+
+docs_dir = "docs"
+site_dir = "site"
+
+# explore.css is the site-wide touch-up that makes every page match the home
+# page; home.css styles the home page (overrides/home.html) and demo.css the
+# Try it page (overrides/demo.html), each scoped to its own page.
+extra_css = ["assets/stylesheets/explore.css", "assets/home/home.css", "assets/home/demo.css"]
+
+nav = [
+  { "Home" = "index.md" },
+  { "Try It" = "try-it.md" },
+  { "Get Started" = [
+    "get-started/index.md",
+    { "Register Semantic Models" = "get-started/models.md" },
+  ] },
+  { "Using Explore+" = [
+    "using/index.md",
+    { "The Screen" = "using/screen.md" },
+    { "Building a Query" = "using/builder.md" },
+    { "The DAX Editor" = "using/editor.md" },
+    { "Results and Visuals" = "using/results.md" },
+    { "Saved Queries" = "using/saved-queries.md" },
+    { "Excel" = "using/excel.md" },
+  ] },
+  { "Reference" = [
+    { "Keyboard Shortcuts" = "shortcuts.md" },
+    { "Permissions" = "reference/permissions.md" },
+    { "Limits" = "reference/limits.md" },
+  ] },
+  { "Contributing" = [
+    "contributing/index.md",
+    { "Local Development" = "local-development.md" },
+  ] },
+  { "Changelog" = "changelog.md" },
+]
+
+[project.extra]
+# Link preview image (overrides/main.html). An absolute URL: see the assumption above.
+og_image = "https://evaluationcontext.com/explore-plus/assets/images/social-card.png"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/EvaluationContext"
+name = "EvaluationContext on GitHub"
+
+[[project.extra.social]]
+icon = "lucide/rss"
+link = "https://evaluationcontext.com/"
+name = "The Evaluation Context blog"
+
+[project.theme]
+language = "en"
+custom_dir = "overrides"   # overrides/.icons/explore: the mark, :explore-logo:; overrides/assets: the favicon
+favicon = "assets/images/favicon.svg"
+features = [
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "search.share",
+  "search.suggest",
+  "toc.follow",
+]
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
+logo = "explore/logo"
+tag.default = "lucide/hash"   # pages carry `tags:` in their front matter; search filters by them
+
+# The app's own green (--xp-brand in src/styles/tokens.css) is written into
+# docs/assets/stylesheets/explore.css; "teal" here is the nearest named colour.
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "teal"
+accent = "teal"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "black"
+accent = "teal"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"
+
+[project.plugins]
+search = {}
+glightbox = {}   # click a screenshot to open it full size
+
+# Files that stay in the repository and out of the site. Paths are relative to
+# docs_dir. (The exclude_docs setting in the Zensical documentation is newer
+# than the pinned 0.0.69, which ignores it.)
+#   scenario-checklist.md  what still needs checking in a deployed app
+#   feasibility.md         the platform research done before the build
+#   saved-queries.md       design notes on how saved queries are stored
+[project.plugins.exclude]
+glob = ["scenario-checklist.md", "feasibility.md", "saved-queries.md"]
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.betterem.smart_enable = "all"
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.emoji.options.custom_icons = ["overrides/.icons"]
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true   # === "Tab" blocks: a picture beside the DAX behind it

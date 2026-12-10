@@ -1,0 +1,21 @@
+name: Idea
+description: Something Explore+ could do, or do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do
+      description: The task, not the feature. What do you do today instead?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        [Limits](https://evaluationcontext.com/explore-plus/reference/limits/) lists what a Fabric App cannot do, such as server timings and changing a model.

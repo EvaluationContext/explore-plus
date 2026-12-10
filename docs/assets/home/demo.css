@@ -1,0 +1,73 @@
+/* The Try it page (overrides/demo.html). Every rule is scoped to .xd.
+   The frame fills the window under the site's header and tabs. */
+
+.xd {
+  --xd-accent: #117865;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 4.8rem);
+  min-height: 560px;
+  background: var(--md-default-bg-color);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+[data-md-color-scheme="slate"] .xd { --xd-accent: #5fd4bd; }
+
+.xd-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  font-family: var(--md-text-font-family);
+  font-size: 14.5px;
+  color: var(--md-default-fg-color--light);
+}
+.xd-bar p { margin: 0; }
+.xd-bar b { color: var(--md-default-fg-color); font-weight: 600; }
+.xd-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--xd-accent);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.xd-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+.xd-open:focus-visible { outline: 2px solid var(--xd-accent); outline-offset: 2px; }
+
+.xd-narrow {
+  display: none;
+  margin: 0;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  color: var(--md-default-fg-color--light);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+/* Shown in place of the frame when site/demo is not there (overrides/demo.html). */
+.xd-missing {
+  margin: 0;
+  padding: 24px;
+  font-size: 14.5px;
+  color: var(--md-default-fg-color--light);
+}
+
+/* The app has its own light surface, in both colour schemes. */
+.xd-frame {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #f3f3f3;
+}
+
+/* Without the tabs, the header is half as tall. */
+@media (max-width: 76.1875em) {
+  .xd { height: calc(100vh - 2.4rem); }
+}
+@media (max-width: 900px) {
+  .xd-bar { padding: 10px 16px; }
+  .xd-narrow { display: block; }
+}

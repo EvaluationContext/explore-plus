@@ -1,0 +1,82 @@
+---
+description: Running a query in Explore+, the row limit, what failures look like, sorting and filtering the result, and showing it as a chart
+tags:
+  - results
+  - visual
+---
+
+# Results and Visuals
+
+**Run**, or Ctrl+Enter in the editor, runs the DAX shown against the selected model, as you.
+
+The result is shown as a table, a chart, or both side by side.
+
+## Running
+
+- **Row limit.** 1,000 rows unless you change it. It is set per query and saved with it. The results say when the limit was reached. For a query the builder wrote, the model stops at the limit. For a query you wrote by hand, the model returns the whole result and the app keeps the first rows; Messages then says how many rows came back.
+- **Cancel** stops the app waiting. It cannot stop the query on the model.
+- **Duration** is the round trip measured in your browser. There are no server timings.
+- **Messages** lists the outcome of each run in the tab.
+
+## Failures
+
+The previous result stays visible until a new query succeeds.
+
+| Kind | What it means |
+|---|---|
+| Query error | The model rejected the DAX. Its own message is shown. |
+| Service error | A permission or service problem. |
+| Result too large | Narrow the query: filter it, or return fewer columns. A lower row limit helps a builder query, and does not help one written by hand. |
+| Network error | The service could not be reached. |
+| Timed out | No response within five minutes. |
+
+## Sort and Filter
+
+Each column header has a menu to sort by that column and filter by its values.
+
+![A column's menu in the result grid, with sort and a list of values to filter by](../assets/screenshots/result-filter.png)
+
+This works on the rows already returned. The query is not run again.
+
+If the result reached the row limit, a sort or filter only covers the rows fetched. The grid says so and, for a builder query, offers **Add to query**, which moves the sort or filter into the builder.
+
+Values are shown with the model's format strings.
+
+## The Visual
+
+**Table** and **Visual** show the result as a table, a chart, or both side by side. Drag the divider between the two to give one of them more room.
+
+![The results with the table by year and category on the left, and on the right a column chart by category drawn from the visual's own query](../assets/screenshots/result-visual.png)
+
+- **Type.** Stacked column, clustered column, stacked bar, clustered bar or line. A chart with a legend starts as a stacked column chart.
+- **Fields.** **Axis**, **Legend** and **Values** are chosen from the query's own fields. To chart a field, add it to the query.
+- **Saved.** The type and the fields are saved with the query.
+- **Numbers.** A chart needs at least one numeric column.
+
+### Values Come From the Model
+
+Every value on a chart is one the model returned. Explore+ never adds values up, because a sum is wrong for a ratio, an average or a distinct count.
+
+- **The chart uses every column of the query.** It is drawn from the rows in the table, and follows the table's sort and filter. Nothing more is asked of the model.
+- **The chart leaves a column out**, such as the date when the axis is the quarter. It asks the model for rows of its own: the query as you last ran it, with its filters and query measures, by the chart's columns only. The line above the chart says so, and how many rows came back.
+
+The table keeps the query's own rows either way.
+
+A stacked chart stacks the values of the legend. Each part is a value from the model, and no total is written on the stack. Two measures are never stacked on each other: each has a stack of its own.
+
+### Refresh
+
+The chart's query runs after **Run**, and when you turn **Visual** on.
+
+A change of **Axis**, **Legend** or **Values** that needs new rows does not run it. The chart says it is out of date, and **Refresh** fetches the rows. A change the chart's rows already cover, such as another type, is drawn at once.
+
+**Auto refresh** fetches on every such change instead. It is off to begin with, because each fetch is a query against the model. It is kept for you, for every query.
+
+- **View query** shows the DAX the chart sent. **Open as a query** opens it in a new tab, attached to the builder.
+- **Messages** lists the chart's runs, marked **Visual**. They are not added to your recent runs.
+- **Cancel** stops waiting for the chart's query as well.
+- **Row limit.** The chart's query has the query's row limit. The chart says when it was reached.
+
+### Hand-Written Queries
+
+A query you wrote by hand is charted from its own rows, so it needs one row for each point of the chart. If it has more, no chart is drawn, and the visual names the columns that cause it. Add one of them as the legend, or change the query.

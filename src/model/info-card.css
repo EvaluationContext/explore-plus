@@ -1,0 +1,58 @@
+/* The card that describes a table, column or measure, shared by the Data pane and the model diagram. */
+.xp-app {
+    .xp-info {
+        position: fixed;
+        z-index: 60;
+        /* Placed by the component once it knows its own size. */
+        left: 0;
+        top: 0;
+        min-width: 150px;
+        max-width: 320px;
+        padding: 8px 10px;
+        background: var(--xp-surface);
+        border: 1px solid var(--xp-stroke2);
+        border-radius: var(--xp-r2);
+        box-shadow: var(--xp-shadow);
+        color: var(--xp-fg);
+        font-size: 12px;
+        font-weight: 400;
+        text-align: left;
+        overflow-wrap: anywhere;
+        /* It only informs: it must never come between the pointer and the row it describes. */
+        pointer-events: none;
+    }
+
+    .xp-info-name {
+        font-weight: 600;
+    }
+
+    .xp-info-kind,
+    .xp-info-format {
+        font-size: 11px;
+        color: var(--xp-fg2);
+    }
+
+    .xp-info-text {
+        margin: 6px 0 0;
+        white-space: pre-wrap;
+    }
+
+    .xp-info-format {
+        margin-top: 6px;
+    }
+
+    .xp-info-format code,
+    .xp-info-dax {
+        font: 11px/1.4 var(--xp-mono);
+        color: var(--xp-fg);
+    }
+
+    .xp-info-dax {
+        margin: 6px 0 0;
+        padding: 6px 8px;
+        background: var(--xp-surface2);
+        border: 1px solid var(--xp-stroke);
+        border-radius: var(--xp-r);
+        white-space: pre-wrap;
+    }
+}

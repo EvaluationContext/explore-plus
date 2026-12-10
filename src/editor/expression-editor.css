@@ -1,0 +1,40 @@
+/* The small DAX editor in the measure dialog. A dialog is drawn outside .xp-app, so these are not nested under it. */
+.xp-expression {
+    position: relative;
+    /* Seven lines of 19px and the editor's padding. */
+    height: 145px;
+    border: 1px solid var(--xp-stroke2);
+    border-radius: var(--xp-r);
+    background: var(--xp-surface);
+}
+
+.xp-expression:focus-within {
+    border-color: var(--xp-brand);
+    outline: 1px solid var(--xp-brand);
+}
+
+/* Monaco measures its container, so the container must not depend on Monaco's size. */
+.xp-expression-host {
+    position: absolute;
+    inset: 0;
+}
+
+/* Holds the editor's suggestion list and hovers on the page itself, above the dialog (Fluent draws dialogs at 1000000). */
+.xp-expression-overflow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000001;
+}
+
+.xp-expression-plain {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    resize: none;
+    padding: 6px 8px;
+    font: 12px/19px var(--xp-mono);
+    color: var(--xp-fg);
+    background: transparent;
+}

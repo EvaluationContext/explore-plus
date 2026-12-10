@@ -1,0 +1,60 @@
+/* The DAX editor's place in its pane. Monaco's own colours are set by its theme in monaco-setup.ts. */
+.xp-app {
+    .xp-editor {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: var(--xp-surface);
+    }
+
+    /* Monaco measures its container, so the container must not depend on Monaco's size. */
+    .xp-editor-host {
+        position: absolute;
+        inset: 0;
+    }
+
+    .xp-editor-status {
+        padding: 8px 12px;
+        color: var(--xp-fg3);
+    }
+
+    .xp-editor-plain {
+        flex: 1;
+        min-height: 0;
+        border: 0;
+        outline: 0;
+        resize: none;
+        padding: 8px 12px;
+        font: 12px/19px var(--xp-mono);
+        color: var(--xp-fg);
+        background: var(--xp-surface);
+    }
+
+    /* Where a dragged field will land. It lies over the editor and never takes the pointer. */
+    .xp-drop-caret {
+        position: absolute;
+        z-index: 5;
+        width: 0;
+        margin-left: -1px;
+        border-left: 2px solid var(--xp-brand);
+        pointer-events: none;
+    }
+}
+
+/*
+ * The tooltips of Monaco's own buttons, such as those of the find control. Monaco measures and places them against
+ * the window but adds them to the editor's container with absolute positioning, so the pane became their frame:
+ * a tooltip above the top row was cut off at the pane's top edge, under the view's header, and one near the pane's
+ * right edge was squeezed onto a second line after it had been placed, which dropped it over the button it describes.
+ * Fixed positioning makes the window the frame, as fixedOverflowWidgets does for the suggestion and hover boxes.
+ * Monaco sets the position inline, hence !important. Outside .xp-app so it holds for every Monaco editor in the app.
+ */
+.context-view.monaco-component:not(.fixed) {
+    position: fixed !important;
+}
+
+/* These tooltips are a line of text with nothing in them to click, so they never take the pointer from what is under them. */
+.context-view .monaco-hover.workbench-hover.compact {
+    pointer-events: none;
+}

@@ -1,0 +1,76 @@
+---
+description: How the Explore+ repository is laid out, how a change is tested, and how this site and its demo are built
+tags:
+  - code
+  - docs
+---
+
+# Contributing
+
+Where things are in the repository, how a change is checked, and how this site is built.
+
+## Check a Change
+
+```bash
+npm test        # unit tests (Vitest)
+npm run e2e     # browser tests (Playwright), run against fixture mode
+npm run lint
+```
+
+All three run with no Fabric tenant ([local development](../local-development.md)).
+
+## Code
+
+Code is grouped by capability, matching the specs.
+
+| Folder | Covers |
+|---|---|
+| `src/model` | Registered models, running queries, metadata, model view |
+| `src/builder` | Query builder, DAX generation, query measures |
+| `src/editor` | DAX editor |
+| `src/results` | Result grid, the result visual and the visual's own query |
+| `src/queries` | Saved queries, versions, recent runs, tabs |
+| `src/excel` | Export to Excel and opening a query from Excel |
+| `src/layout` | Shell, ribbon, panes, view switcher |
+| `rayfin/` | The app's Fabric configuration. Every id comes from `rayfin/.env`, which git ignores. |
+
+## Specs and Notes
+
+| Read | For |
+|---|---|
+| [`openspec/specs/`](https://github.com/EvaluationContext/explore-plus/tree/main/openspec/specs) | What the app, the demo, the site and the repository do, as requirements with scenarios. |
+| [`openspec/changes/archive/`](https://github.com/EvaluationContext/explore-plus/tree/main/openspec/changes/archive) | The changes those requirements came from, each with its design decisions and their reasons. |
+| [`design/mockup.html`](https://github.com/EvaluationContext/explore-plus/blob/main/design/mockup.html) | The agreed design. |
+| [`docs/feasibility.md`](https://github.com/EvaluationContext/explore-plus/blob/main/docs/feasibility.md) | What a Fabric App can and cannot do for this, and the spike results. |
+| [`docs/saved-queries.md`](https://github.com/EvaluationContext/explore-plus/blob/main/docs/saved-queries.md) | What is stored for saved queries, and the order the store writes it in. |
+| [`docs/scenario-checklist.md`](https://github.com/EvaluationContext/explore-plus/blob/main/docs/scenario-checklist.md) | What still needs checking in a deployed app. |
+
+The last three are in the repository and not on this site.
+
+## This Site
+
+The site is built with [Zensical](https://zensical.org) from `docs/`. The demo on the [Try it](../try-it.md) page is built separately, afterwards, because the Zensical build empties `site/`.
+
+```bash
+pip install -r requirements-docs.txt
+npm run docs:build     # the pages into site/, then the demo into site/demo
+```
+
+`zensical serve` previews the pages and empties `site/` when it starts, the demo with it. Run `npm run build:demo` once the preview is up to get the demo back; until then the Try it page says it has not been built. The demo is the app in fixture mode: it reads no env file and connects to nothing.
+
+`npm run docs:screenshots` retakes every picture in `docs/assets/screenshots/`. It runs `scripts/docs-screenshots.mjs`, which starts the app set up as the demo is and drives it in the installed Edge.
+Look at each picture before committing it.
+
+| Path | What it is |
+|---|---|
+| `zensical.toml` | Navigation, theme and the address the site is published at. |
+| `overrides/home.html`, `overrides/demo.html` | The home page and the Try it page. |
+| `docs/assets/` | Styles, screenshots taken from the demo, and the link preview image. |
+| `overrides/.icons/explore/` | The Explore+ mark. |
+| `.github/workflows/docs.yml` | Builds both and publishes to GitHub Pages on a push to `main`. |
+
+## Invariants
+
+- Nothing tenant-specific is committed, in the code or on this site.
+- The app only reads: it runs DAX queries as the signed-in viewer.
+- Query text leaves Fabric in one place only, the Format command, after the viewer agrees.

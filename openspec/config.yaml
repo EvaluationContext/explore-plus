@@ -1,0 +1,25 @@
+schema: spec-driven
+
+# Constraints that guide every OpenSpec artifact and workflow in this project.
+context: |
+  Everything done on Explore+ is captured in a spec. A new piece of work gets its own change before it is
+  built. A fix or a follow-up to an open change gets a requirement or a scenario in that change's specs in
+  the same piece of work, not only a commit.
+  The repository is public. Nothing that identifies a tenant may appear in an artifact or any other tracked
+  file: no workspace, model, tenant or app ids, no hosted app address, no real workspace or model names.
+  Artifacts are written in plain British English: short sentences, no em dashes, nothing that is not true today.
+
+rules:
+  specs:
+    - Describe behaviour a viewer, a person deploying the app or a person opening a file would notice, not functions or files
+    - Correct a requirement that has become false; do not leave it beside a new one that contradicts it
+  tasks:
+    - End every task with how it is verified
+    - Ask for few, meaningful tests, one per behaviour someone depends on, at one level only; never a test count
+
+operations:
+  apply:
+    guidance:
+      - One commit per task or per coherent change, with a message that says what changed and why
+      - Write a test only when it would catch a regression someone would notice; delete tests and code that give no signal
+      - Deploy only with the owner's go-ahead, and never pass --yes to rayfin up

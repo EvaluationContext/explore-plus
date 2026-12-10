@@ -1,0 +1,44 @@
+---
+description: Sending a result or a query from Explore+ to Excel, what each export produces, and opening a query from an Excel file in the app again
+tags:
+  - excel
+  - export
+---
+
+# Excel
+
+A result or a query goes out through **Export**. **Open from Excel** brings a query back so you can change it.
+
+## Export
+
+| Export | What you get | Needs |
+|---|---|---|
+| Copy to clipboard | The result as text, to paste into a sheet. | A result |
+| Static | A workbook (`.xlsx`) with a copy of the result. No connection to the model. | A result |
+| Linked table | A workbook (`.xlsx`) with a table connected to the model that runs this query. Excel loads the rows when the workbook is opened, and again on Refresh. | A query |
+| PivotTable on the model | A workbook (`.xlsx`) with an empty PivotTable connected to the model, as [Analyze in Excel](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-analyze-in-excel) gives. No query. | A model |
+
+- Copy to clipboard and Static export what the grid shows: rows you filtered out are left out.
+- Numbers and dates arrive as numbers and dates, not text.
+- The Linked table workbook also carries the builder's state, which is how the query can be opened again.
+- The two connected workbooks hold no rows. When one opens, Excel asks you to enable editing and content, then to sign in. Until then the linked table shows one placeholder column.
+- Excel runs a linked query as the Excel user, not through Explore+.
+
+## Open from Excel
+
+Choose a workbook (`.xlsx`) or a connection file (`.odc`). The query it carries opens in a new tab.
+
+| The file | What happens |
+|---|---|
+| Was exported as a Linked table from a builder query | The builder and the DAX are restored. |
+| Holds a DAX query with no builder state | It opens as a DAX-only query. |
+| Points at a model that is not registered with the app | Nothing opens. A message names the model. |
+| Holds no DAX query | Nothing opens. A message says so. |
+
+The file is read in your browser.
+
+## Unavailable Exports
+
+If file downloads are not possible where the app is running, Static, Linked table and PivotTable on the model are shown as unavailable with the reason. Copy to clipboard still works.
+
+In the [demo](../try-it.md), Linked table and PivotTable on the model are unavailable: its models are made up, so Excel would have nothing to connect to.

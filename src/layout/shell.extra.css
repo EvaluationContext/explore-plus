@@ -1,0 +1,206 @@
+/* Rules the mockup did not need: the app is the whole page, panes collapse, and inputs are real. */
+.xp-app {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    /* Set here as well as on body: the Fluent provider around the app resets font and background. */
+    font: 12px/1.4 var(--xp-font);
+    color: var(--xp-fg);
+    background: var(--xp-bg);
+
+    &.app {
+        border: 0;
+    }
+
+    .tb:disabled,
+    .qplus:disabled {
+        color: var(--xp-fg3);
+        opacity: 0.7;
+    }
+
+    .tb:disabled:hover {
+        background: none;
+    }
+
+    /* A disabled Run keeps its colour, dimmed, so the primary action is always findable. */
+    .btn.run:disabled {
+        opacity: 0.55;
+    }
+
+    button:focus-visible,
+    [role="option"]:focus-visible {
+        outline: 2px solid var(--xp-brand);
+        outline-offset: 1px;
+    }
+
+    /* The ribbon tabs are buttons now; keep the look the design gave the plain labels. */
+    .rtabs .rt {
+        font: inherit;
+        color: inherit;
+    }
+
+    .ribbon[hidden] {
+        display: none;
+    }
+
+    .xp-placeholder {
+        padding: 16px 12px;
+        color: var(--xp-fg3);
+    }
+
+    /* A collapsed side pane is a narrow strip with its name written down it. */
+    .side.collapsed {
+        width: 30px;
+    }
+
+    .xp-expand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        padding: 10px 0;
+        color: var(--xp-fg2);
+    }
+
+    .xp-expand span {
+        writing-mode: vertical-rl;
+        font-weight: 600;
+    }
+
+    /* The results keep the height the viewer gave them, and give way before the canvas does when the window is short. */
+    .results:not(.collapsed) {
+        flex: 0 1 auto;
+        height: var(--xp-results-h);
+        min-height: var(--xp-results-min);
+    }
+
+    .results.collapsed {
+        height: auto;
+    }
+
+    .panes {
+        min-height: var(--xp-canvas-min);
+    }
+
+    /* A view stays wide enough to use when another is shown or the window narrows. Capped so three always fit the canvas. */
+    .pane {
+        min-width: min(var(--xp-view-min), 30%);
+    }
+
+    /*
+     * The line between two views, and between the canvas and the results, which is dragged to resize them.
+     * As in Power BI it is one pixel until the pointer is on it. Between views it draws the line itself;
+     * above the results it lies on the top border the results already have.
+     */
+    .xp-divider {
+        flex: none;
+        position: relative;
+        /* Above what is on either side, so the few pixels it reaches into them take the pointer. */
+        z-index: 5;
+        background: var(--xp-stroke);
+        touch-action: none;
+        user-select: none;
+    }
+
+    .xp-divider.vertical {
+        width: 1px;
+        cursor: col-resize;
+    }
+
+    .xp-divider.horizontal {
+        height: 1px;
+        margin-bottom: -1px;
+        cursor: row-resize;
+    }
+
+    /* The part that takes the pointer is wider than the line, so it is easy to catch. */
+    .xp-divider::before,
+    .xp-divider::after {
+        content: "";
+        position: absolute;
+    }
+
+    .xp-divider.vertical::before {
+        inset: 0 -4px;
+    }
+
+    .xp-divider.horizontal::before {
+        inset: -4px 0;
+    }
+
+    /* The highlight: three pixels of the brand colour, centred on the line. */
+    .xp-divider::after {
+        background: var(--xp-brand);
+        opacity: 0;
+        transition: opacity 0.1s;
+    }
+
+    .xp-divider.vertical::after {
+        inset: 0 -1px;
+    }
+
+    .xp-divider.horizontal::after {
+        inset: -1px 0;
+    }
+
+    .xp-divider:hover::after,
+    .xp-divider.dragging::after,
+    .xp-divider:focus-visible::after {
+        opacity: 1;
+    }
+
+    /* The highlight is the focus mark. */
+    .xp-divider:focus-visible {
+        outline: 0;
+    }
+
+    .find input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: none;
+        font: inherit;
+        color: var(--xp-fg);
+    }
+
+    .find:focus-within {
+        border-color: var(--xp-brand);
+    }
+
+    .mi .lnk {
+        font-size: 11px;
+    }
+
+    .xp-option {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* How many saved queries a model has, at the right of its line in the picker. */
+    .xp-saved-count {
+        margin-left: auto;
+        padding-left: 8px;
+    }
+
+    .qt {
+        font: inherit;
+    }
+
+    .xp-row-limit {
+        width: 76px;
+        height: 22px;
+        font: inherit;
+        color: var(--xp-fg);
+    }
+
+    /* Each canvas view fills its pane and scrolls on its own. */
+    .pane > :not(.pane-h) {
+        flex: 1;
+        min-height: 0;
+    }
+}

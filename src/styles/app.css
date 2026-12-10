@@ -1,0 +1,87 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font: 12px/1.4 var(--xp-font);
+    color: var(--xp-fg);
+    background: var(--xp-bg);
+    overflow: hidden;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+.xp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: var(--xp-r);
+    border: 1px solid var(--xp-stroke2);
+    background: var(--xp-surface);
+    white-space: nowrap;
+}
+
+.xp-btn:disabled {
+    background: var(--xp-canvas);
+    border-color: var(--xp-stroke);
+    color: var(--xp-fg3);
+}
+
+.xp-btn-primary {
+    background: var(--xp-brand);
+    border-color: var(--xp-brand);
+    color: #fff;
+    font-weight: 600;
+}
+
+.xp-btn-primary:hover:not(:disabled) {
+    background: var(--xp-brand-hover);
+}
+
+/* Full-page notices: sign-in, errors, not-wired-yet. */
+.xp-notice-page {
+    max-width: 440px;
+    margin: 15vh auto 0;
+    padding: 24px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.xp-notice-page h1 {
+    font-size: 18px;
+    margin: 0 0 8px;
+}
+
+.xp-notice-page pre {
+    text-align: left;
+    max-height: 160px;
+    overflow: auto;
+    padding: 10px;
+    background: var(--xp-surface);
+    border: 1px solid var(--xp-stroke);
+    border-radius: var(--xp-r);
+    font: 12px var(--xp-mono);
+    white-space: pre-wrap;
+}

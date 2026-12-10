@@ -1,0 +1,120 @@
+---
+description: Build a DAX query in Explore+ by choosing columns, measures, filters and a sort order, and keep the builder and the DAX connected
+tags:
+  - builder
+  - measures
+---
+
+# Building a Query
+
+Pick fields, filters, query measures and a sort order. The builder writes the DAX and shows it in the editor.
+
+=== "Builder"
+
+    ![The builder on the left and the DAX it generates on the right](../assets/screenshots/builder-dax.png)
+
+=== "DAX"
+
+    ```dax
+    DEFINE
+        MEASURE 'Sales'[Margin %] =
+            DIVIDE ( [Margin], [Total Sales], 0 )
+        MEASURE 'Sales'[Margin] =
+            [Total Sales] - [Total Cost]
+
+    EVALUATE
+    SUMMARIZECOLUMNS (
+        'Date'[Year],
+        'Product'[Category],
+        TREATAS ( { 2025, 2026 }, 'Date'[Year] ),
+        "Total Sales", [Total Sales],
+        "Margin %", [Margin %]
+    )
+    ORDER BY 'Date'[Year] DESC, [Total Sales] DESC
+    ```
+
+## Columns and Measures
+
+What the query returns, in order.
+
+- Add a field with **Add**, by ticking it in the Data pane, or by dragging it from the Data pane or the model diagram.
+- Reorder or remove items. The result columns follow the list.
+
+## Filters
+
+Filter on any column, whether or not it is in the output. Add one with **Add**, or drag a column onto the list.
+
+- The operators depend on the column's data type. **Between** is for numbers and dates.
+- **In** and **Not in** take a list. Type the values, or use **Pick values** to tick them from the column's own values.
+
+![The Pick values list of an In filter, with two years ticked](../assets/screenshots/pick-values.png)
+
+## Sort
+
+Choose which output columns to sort by, each one's direction, and their order.
+
+## Builder and DAX
+
+The notice above the canvas says which state the query is in.
+
+| State | What it means |
+|---|---|
+| Generated from the builder | Every change in the builder rewrites the DAX. |
+| DAX only | You edited the DAX in a way the builder cannot show. The builder keeps its last state and stops rewriting your text. |
+
+- An edit that keeps the DAX in the builder's own form does not detach it: the builder updates to match.
+- To go back from DAX only, regenerate from the builder. Explore+ asks first, because your hand edits are replaced.
+- Run always executes the DAX shown, not what the builder would write.
+
+## Query Measures
+
+A query measure is defined in the query's `#!dax DEFINE` block. It exists only in the query and never changes the model.
+
+- **New** creates a measure with a name and an expression. The expression box has the DAX editor's completion.
+- Define a model measure in the query and change its expression, and the builder marks it as a **Query override**. The model's measure is unchanged.
+
+### Define Measure
+
+**Define measure** brings a model measure's own definition into the query, from the ribbon or from a measure in the Data pane.
+
+![The Define measure menu on the ribbon](../assets/screenshots/define-measure.png)
+
+| Command | Adds to the query |
+|---|---|
+| Define measure | The measure, with the model's expression. |
+| Define dependent measures | The measure and every measure it refers to. |
+| Define and expand measure | One definition, with the measures it refers to written out inside it. |
+
+For `Margin %` in the demo's Retail Sales model, each command adds:
+
+=== "Define measure"
+
+    ```dax
+    DEFINE
+        MEASURE 'Sales'[Margin %] =
+            DIVIDE ( [Margin], [Total Sales] )
+    ```
+
+=== "Define dependent measures"
+
+    ```dax
+    DEFINE
+        MEASURE 'Sales'[Margin %] =
+            DIVIDE ( [Margin], [Total Sales] )
+        MEASURE 'Sales'[Margin] =
+            [Total Sales] - [Total Cost]
+        MEASURE 'Sales'[Total Sales] =
+            SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )
+        MEASURE 'Sales'[Total Cost] =
+            SUMX ( Sales, Sales[Quantity] * RELATED ( 'Product'[Unit Cost] ) )
+    ```
+
+=== "Define and expand measure"
+
+    ```dax
+    DEFINE
+        MEASURE 'Sales'[Margin %] =
+            DIVIDE ( CALCULATE ( CALCULATE ( SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] ) ) - CALCULATE ( SUMX ( Sales, Sales[Quantity] * RELATED ( 'Product'[Unit Cost] ) ) ) ), CALCULATE ( SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] ) ) )
+    ```
+
+These need the measure's expression, which a model only returns to viewers with write permission ([permissions](../reference/permissions.md)).

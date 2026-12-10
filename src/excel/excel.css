@@ -1,0 +1,25 @@
+/* The ribbon's Export menu. */
+.xp-app {
+    .xp-export {
+        left: 0;
+        width: 330px;
+    }
+
+    /* The entries are real buttons, which do not stretch or left-align on their own. */
+    .xp-export button.mi {
+        width: 100%;
+        text-align: left;
+    }
+
+    .xp-export button.mi[aria-disabled="true"] {
+        cursor: default;
+    }
+
+    .xp-export button.mi[aria-disabled="true"]:hover {
+        background: none;
+    }
+
+    .xp-export .mi.off .ms {
+        color: var(--xp-fg3);
+    }
+}

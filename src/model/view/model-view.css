@@ -1,0 +1,259 @@
+/* The Model view: its toolbar and canvas, and what the diagram needs beyond the mockup's .model rules in shell.css. */
+.xp-app {
+    .xp-model {
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .xp-model-loading {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px;
+        color: var(--xp-fg2);
+    }
+
+    .xp-model-tools {
+        flex: none;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px;
+        min-height: 28px;
+        padding: 2px 4px;
+        border-bottom: 1px solid var(--xp-stroke);
+        color: var(--xp-fg2);
+    }
+
+    /* Link-like, as the mockup's "Tables in query" and "Fit" are. */
+    .xp-model-tools button {
+        height: 22px;
+        min-width: 22px;
+        padding: 0 6px;
+        border-radius: var(--xp-r);
+        color: var(--xp-brand);
+        white-space: nowrap;
+    }
+
+    .xp-model-tools button:hover:not(:disabled) {
+        background: var(--xp-brand-tint);
+    }
+
+    .xp-model-tools button[aria-pressed="true"] {
+        background: var(--xp-brand-tint);
+        box-shadow: inset 0 0 0 1px var(--xp-brand-tint2);
+        font-weight: 600;
+    }
+
+    .xp-model-tools button:disabled {
+        color: var(--xp-fg3);
+    }
+
+    .xp-model-zoom {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .xp-model-zoom output {
+        min-width: 36px;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .xp-model-canvas {
+        flex: 1;
+        min-height: 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Only the diagram itself: the cards hold small icons that are SVG too. */
+    .xp-model-canvas > svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        /* The diagram handles drags and pinches itself. */
+        touch-action: none;
+        user-select: none;
+    }
+
+    .xp-model-canvas > svg.panning {
+        cursor: grabbing;
+    }
+
+    .xp-model-hint {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        text-align: center;
+        color: var(--xp-fg3);
+        pointer-events: none;
+    }
+
+    .model .xp-card-head {
+        cursor: move;
+    }
+
+    /* An invisible rectangle that makes a whole header respond to the pointer, not only its icon and text. */
+    .model .xp-hit {
+        fill: transparent;
+    }
+
+    /* The header of the table that was clicked, tinted as a selected field is. See-through, so the bar of a table the query uses still shows. */
+    .model [data-testid="model-card"][data-selected="true"] .xp-hit {
+        fill: var(--xp-brand);
+        fill-opacity: 0.14;
+    }
+
+    .model .xp-measure {
+        stroke: var(--xp-fg2);
+        stroke-width: 1;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .model path.rel.inactive {
+        stroke-dasharray: 4 3;
+    }
+
+    /* A card's HTML parts. They sit in foreignObject, so they pan and zoom with the SVG around them. */
+    .model .xp-card-ctl {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 100%;
+        border-radius: 2px;
+        color: var(--xp-fg2);
+    }
+
+    .model .xp-card-ctl:hover,
+    .model .xp-card-ctl[aria-haspopup][aria-expanded="true"] {
+        background: var(--xp-bg);
+    }
+
+    .model .xp-card-ctl:focus-visible,
+    .model .xp-card-field:focus-visible {
+        outline: 1px solid var(--xp-brand);
+        outline-offset: -1px;
+    }
+
+    .model .xp-card-ctl svg {
+        flex: none;
+        width: 12px;
+        height: 8px;
+    }
+
+    /* As the mockup draws the "···". */
+    .model .xp-card-dots {
+        padding-bottom: 3px;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 1px;
+    }
+
+    /* A row is 17px, as in layout.ts. The shorter line box puts the text's baseline where the mockup has it. */
+    .model .xp-card-field {
+        position: relative;
+        height: 17px;
+        padding-left: 26px;
+        overflow: hidden;
+        color: var(--xp-fg);
+        font-size: 11px;
+        line-height: 15px;
+        white-space: nowrap;
+        cursor: grab;
+    }
+
+    .model .xp-card-field:hover {
+        background: var(--xp-bg);
+    }
+
+    .model .xp-card-field[aria-selected="true"] {
+        background: var(--xp-brand-tint);
+    }
+
+    .model .xp-card-field[data-used="true"] {
+        font-weight: 600;
+    }
+
+    .model .xp-used-bar {
+        position: absolute;
+        left: 0;
+        top: 1px;
+        width: 3px;
+        height: 15px;
+        background: var(--xp-brand);
+    }
+
+    .model .xp-card-field svg {
+        position: absolute;
+        left: 10.5px;
+        top: 2.5px;
+        width: 9px;
+        height: 11px;
+    }
+
+    .model .xp-key {
+        stroke: var(--xp-fg2);
+        stroke-width: 1;
+        stroke-linecap: round;
+    }
+
+    /* The rule under the last relationship field. Drawn inside the row, so the rows keep the height layout.ts gives them. */
+    .model .xp-card-field.xp-ruled {
+        box-shadow: inset 0 -1px 0 var(--xp-stroke);
+    }
+
+    /* What the model hides: greyed, and marked with the eye so that grey is not the only sign of it. */
+    .model .xp-card-field[data-hidden="true"] {
+        color: var(--xp-fg3);
+    }
+
+    .model [data-testid="model-card"][data-hidden="true"] text.t {
+        fill: var(--xp-fg3);
+    }
+
+    .model [data-testid="model-card"][data-hidden="true"] .ico,
+    .model .xp-card-field[data-hidden="true"] .ico {
+        stroke: var(--xp-fg3);
+    }
+
+    .model .card.xp-hidden {
+        fill: var(--xp-surface2);
+    }
+
+    .model .xp-hidden-mark {
+        fill: none;
+        stroke: var(--xp-fg3);
+        stroke-width: 1;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .model .xp-card-field svg.xp-hidden-mark {
+        left: auto;
+        right: 7px;
+        top: 3.5px;
+        width: 12px;
+        height: 10px;
+    }
+
+    /* Drawn over the diagram at a fixed size and place, not under the button that opens it as other menus are. */
+    .xp-card-menu.menu {
+        position: fixed;
+        min-width: 0;
+    }
+
+    .xp-card-menu button.mi {
+        width: 100%;
+        text-align: left;
+        white-space: nowrap;
+    }
+}

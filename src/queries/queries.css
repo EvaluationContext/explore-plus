@@ -1,0 +1,289 @@
+/* Saved queries, recent runs and the query tabs. The class names from the design are defined in src/layout/shell.css. */
+.xp-app {
+    /* The design let this pane overflow so the hover card could escape it. The list has to scroll instead, */
+    /* so the card and the menu are fixed to the viewport (see placement.ts). */
+    .side.q .scroll.xp-queries {
+        overflow: hidden auto;
+    }
+
+    .xp-queries {
+        padding-top: 2px;
+    }
+
+    .xp-q-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .xp-q-empty {
+        padding: 4px 6px 8px 30px;
+        color: var(--xp-fg3);
+    }
+
+    button.xp-group {
+        width: 100%;
+        font-weight: 400;
+        text-align: left;
+    }
+
+    /* Not "runs": the design already uses that class for the timing chart. */
+    .xp-group-runs {
+        margin-top: 6px;
+    }
+
+    /* A saved query row holds two buttons: the query itself and its menu. */
+    .tr.xp-q {
+        padding-right: 2px;
+        gap: 2px;
+    }
+
+    .xp-q-open {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        text-align: left;
+        border-radius: var(--xp-r);
+    }
+
+    .xp-q-more {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        display: grid;
+        place-items: center;
+        border-radius: var(--xp-r);
+        /* Hidden until the row is pointed at, focused, selected or showing its menu. Still there for the keyboard. */
+        opacity: 0;
+    }
+
+    .xp-q:hover .xp-q-more,
+    .xp-q:focus-within .xp-q-more,
+    .xp-q.sel .xp-q-more,
+    .xp-q.open .xp-q-more {
+        opacity: 1;
+    }
+
+    .xp-q-more:hover,
+    .xp-q.open .xp-q-more {
+        background: var(--xp-stroke);
+    }
+
+    /* The card is a tooltip: it must not get between the pointer and the rows it covers. */
+    .hov.xp-qcard {
+        position: fixed;
+        /* The design's own offsets are for a card inside its row; the placement is set inline. */
+        top: auto;
+        z-index: 60;
+        pointer-events: none;
+        overflow-wrap: anywhere;
+    }
+
+    .xp-qcard-text {
+        display: block;
+        white-space: pre-line;
+    }
+
+    .xp-qcard-text.none {
+        color: var(--xp-fg2);
+    }
+
+    /* The row menu and, beside it, the version history. */
+    .xp-qmenu {
+        position: fixed;
+        z-index: 60;
+        width: 206px;
+    }
+
+    .xp-qmenu > .menu {
+        position: static;
+        min-width: 0;
+    }
+
+    .xp-qmenu .menu button.mi {
+        width: 100%;
+        text-align: left;
+    }
+
+    .xp-qmenu > .menu.xp-versions {
+        position: absolute;
+        width: 292px;
+        outline: 0;
+    }
+
+    .xp-versions .mi {
+        align-items: flex-start;
+    }
+
+    .xp-versions .mi > span:first-child {
+        min-width: 0;
+    }
+
+    .xp-versions .mi .lnk {
+        flex: none;
+        margin-left: 6px;
+        line-height: 17px;
+    }
+
+    .xp-versions .mi .lnk:hover:not(:disabled) {
+        text-decoration: underline;
+    }
+
+    .xp-versions .mi .lnk:disabled {
+        color: var(--xp-fg3);
+    }
+
+    .xp-versions-note {
+        padding: 6px 8px;
+        font-size: 11px;
+        color: var(--xp-fg2);
+    }
+
+    .xp-versions-note.err {
+        color: var(--xp-err);
+    }
+
+    /* Recent runs. */
+    .xp-queries button.qi {
+        width: 100%;
+        text-align: left;
+        border-radius: var(--xp-r);
+    }
+
+    .xp-queries button.qi:hover {
+        background: var(--xp-bg);
+    }
+
+    .xp-queries .qi small {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .xp-queries .qi.err small {
+        color: var(--xp-err);
+    }
+
+    .xp-vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* Query tabs. Each tab is a name and a close button side by side. */
+    /* Only the tabs scroll: the arrows before them and New query after them stay put. */
+    .xp-qt-scroll {
+        flex: 0 1 auto;
+        min-width: 0;
+        align-self: stretch;
+        overflow: auto hidden;
+        scrollbar-width: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .xp-qt-scroll {
+            scroll-behavior: smooth;
+        }
+    }
+
+    /* Sized by the tabs alone, so a change in their total width can be observed even while the strip is full. */
+    /* The tabs' total width is rarely a whole number of pixels and the strip scrolls in whole ones, so without */
+    /* a pixel to spare the last tab can stop up to half a pixel short of fully in view. */
+    .xp-qt-track {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        width: max-content;
+        height: 100%;
+        padding-right: 1px;
+    }
+
+    .xp-qt-arrows {
+        flex: none;
+        display: inline-flex;
+        gap: 2px;
+    }
+
+    .xp-qt-arrow {
+        width: 18px;
+        height: 22px;
+        display: grid;
+        place-items: center;
+        border-radius: var(--xp-r);
+    }
+
+    .xp-qt-arrow:not(:disabled) .nav {
+        color: var(--xp-fg2);
+    }
+
+    .xp-qt-arrow:not(:disabled):hover {
+        background: var(--xp-stroke);
+    }
+
+    .xp-qt-arrow:disabled {
+        opacity: 0.45;
+    }
+
+    .qt.xp-qt {
+        flex: none;
+        gap: 4px;
+        padding: 0 4px 0 12px;
+    }
+
+    .xp-qt:hover:not(.on) {
+        color: var(--xp-fg);
+    }
+
+    .xp-qt-name {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 100%;
+        max-width: 240px;
+    }
+
+    /* A preview of an earlier version: it can be read and run, not edited. */
+    .xp-qt.ro .xp-qt-name {
+        font-style: italic;
+    }
+
+    .xp-qt.ro.on {
+        border-bottom-color: var(--xp-fg3);
+    }
+
+    .xp-qt-name i {
+        color: var(--xp-fg3);
+    }
+
+    .xp-qt-dot {
+        flex: none;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--xp-brand);
+    }
+
+    .xp-qt-close {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        display: grid;
+        place-items: center;
+        border-radius: var(--xp-r);
+        color: var(--xp-fg3);
+    }
+
+    .xp-qt-close:hover {
+        background: var(--xp-stroke);
+        color: var(--xp-fg);
+    }
+
+    .xp-qtabs .qplus {
+        flex: none;
+    }
+}

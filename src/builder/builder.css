@@ -1,0 +1,323 @@
+/* The builder, the builder-state notice and the Define menu. Shared class names come from layout/shell.css. */
+.xp-app {
+    .xp-builder {
+        overflow: auto;
+    }
+
+    /* A fieldset only so one attribute can turn the whole builder off; it should not look like one. */
+    .xp-wells {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        min-width: 0;
+    }
+
+    .xp-wells:disabled {
+        .row,
+        .xp-hint {
+            color: var(--xp-fg2);
+        }
+
+        .row {
+            background: var(--xp-surface2);
+        }
+
+        .well-h .add,
+        .xp-ib {
+            color: var(--xp-fg3);
+        }
+
+        .xp-item {
+            cursor: default;
+        }
+    }
+
+    .xp-rows {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .xp-anchor {
+        position: relative;
+    }
+
+    .well-h .add:disabled {
+        color: var(--xp-fg3);
+    }
+
+    .xp-hint {
+        padding: 2px 0 4px;
+        color: var(--xp-fg3);
+    }
+
+    /* The line that says the builder is showing its last state, with the way back. */
+    .xp-builder-lock {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        padding: 6px 8px;
+        border: 1px solid var(--xp-stroke);
+        border-radius: var(--xp-r);
+        background: var(--xp-canvas);
+    }
+
+    .xp-builder-lock[data-testid] > span {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .xp-builder[data-state="outOfDate"] .xp-builder-lock {
+        border-color: var(--xp-warn);
+        background: var(--xp-warn-tint);
+    }
+
+    .xp-builder[data-state="outOfDate"] .xp-builder-lock > i {
+        color: var(--xp-warn);
+    }
+
+    .row > .ell {
+        flex: 0 1 auto;
+    }
+
+    .xp-item {
+        cursor: grab;
+    }
+
+    .xp-item.dragging {
+        opacity: 0.5;
+    }
+
+    /* Where a dragged row will land. */
+    .xp-item.over {
+        border-color: var(--xp-brand);
+        box-shadow: 0 -2px 0 var(--xp-brand);
+    }
+
+    /* Small icon-only buttons inside rows, menus and the notice. */
+    .xp-ib {
+        display: inline-grid;
+        place-items: center;
+        flex: none;
+        width: 18px;
+        height: 18px;
+        border-radius: var(--xp-r);
+        color: var(--xp-fg2);
+    }
+
+    .xp-ib i {
+        width: 13px;
+        height: 13px;
+        color: inherit;
+    }
+
+    .xp-ib:hover:not(:disabled) {
+        background: var(--xp-bg);
+        color: var(--xp-fg);
+    }
+
+    .xp-ib:disabled {
+        opacity: 0.35;
+    }
+
+    .row .x {
+        gap: 2px;
+    }
+
+    .row .x .pill,
+    .row .x > span {
+        margin-right: 4px;
+    }
+
+    .xp-select {
+        height: 20px;
+        min-width: 0;
+        padding: 0 2px 0 4px;
+        font: inherit;
+        color: var(--xp-fg);
+    }
+
+    .xp-value {
+        min-width: 0;
+        font: inherit;
+        color: var(--xp-fg);
+    }
+
+    input.xp-value {
+        height: 20px;
+        padding: 0 6px;
+    }
+
+    textarea.xp-value {
+        display: block;
+        width: 100%;
+        padding: 3px 6px;
+        line-height: 16px;
+        resize: vertical;
+    }
+
+    .xp-select:focus-visible,
+    .xp-value:focus-visible {
+        outline: 2px solid var(--xp-brand);
+        outline-offset: -1px;
+    }
+
+    .xp-value[aria-invalid="true"] {
+        border-color: var(--xp-err);
+    }
+
+    .xp-select:disabled,
+    .xp-value:disabled {
+        background: var(--xp-surface2);
+        color: var(--xp-fg2);
+    }
+
+    /* A filter is two lines: what it is on, then its values at full width. */
+    .xp-filter {
+        flex-wrap: wrap;
+    }
+
+    .xp-filter-values {
+        flex: 1 0 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        padding: 0 0 3px 23px;
+    }
+
+    .xp-filter-values input.xp-value {
+        flex: 1 1 80px;
+    }
+
+    .xp-filter-err {
+        flex: 1 0 100%;
+        font-size: 11px;
+        color: var(--xp-err);
+    }
+
+    /* The Pick values control under a filter's list, and the model's values it opens. */
+    .xp-values .btn {
+        height: 20px;
+        padding: 0 8px;
+    }
+
+    .builder .xp-values .xp-pick {
+        left: 0;
+        right: auto;
+    }
+
+    .xp-pick .xp-values-err {
+        color: var(--xp-err);
+    }
+
+    /* The well a dragged field will be added to. */
+    .well.xp-drop {
+        border-radius: var(--xp-r);
+        outline: 2px solid var(--xp-brand);
+        outline-offset: 3px;
+        background: var(--xp-brand-tint);
+    }
+
+    /* Menus opened from a well: the field picker and the sort list. Scoped to the builder so the name cannot catch another area's menus. */
+    .builder .xp-pick {
+        right: 0;
+        width: 260px;
+        font-weight: 400;
+    }
+
+    .xp-pick .find,
+    .xp-define .find {
+        margin: 4px;
+    }
+
+    .xp-pick-list {
+        max-height: 300px;
+        overflow: auto;
+    }
+
+    .xp-pick .xp-hint,
+    .xp-define .xp-hint {
+        padding: 6px 8px;
+    }
+
+    /* Menu items here are real buttons, which do not stretch or left-align on their own. */
+    .menu button.mi {
+        width: 100%;
+        text-align: left;
+    }
+
+    .menu button.mi[aria-disabled="true"] {
+        cursor: default;
+    }
+
+    .menu button.mi[aria-disabled="true"]:hover {
+        background: none;
+    }
+
+    .menu .mi.off .ms {
+        color: var(--xp-fg3);
+    }
+
+    .xp-define {
+        left: 0;
+        /* Wide enough for the longest description to sit on one line. */
+        width: 340px;
+    }
+
+    .xp-define-step {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 4px 2px;
+    }
+
+    /* The store's notice shares the banner's place; an error is tinted so it is not read as the builder state. */
+    .xp-notice.error {
+        background: var(--xp-warn-tint);
+        color: var(--xp-err);
+    }
+
+    .banner .btn {
+        height: 20px;
+    }
+
+    .banner .btn:disabled,
+    .xp-builder-lock .btn:disabled {
+        background: var(--xp-canvas);
+        border-color: var(--xp-stroke);
+        color: var(--xp-fg3);
+    }
+
+    /* A waiting row of the builder has a row's shape and spacing. */
+    .xp-builder .xp-loading .well > .xp-skel {
+        margin-bottom: 4px;
+        border-radius: var(--xp-r);
+    }
+
+    .xp-builder .xp-loading .well-h {
+        height: 17px;
+    }
+
+    /* Shown by the Data pane and the builder when the model's metadata could not be loaded. */
+    .xp-unavailable {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 12px;
+        color: var(--xp-fg2);
+    }
+
+    .xp-unavailable b {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--xp-fg);
+    }
+
+    .xp-unavailable b i {
+        color: var(--xp-warn);
+    }
+}

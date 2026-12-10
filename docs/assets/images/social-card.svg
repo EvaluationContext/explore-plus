@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="'Segoe UI', Inter, system-ui, sans-serif">
+  <!-- The link preview image for the Explore+ docs site. social-card.png is this file rendered at 1200 by 630. -->
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect width="1200" height="10" fill="#117865"/>
+
+  <!-- the mark -->
+  <g transform="translate(80 86)">
+    <rect width="72" height="72" rx="17" fill="#117865"/>
+    <g transform="scale(3)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.6 5.5H6.8v13h2.8"/><path d="M14.4 5.5h2.8v13h-2.8"/><path d="M12 9.2v5.6M9.2 12h5.6"/>
+    </g>
+  </g>
+  <text x="172" y="137" font-size="44" font-weight="700" fill="#242424" letter-spacing="-1">Explore+</text>
+
+  <text font-size="66" font-weight="600" letter-spacing="-2.5" fill="#242424">
+    <tspan x="80" y="280">Explore your model</tspan>
+    <tspan x="80" y="358">in Fabric.</tspan>
+    <tspan x="80" y="436" fill="#117865">Take it to Excel.</tspan>
+  </text>
+  <text x="80" y="528" font-size="27" fill="#616161">A community Fabric App for DAX queries.</text>
+  <text x="80" y="566" font-size="21" fill="#8a8a8a">Not a Microsoft product.</text>
+
+  <!-- the DAX card -->
+  <g transform="translate(760 96)">
+    <rect x="6" y="10" width="368" height="222" rx="20" fill="#000000" opacity=".06"/>
+    <rect width="368" height="222" rx="20" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+    <text x="26" y="42" font-size="20" font-weight="600" fill="#242424">DAX query</text>
+    <g font-family="Consolas, 'Cascadia Mono', monospace" font-size="16.5" fill="#242424">
+      <text x="26" y="80"><tspan fill="#1d4ed8">EVALUATE</tspan></text>
+      <text x="26" y="104"><tspan fill="#1d4ed8">SUMMARIZECOLUMNS</tspan> (</text>
+      <text x="52" y="128">'Date'[Year],</text>
+      <text x="52" y="152">'Product'[Category],</text>
+      <text x="52" y="176"><tspan fill="#a31515">"Total Sales"</tspan>, [Total Sales]</text>
+      <text x="26" y="200">)</text>
+    </g>
+  </g>
+
+  <!-- the Excel card -->
+  <g transform="translate(700 346)">
+    <rect x="6" y="10" width="428" height="212" rx="20" fill="#000000" opacity=".06"/>
+    <rect width="428" height="212" rx="20" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+    <text x="26" y="42" font-size="20" font-weight="600" fill="#242424">Excel</text>
+    <text x="402" y="42" font-size="16" fill="#117865" text-anchor="end">.xlsx</text>
+    <rect x="26" y="62" width="376" height="30" fill="#e7f3ef"/>
+    <path d="M26 62H402M26 92H402M26 122H402M26 152H402M26 182H402M26 62V182M112 62V182M262 62V182M402 62V182" fill="none" stroke="#d1d1d1" stroke-width="1.5"/>
+    <g font-size="15.5" fill="#242424">
+      <g font-weight="600"><text x="38" y="83">Year</text><text x="124" y="83">Category</text><text x="390" y="83" text-anchor="end">Total Sales</text></g>
+      <text x="38" y="113">2026</text><text x="124" y="113">Electronics</text><text x="390" y="113" text-anchor="end">4,812,300</text>
+      <text x="38" y="143">2026</text><text x="124" y="143">Furniture</text><text x="390" y="143" text-anchor="end">3,104,870</text>
+      <text x="38" y="173">2026</text><text x="124" y="173">Clothing</text><text x="390" y="173" text-anchor="end">2,296,410</text>
+    </g>
+  </g>
+</svg>

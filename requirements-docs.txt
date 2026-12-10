@@ -1,0 +1,7 @@
+# Python packages for the documentation site (zensical.toml, docs/).
+# The app itself needs none of this: it is a Node project, see package.json.
+#
+# Zensical - static site generator (successor to Material for MkDocs).
+# Search and GLightbox are built in; Markdown, Pygments and
+# pymdown-extensions are pulled in as Zensical dependencies.
+zensical==0.0.69

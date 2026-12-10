@@ -1,0 +1,624 @@
+/* The results area. Nested under .results as well as .xp-app so these rules win over the shell's ported ones wherever both apply. */
+.xp-app {
+    .results {
+        /* Header: the two views as tabs. The one in front takes the title style from the design. */
+        .xp-res-tabs {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+        }
+
+        .xp-res-tabs button.mut:hover:not(:disabled) {
+            color: var(--xp-fg);
+        }
+
+        .rsw {
+            margin-left: 0;
+        }
+
+        .rsw button:disabled {
+            color: var(--xp-fg3);
+        }
+
+        .stat .lnk,
+        .xp-res-note .lnk,
+        .xp-placeholder .lnk,
+        .xp-res-grid-empty .lnk,
+        .mf .lnk {
+            text-decoration: underline;
+        }
+
+        .xp-res-spinner {
+            width: 10px;
+            height: 10px;
+            border: 1.5px solid var(--xp-brand-tint2);
+            border-top-color: var(--xp-brand);
+            border-radius: 50%;
+            animation: xp-res-spin 0.8s linear infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .xp-res-spinner {
+                animation: none;
+            }
+        }
+
+        .xp-res-view {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        /*
+         * While a query runs, the result of the run before it is dimmed and blurred where it lies, under a note that
+         * the query is running. Each part is dimmed, not the body around them, because a filter on the body would
+         * become what the column menu is placed against. The short delay keeps a query that answers at once from flashing.
+         */
+        .xp-res-view > .xp-res-note,
+        .xp-res-view > .res-b > * {
+            transition: opacity 0.15s, filter 0.15s;
+        }
+
+        .xp-res-view[data-running] > .xp-res-note,
+        .xp-res-view[data-running] > .res-b > * {
+            opacity: 0.45;
+            filter: blur(1.5px);
+            transition-delay: 0.12s;
+        }
+
+        /* Laid over the view, not in its flow, so nothing moves when it comes and goes. */
+        .xp-res-running {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            display: grid;
+            place-items: center;
+            cursor: progress;
+        }
+
+        .xp-res-running-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border: 1px solid var(--xp-stroke2);
+            border-radius: var(--xp-r2);
+            background: var(--xp-surface);
+            box-shadow: var(--xp-shadow1);
+            color: var(--xp-fg2);
+            animation: xp-res-arrive 0.15s 0.12s backwards;
+        }
+
+        .xp-res-running-card .xp-res-spinner {
+            width: 12px;
+            height: 12px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .xp-res-view > .xp-res-note,
+            .xp-res-view > .res-b > * {
+                transition: none;
+            }
+
+            .xp-res-running-card {
+                animation: none;
+            }
+        }
+
+        .xp-res-note {
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 12px;
+            border-top: 1px solid var(--xp-stroke);
+            background: var(--xp-canvas);
+        }
+
+        .xp-res-note > i {
+            color: var(--xp-fg2);
+        }
+
+        .xp-res-note.warn {
+            background: var(--xp-warn-tint);
+        }
+
+        .xp-res-note.warn > i {
+            color: var(--xp-warn);
+        }
+
+        /* Grid. Row and header heights are fixed because the virtualiser positions rows from them (see ResultsGrid.tsx). */
+        .xp-res-grid table {
+            table-layout: fixed;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .xp-res-grid th,
+        .xp-res-grid td {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .xp-res-grid th {
+            height: 26px;
+            padding: 0 12px;
+            z-index: 2;
+        }
+
+        .xp-res-grid td {
+            height: 24px;
+            padding: 0 12px;
+        }
+
+        .xp-res-grid th.i,
+        .xp-res-grid td.i {
+            padding: 0 8px 0 4px;
+            width: auto;
+        }
+
+        .xp-res-grid tbody tr:hover td {
+            background: var(--xp-surface2);
+        }
+
+        /* Cells are selected whole, as a block, and copied; the browser selecting their text as well would fight that. */
+        .xp-res-grid tbody td {
+            user-select: none;
+        }
+
+        .xp-res-grid tbody tr td.xp-res-sel {
+            background: var(--xp-brand-tint);
+        }
+
+        .xp-res-grid tbody td.xp-res-anchor {
+            box-shadow: inset 0 0 0 1px var(--xp-brand);
+        }
+
+        /*
+         * The grid takes the keyboard for the arrow keys, select all and copy. Its focus mark is drawn inside, where the
+         * results area does not clip it, and only until a cell is selected: from then on the selection shows where the keys go.
+         */
+        .xp-res-grid:focus-visible {
+            outline: 2px solid var(--xp-brand);
+            outline-offset: -2px;
+        }
+
+        .xp-res-grid[data-selection]:focus-visible {
+            outline: 0;
+        }
+
+        .xp-res-grid .xp-res-pad td {
+            height: auto;
+            padding: 0;
+            border: 0;
+        }
+
+        .xp-res-th {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+        }
+
+        th.r .xp-res-th {
+            justify-content: flex-end;
+        }
+
+        /* A column sized to its content keeps its whole label, so the label only gives way in a column the viewer has narrowed, or one longer than the widest a column makes itself. The funnel never does. */
+        .xp-res-th .ell {
+            flex: 0 0 auto;
+            max-width: calc(100% - 24px);
+        }
+
+        /* In a column squeezed to fit the pane or narrowed by the viewer, the type gives way before the label does. */
+        .xp-res-th small {
+            flex: 0 1000 auto;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* The edge of a header, dragged to resize its column. It lies in the cell's padding, clear of the funnel. */
+        .xp-res-edge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 9px;
+            cursor: col-resize;
+            /* A drag on a touch screen resizes the column and does not scroll the grid. */
+            touch-action: none;
+            user-select: none;
+        }
+
+        /* A short line marks where to take hold; the whole edge lights up under the pointer, with keyboard focus and while dragged. */
+        .xp-res-edge::after {
+            content: "";
+            position: absolute;
+            top: 6px;
+            right: 0;
+            bottom: 6px;
+            width: 1px;
+            background: var(--xp-stroke2);
+        }
+
+        .xp-res-edge:hover::after,
+        .xp-res-edge:focus-visible::after,
+        .xp-res-edge[data-resizing]::after {
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--xp-brand);
+        }
+
+        /* The line is the focus mark: the cell clips an outline drawn around the edge. */
+        .xp-res-edge:focus-visible {
+            outline: 0;
+        }
+
+        .xp-res-sorted {
+            margin-left: 4px;
+            color: var(--xp-brand);
+        }
+
+        .xp-res-hf {
+            flex: none;
+            display: inline-grid;
+            place-items: center;
+            width: 20px;
+            height: 20px;
+            margin-left: 4px;
+            border-radius: var(--xp-r);
+            color: var(--xp-fg3);
+        }
+
+        .xp-res-hf .hf {
+            margin: 0;
+            color: inherit;
+        }
+
+        .xp-res-hf:hover,
+        .xp-res-hf[aria-expanded="true"] {
+            background: var(--xp-stroke);
+            color: var(--xp-fg);
+        }
+
+        .xp-res-hf.on {
+            background: var(--xp-brand-tint);
+            color: var(--xp-brand);
+        }
+
+        .xp-res-grid-empty {
+            position: sticky;
+            left: 0;
+            padding: 14px 12px;
+            color: var(--xp-fg3);
+        }
+
+        /* Menus: real buttons and checkboxes inside the design's .menu / .mi. */
+        .menu button.mi {
+            width: 100%;
+            text-align: left;
+        }
+
+        .menu .mi .ell {
+            flex: 1;
+        }
+
+        .xp-res-check {
+            position: absolute;
+            width: 13px;
+            height: 13px;
+            margin: 0;
+            opacity: 0;
+            /* Above the drawn box, so a click on the box lands on the real checkbox. */
+            z-index: 1;
+        }
+
+        .xp-res-check:focus-visible + .cb {
+            outline: 2px solid var(--xp-brand);
+            outline-offset: 1px;
+        }
+
+        .cb.some {
+            background: var(--xp-brand);
+            border-color: var(--xp-brand);
+        }
+
+        .cb.some::after {
+            content: "";
+            width: 7px;
+            border-top: 1.5px solid #fff;
+        }
+
+        /* The column menu is placed against the viewport so the grid can keep scrolling under its own overflow. */
+        .xp-res-colmenu {
+            position: fixed;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            min-height: 0;
+            font-weight: 400;
+            white-space: normal;
+        }
+
+        .xp-res-colmenu:focus {
+            outline: 0;
+        }
+
+        .xp-res-colmenu > * {
+            flex: none;
+        }
+
+        .xp-res-colmenu-find {
+            margin: 6px 4px 4px;
+        }
+
+        .xp-res-colmenu > .xp-res-colmenu-values {
+            flex: 0 1 auto;
+            min-height: 56px;
+            overflow: auto;
+        }
+
+        /* Messages */
+        .xp-res-messages {
+            flex: 1;
+            min-width: 0;
+            overflow: auto;
+        }
+
+        .xp-res-msg {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding: 4px 12px;
+            border-bottom: 1px solid var(--xp-stroke);
+        }
+
+        .xp-res-msg > i {
+            align-self: center;
+            color: var(--xp-brand);
+        }
+
+        .xp-res-msg time {
+            flex: none;
+            color: var(--xp-fg2);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .xp-res-msg-kind {
+            flex: none;
+            width: 104px;
+            font-weight: 600;
+        }
+
+        .xp-res-msg-text {
+            min-width: 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .xp-res-msg.err {
+            box-shadow: inset 3px 0 0 var(--xp-err);
+            background: color-mix(in srgb, var(--xp-err) 5%, transparent);
+        }
+
+        .xp-res-msg.err > i,
+        .xp-res-msg.err .xp-res-msg-kind {
+            color: var(--xp-err);
+        }
+
+        .xp-res-msg.warn > i,
+        .xp-res-msg.warn .xp-res-msg-kind {
+            color: var(--xp-warn);
+        }
+
+        /* Visual */
+        .viz:first-child {
+            border-left: 0;
+        }
+
+        /* The pickers open menus, which the design's clipped one-line header would cut off. */
+        .viz-h {
+            height: auto;
+            min-height: 30px;
+            flex-wrap: wrap;
+            row-gap: 2px;
+            padding: 3px 10px;
+            overflow: visible;
+        }
+
+        .xp-res-viz-types {
+            display: inline-flex;
+            gap: 2px;
+        }
+
+        .vt:hover {
+            background: var(--xp-bg);
+        }
+
+        .vt.on:hover {
+            background: var(--xp-brand-tint);
+        }
+
+        .xp-res-pick {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .xp-res-pick-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            max-width: 190px;
+            line-height: 18px;
+            background: var(--xp-surface);
+            color: var(--xp-fg);
+        }
+
+        .xp-res-pick-btn:hover,
+        .xp-res-pick-btn[aria-expanded="true"] {
+            border-color: var(--xp-brand);
+        }
+
+        .xp-res-pick-menu {
+            left: 0;
+            min-width: 200px;
+            max-height: 220px;
+            overflow: auto;
+            white-space: normal;
+        }
+
+        .xp-res-pick-menu.end {
+            left: auto;
+            right: 0;
+        }
+
+        .xp-res-chart-frame {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            min-height: 0;
+        }
+
+        .xp-res-chart,
+        .xp-res-chart .xp-res-chart-layer {
+            position: absolute;
+            inset: 0;
+            display: block;
+            overflow: hidden;
+        }
+
+        /*
+         * Text in a chart: labels in the secondary colour, the title in the primary one, as in Power BI's Fluent 2 theme.
+         * These are the sizes VegaChart.tsx lays the chart out with; the shell's rule for the design's static chart is smaller.
+         */
+        .xp-res-chart text {
+            font-size: 12px;
+        }
+
+        .xp-res-chart .role-title text {
+            font-size: 15px;
+            fill: var(--xp-fg);
+        }
+
+        /* The table and the visual side by side share the width as the divider between them says. */
+        .res-b.split > .grid {
+            flex-grow: calc(1 - var(--xp-viz-share, 0.5));
+        }
+
+        .res-b.split > .viz {
+            flex-grow: var(--xp-viz-share, 0.5);
+            border-left: 0;
+        }
+
+        /* Refresh and Auto refresh sit at the end of the visual's header, the size of the type buttons beside them. */
+        .xp-res-viz-actions {
+            display: inline-flex;
+            gap: 6px;
+            margin-left: auto;
+        }
+
+        .viz-h .btn {
+            height: 22px;
+            padding: 0 8px;
+            flex: none;
+        }
+
+        .viz-h .btn i {
+            width: 14px;
+            height: 14px;
+        }
+
+        .xp-res-auto.on {
+            background: var(--xp-brand-tint);
+            border-color: var(--xp-brand-tint2);
+            color: var(--xp-brand);
+            font-weight: 600;
+        }
+
+        .xp-res-viz-note {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            padding: 16px;
+            text-align: center;
+            color: var(--xp-fg3);
+        }
+
+        .xp-res-chart-frame > .xp-res-viz-note {
+            position: absolute;
+            inset: 0;
+        }
+
+        /* A note that offers something to do: the words, then the button under them. */
+        .xp-res-viz-note:has(> button) {
+            align-content: center;
+            gap: 10px;
+        }
+
+        .xp-res-viz-note > .lnk {
+            text-decoration: underline;
+        }
+
+        .xp-res-viz-wait {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Says the chart is not drawn from the table's rows, and offers its query. */
+        .xp-res-viz-own {
+            flex: none;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2px 12px;
+            padding: 2px 10px 4px;
+            font-size: 11px;
+            color: var(--xp-fg2);
+        }
+
+        .xp-res-viz-own .lnk {
+            text-decoration: underline;
+            white-space: nowrap;
+        }
+
+        .xp-res-viz-own .lnk:disabled {
+            color: var(--xp-fg3);
+            text-decoration: none;
+        }
+
+        .xp-res-viz-dax {
+            width: min(520px, 70vw);
+            max-height: 320px;
+            padding: 8px 10px;
+        }
+
+        .xp-res-viz-dax pre {
+            margin: 0;
+            font-family: var(--xp-mono, Consolas, "Courier New", monospace);
+            font-size: 12px;
+            color: var(--xp-fg);
+            white-space: pre;
+            user-select: text;
+        }
+    }
+}
+
+@keyframes xp-res-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes xp-res-arrive {
+    from {
+        opacity: 0;
+    }
+}

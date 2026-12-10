@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore+: design mockup</title>
+<style>
+:root{
+  --brand:#117865; --brand-hover:#0c695a; --brand-tint:#e6f2ef; --brand-tint2:#b9dcd3;
+  --chrome:#ebebeb; --bg:#f3f3f3; --canvas:#f0f0f0; --surface:#fff; --surface2:#fafafa;
+  --stroke:#e0e0e0; --stroke2:#c7c7c7; --fg:#242424; --fg2:#616161; --fg3:#8a8a8a; --line:#3b3a39;
+  --kw:#0000ff; --fn:#3165bb; --str:#a31515; --num:#098658; --com:#008000; --ref:#001080;
+  --warn:#bc4b09; --warn-tint:#fdf3ea; --err:#b10e1c;
+  --shadow:0 4px 12px rgba(0,0,0,.14),0 0 2px rgba(0,0,0,.12); --shadow1:0 1px 2px rgba(0,0,0,.14),0 0 2px rgba(0,0,0,.08);
+  --r:4px; --r2:6px;
+}
+body[data-mode=wireframe]{
+  --brand:#3d3d3d; --brand-hover:#3d3d3d; --brand-tint:#ececec; --brand-tint2:#cfcfcf;
+  --chrome:#f3f3f3; --bg:#fff; --canvas:#fff; --surface:#fff; --surface2:#fff;
+  --stroke:#9a9a9a; --stroke2:#6f6f6f; --fg:#1f1f1f; --fg2:#4d4d4d; --fg3:#767676; --line:#1f1f1f;
+  --kw:#1f1f1f; --fn:#1f1f1f; --str:#4d4d4d; --num:#4d4d4d; --com:#767676; --ref:#1f1f1f;
+  --warn:#3d3d3d; --warn-tint:#f3f3f3; --err:#3d3d3d;
+  --shadow:none; --shadow1:none; --r:0; --r2:0;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:12px/1.4 "Segoe UI","Segoe UI Variable Text",system-ui,sans-serif;color:var(--fg);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+i[data-ic]{display:inline-flex;width:16px;height:16px;flex:none}
+i[data-ic] svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.sp{flex:1}
+.mut{color:var(--fg2)} .sb{font-weight:600}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+
+/* mockup switcher, outside the design */
+.modebar{flex:none;height:36px;background:#1b1a19;color:#d2d0ce;display:flex;align-items:center;gap:12px;padding:0 12px}
+.modebar b{color:#fff}
+.seg{display:inline-flex;border:1px solid #605e5c;border-radius:4px;overflow:hidden}
+.seg button{padding:3px 12px}
+.seg button.on{background:#fff;color:#1b1a19;font-weight:600}
+body.bare .modebar{display:none}
+
+.stage{flex:1;display:flex;min-height:0}
+.portal{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--chrome)}
+
+/* Fabric portal chrome: host, not part of the app */
+.p-top{flex:none;height:40px;display:flex;align-items:center;gap:12px;padding:0 14px;color:var(--fg2);font-size:13px}
+.p-top>*{opacity:.7}
+.p-search{flex:0 1 420px;height:26px;border:1px solid var(--stroke2);border-radius:var(--r);background:var(--surface);display:flex;align-items:center;gap:8px;padding:0 10px;margin:0 auto}
+.avatar{width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center}
+.p-body{flex:1;display:flex;min-height:0}
+.p-rail{flex:none;width:56px;display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:4px;color:var(--fg2)}
+.p-rail div{width:50px;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;border-radius:var(--r);opacity:.7}
+.p-rail div.on{background:var(--surface);color:var(--brand);opacity:1;font-weight:600}
+.p-rail i{width:20px;height:20px}
+.hostnote{display:none}
+
+/* the app */
+.app{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--bg);border:1px solid var(--stroke);border-width:1px 0 0 1px;position:relative}
+.rtabs{flex:none;height:30px;display:flex;align-items:flex-end;gap:20px;padding:0 14px;font-size:13px}
+.rtabs .rt{padding:0 1px 3px;border-bottom:2px solid transparent}
+.rtabs .rt.on{font-weight:600;border-bottom-color:var(--brand)}
+.rtabs .who{align-self:center;font-size:12px;color:var(--fg2)}
+.ribbon{flex:none;margin:4px 6px 6px;height:38px;display:flex;align-items:center;gap:1px;padding:0 8px;background:var(--surface);border-radius:var(--r2);box-shadow:var(--shadow1);position:relative}
+.tb{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:var(--r);white-space:nowrap}
+.tb:hover{background:var(--bg)}
+.tb .fx{font:italic 600 13px Georgia,serif}
+.sep{width:1px;height:20px;background:var(--stroke);margin:0 6px;flex:none}
+.menu{display:none;position:absolute;z-index:40;top:calc(100% + 2px);background:var(--surface);border:1px solid var(--stroke2);border-radius:var(--r2);box-shadow:var(--shadow);padding:4px;min-width:230px}
+.menu.open{display:block}
+.menu .mi{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--r);cursor:default}
+.menu .mi:hover,.menu .mi.on{background:var(--brand-tint)}
+.menu .mi.off{color:var(--fg3)}
+.menu .mh{font-size:11px;color:var(--fg2);padding:6px 8px 2px;font-weight:600}
+.menu .mf{font-size:11px;color:var(--fg2);padding:6px 8px;border-top:1px solid var(--stroke);margin-top:4px}
+.menu .ms{display:block;font-size:11px;color:var(--fg2)}
+.pill{font-size:11px;padding:0 7px;border-radius:10px;border:1px solid var(--stroke2);color:var(--fg2);white-space:nowrap;line-height:16px}
+.pill.brand{border-color:var(--brand-tint2);background:var(--brand-tint);color:var(--brand)}
+.pill.warn{border-color:var(--warn);background:var(--warn-tint);color:var(--warn)}
+.find{display:flex;align-items:center;gap:6px;height:26px;border:1px solid var(--stroke2);border-radius:var(--r);padding:0 8px;color:var(--fg3);background:var(--surface)}
+
+.a-main{flex:1;display:flex;min-height:0;border-top:1px solid var(--stroke)}
+.center{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--surface)}
+.banner{flex:none;display:flex;align-items:center;gap:8px;padding:5px 12px;background:var(--canvas);border-bottom:1px solid var(--stroke)}
+.banner .lnk{text-decoration:underline}
+.runbar{flex:none;display:flex;align-items:center;gap:6px;padding:6px 8px;position:relative}
+.btn{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--r);border:1px solid var(--stroke2);background:var(--surface);white-space:nowrap}
+.btn.run{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn.run:hover{background:var(--brand-hover)}
+.btn.dis{background:var(--canvas);border-color:var(--stroke);color:var(--fg3)}
+.inp{border:1px solid var(--stroke2);border-radius:var(--r);padding:1px 8px;min-width:56px;background:var(--surface)}
+
+.panes{flex:1;display:flex;min-height:0;border-top:1px solid var(--stroke)}
+.pane{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border-left:1px solid var(--stroke);position:relative}
+.pane.first{border-left:0}
+.pane[hidden]{display:none}
+.pane-h{flex:none;height:28px;white-space:nowrap;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--stroke);color:var(--fg2)}
+.pane-h b{color:var(--fg)}
+
+.builder{padding:10px 12px;flex:1}
+.well{margin-bottom:12px}
+.well-h{display:flex;align-items:center;gap:6px;font-weight:600;margin-bottom:5px}
+.well-h .add{margin-left:auto;color:var(--brand);font-weight:400;display:inline-flex;gap:3px;align-items:center}
+.row{display:flex;align-items:center;gap:7px;min-height:26px;padding:2px 7px;border:1px solid var(--stroke);border-radius:var(--r);background:var(--surface);margin-bottom:4px}
+.row i{color:var(--fg2)}
+.row i.g{color:var(--fg3);width:12px}
+.row .x{margin-left:auto;color:var(--fg3);font-size:11px;white-space:nowrap}
+.row .fx{font:italic 600 12px Georgia,serif;color:var(--fg2)}
+.row .x{display:inline-flex;align-items:center;gap:6px}
+.row .x i{width:13px;height:13px}
+.inp.op{display:inline-flex;align-items:center;gap:6px;min-width:0;padding:0 6px}
+.p-rail div{white-space:nowrap}
+
+.code{flex:1;font:12px/19px Consolas,"Cascadia Mono","Courier New",monospace;padding:6px 0;color:var(--fg)}
+.code>div{padding-left:58px;position:relative;white-space:pre;height:19px}
+.code>div[hidden]{display:none}
+.code>div::before{content:attr(data-n);position:absolute;left:0;width:30px;text-align:right;color:var(--fg3)}
+.code>div.cur{box-shadow:inset 0 0 0 1px var(--stroke)}
+.fold{position:absolute;left:40px;top:5px;width:6px;height:6px;border:solid var(--fg2);border-width:0 1.3px 1.3px 0;transform:rotate(45deg);cursor:pointer}
+.folded>.fold{transform:rotate(-45deg);top:6px;left:39px}
+.folded::after{content:"\22EF";margin-left:6px;padding:0 4px;border:1px solid var(--stroke2);border-radius:3px;color:var(--fg2);background:var(--canvas)}
+.code .guide{border-left:1px solid var(--stroke)}
+.code .k{color:var(--kw)} .code .f{color:var(--fn)} .code .s{color:var(--str)} .code .n{color:var(--num)} .code .c{color:var(--com)} .code .b{color:var(--ref)}
+.caret{display:inline-block;width:0;height:15px;border-left:1.5px solid var(--fg);vertical-align:-3px;position:relative}
+.suggest{position:absolute;left:-30px;top:18px;width:262px;background:var(--surface);border:1px solid var(--stroke2);box-shadow:var(--shadow);z-index:35;white-space:normal;font:12px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--fg)}
+.suggest .si{display:flex;align-items:center;gap:7px;padding:2px 8px}
+.suggest .si i{color:var(--fg2)}
+.suggest .si.on{background:var(--brand-tint)}
+.suggest .si em{margin-left:auto;font-style:normal;color:var(--fg3);font-size:11px}
+.suggest .sd{display:block;border-top:1px solid var(--stroke);padding:5px 8px;font-size:11px;color:var(--fg2)}
+.suggest code{display:block;margin-top:2px;white-space:normal;font:11px Consolas,monospace}
+.suggest.hide{display:none}
+
+.model{flex:1;min-height:0;background:var(--canvas);display:flex}
+.model svg{flex:1;min-width:0;font-family:inherit}
+.model .card{fill:var(--surface);filter:drop-shadow(0 1px 2px rgba(0,0,0,.22))}
+body[data-mode=wireframe] .model .card{filter:none;stroke:var(--stroke2)}
+.model .hl{stroke:var(--stroke)}
+.model .ico{fill:none;stroke:var(--fg);stroke-width:1.2}
+.model .used{fill:var(--brand)}
+.model text{font-size:11px;fill:var(--fg)}
+.model text.t{font-size:12px;font-weight:600}
+.model text.u{font-weight:600}
+.model text.dots{fill:var(--fg2);font-weight:700;letter-spacing:1px}
+.model path.rel{fill:none;stroke:var(--line);stroke-width:1}
+.model path.rel.inq{stroke:var(--brand);stroke-width:1.6}
+.model .mk{fill:var(--surface);stroke:var(--line);stroke-width:.8}
+.model .mk.inq{stroke:var(--brand)}
+.model text.mt{font-size:9px;font-weight:700;text-anchor:middle}
+.model path.chev{fill:none;stroke:var(--brand);stroke-width:1.2}
+.model path.arr{fill:var(--line)}
+
+.results{flex:none;height:330px;border-top:1px solid var(--stroke);display:flex;flex-direction:column;position:relative}
+.res-h{flex:none;height:34px;display:flex;align-items:center;gap:14px;padding:0 12px}
+.res-h .ttl{font-size:14px;font-weight:600}
+.stat{display:inline-flex;align-items:center;gap:5px;color:var(--fg2)}
+.stat b{color:var(--fg)}
+.switch{display:inline-flex;align-items:center;gap:6px;color:var(--fg2)}
+.switch u{width:30px;height:16px;border-radius:8px;border:1px solid var(--stroke2);position:relative;background:var(--surface)}
+.switch u::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:var(--fg2)}
+.switch.on u{background:var(--brand);border-color:var(--brand)}
+.switch.on u::after{left:16px;background:#fff}
+.res-b{flex:1;display:flex;min-height:0;border-top:1px solid var(--stroke)}
+.grid{flex:1 1 0;overflow:auto;min-width:0}
+table{border-collapse:collapse;width:100%}
+th,td{padding:3px 12px;border-bottom:1px solid var(--stroke);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface2);font-weight:600;border-bottom-color:var(--stroke2)}
+th small{font-weight:400;color:var(--fg3);margin-left:6px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.i{color:var(--fg3);width:36px;text-align:right}
+.timing{flex:none;width:384px;border-left:1px solid var(--stroke);padding:8px 10px;overflow:auto}
+.timing[hidden]{display:none}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--stroke);border-radius:var(--r)}
+.tile{padding:5px 8px;border-left:1px solid var(--stroke)}
+.tile:first-child{border-left:0}
+.tile .l{font-weight:600;display:flex;align-items:center;gap:5px}
+.tile .v{font-size:15px;font-weight:600;line-height:1.3}
+.tile .p{font-size:11px;color:var(--brand)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.stack{display:flex;height:4px;margin-top:6px}
+.p1{background:var(--brand)} .p3{background:var(--fg3)}
+.th4{margin:9px 0 3px;font-weight:600;display:flex;gap:6px;align-items:center}
+.th4 span{font-weight:400;color:var(--fg2);margin-left:auto}
+.runs{display:flex;align-items:flex-end;gap:5px;height:24px}
+.runs i{flex:1;background:var(--brand-tint2)}
+.runs i.now{background:var(--brand)}
+.runs i.cold{background:var(--fg3)}
+.timing td,.timing th{padding:2px 6px}
+.timing td i{display:block;height:6px;background:var(--brand-tint2)}
+.kv{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--fg2)}
+.lnk{color:var(--brand)}
+
+.qtabs{flex:none;height:30px;display:flex;align-items:center;gap:4px;padding:0 8px;background:var(--bg);border-top:1px solid var(--stroke)}
+.qtabs .nav{color:var(--fg3);width:12px}
+.qt{height:24px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;color:var(--fg2);border:1px solid transparent}
+.qt.on{background:var(--surface);border-color:var(--stroke2);color:var(--fg);border-bottom:2px solid var(--brand)}
+.qplus{width:24px;height:24px;background:var(--brand);color:#fff;display:grid;place-items:center;border-radius:2px}
+
+.side{flex:none;display:flex;flex-direction:column;min-height:0;position:relative;background:var(--surface);border-right:1px solid var(--stroke)}
+.side.q{width:224px}
+.side.d{width:238px}
+.dim{color:var(--fg3);font-size:11px;white-space:nowrap}
+.add{cursor:pointer}
+.ph{flex:none;display:flex;align-items:center;gap:6px;height:38px;padding:0 10px 0 12px;font-size:15px;font-weight:600}
+.ph i{color:var(--fg2);width:14px}
+.ptabs{display:flex;gap:18px;padding:0 12px;margin-bottom:8px}
+.ptabs span{padding-bottom:3px;border-bottom:2px solid transparent;color:var(--fg2)}
+.ptabs span.on{color:var(--fg);font-weight:600;border-bottom-color:var(--brand)}
+.sh{font-size:11px;font-weight:600;color:var(--fg2);padding:6px 12px 3px;display:flex;align-items:center;gap:6px}
+.scroll{flex:1;overflow:auto;min-height:0}
+.qi{display:flex;gap:8px;padding:4px 6px 4px 24px;align-items:flex-start;border-left:2px solid transparent}
+.qi.on{background:var(--brand-tint);border-left-color:var(--brand)}
+.qi i{margin-top:1px;color:var(--fg2)}
+.qi small{display:block;font-size:11px;color:var(--fg2)}
+.qi.err i{color:var(--err)}
+.picker{display:flex;align-items:center;gap:8px;width:100%;height:34px;padding:0 8px;border:1px solid var(--stroke2);border-radius:var(--r);background:var(--surface);text-align:left}
+.picker small{display:block;font-size:10px;line-height:1.1;color:var(--fg2)}
+.picker .nm{display:block;line-height:1.2;font-weight:600}
+.tree{padding:0 6px 8px}
+.tr{display:flex;align-items:center;gap:6px;height:24px;padding:0 6px;border-radius:var(--r)}
+.tr.c{padding-left:24px}
+.tr i{color:var(--fg2)}
+.tr:hover{background:var(--bg)}
+.tr.sel{background:var(--brand-tint)}
+.tr .act{margin-left:auto;font-size:11px;color:var(--brand);border:1px solid var(--brand-tint2);border-radius:var(--r);padding:0 5px;background:var(--surface)}
+.cb{width:13px;height:13px;border:1px solid var(--stroke2);border-radius:2px;flex:none;display:grid;place-items:center}
+.cb.on{background:var(--brand);border-color:var(--brand)}
+.cb.on::after{content:"";width:7px;height:4px;border:solid #fff;border-width:0 0 1.5px 1.5px;transform:rotate(-45deg) translateY(-1px)}
+
+.a-status{position:relative;flex:none;height:28px;display:flex;align-items:center;gap:14px;padding:0 10px;border-top:1px solid var(--stroke);background:var(--bg);color:var(--fg2)}
+.a-status span{display:inline-flex;align-items:center;gap:5px}
+.vsw{display:inline-flex;gap:4px;height:100%}
+.vsw button{display:inline-flex;align-items:center;gap:6px;padding:0 8px;border-bottom:2px solid transparent;color:var(--fg)}
+.vsw button.on{font-weight:600;border-bottom-color:var(--fg)}
+.zoom{width:90px;height:2px;background:var(--stroke2);position:relative}
+.zoom::after{content:"";position:absolute;left:44px;top:-5px;width:2px;height:12px;background:var(--fg)}
+
+/* result grid: sort and filter from the header */
+.hf{width:11px;height:11px;margin-left:6px;color:var(--fg3);vertical-align:-1px;cursor:pointer}
+th .menu{text-align:left}
+.grid:has(.menu.open){overflow:visible;position:relative;z-index:6}
+
+/* result visual */
+:root{--c1:#118dff;--c2:#12239e}
+body[data-mode=wireframe]{--c1:#a6a6a6;--c2:#3d3d3d}
+.rsw{display:inline-flex;border:1px solid var(--stroke2);border-radius:var(--r);overflow:hidden;margin-left:6px}
+.rsw button{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-left:1px solid var(--stroke2)}
+.rsw button:first-child{border-left:0}
+.rsw button.on{background:var(--brand-tint);color:var(--brand);font-weight:600}
+.rsw i{width:14px;height:14px}
+.grid[hidden],.viz[hidden]{display:none}
+.viz{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border-left:1px solid var(--stroke);position:relative}
+.grid[hidden]+.viz{border-left:0}
+.viz-h{flex:none;height:30px;display:flex;align-items:center;gap:6px;padding:0 10px;white-space:nowrap;overflow:hidden}
+.vt{width:24px;height:22px;display:grid;place-items:center;border-radius:var(--r);color:var(--fg2);flex:none}
+.vt.on{background:var(--brand-tint);color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand-tint2)}
+.viz-b{flex:1;min-height:0;display:flex;padding:0 8px 4px}
+.viz-b svg{flex:1;min-width:0;font-family:inherit}
+.viz-b text{font-size:10px;fill:var(--fg2)}
+.viz-b text.tt{font-size:11px;font-weight:600;fill:var(--fg)}
+.viz-b .gl{stroke:var(--stroke);stroke-width:1}
+body[data-mode=wireframe] .viz-h{padding-right:36px}
+
+/* saved query hover card, row menu, version history */
+.tr{position:relative}
+.side.q .scroll{overflow:visible}
+.hov{display:none;position:absolute;left:34px;top:100%;z-index:45;width:256px;background:var(--surface);border:1px solid var(--stroke2);border-radius:var(--r);box-shadow:var(--shadow);padding:8px 10px;white-space:normal;font-weight:400;color:var(--fg)}
+.hov b{display:block;margin-bottom:2px}
+.hov small{display:block;color:var(--fg2);margin-top:5px;font-size:11px}
+.tr:hover>.hov,.hov.show{display:block}
+.tr:has(.menu.open)>.hov{display:none}
+.mi .lnk{margin-left:8px}
+
+/* Monaco find/replace widget, multi-cursor, shortcut keys */
+.fx{font:italic 600 13px Georgia,serif}
+.findw{display:none;position:absolute;top:28px;right:14px;z-index:30;width:322px;background:var(--surface);border:1px solid var(--stroke2);border-top:0;box-shadow:var(--shadow);padding:5px 6px}
+.finding .findw{display:block}
+.finding .code{padding-top:70px}
+.fr{display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.fr:last-child{margin:0}
+.fr>i{color:var(--fg2);width:14px;height:14px}
+.fi{flex:1;display:flex;align-items:center;gap:3px;height:23px;border:1px solid var(--stroke2);padding:0 3px 0 6px;font:11.5px Consolas,monospace;min-width:0}
+.fi.act{border-color:var(--brand)}
+.ft{width:18px;height:18px;display:grid;place-items:center;border-radius:3px;font:11px "Segoe UI",sans-serif;color:var(--fg2);flex:none}
+.ft.on{background:var(--brand-tint);color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.fc{color:var(--fg2);white-space:nowrap;width:44px;font-size:11px}
+.fb{font-size:11px;padding:1px 7px;border:1px solid var(--stroke2);border-radius:3px;white-space:nowrap}
+.finding .hit{background:#f8dfb5;border-radius:2px}
+.finding .hit.now{background:#f2a65e}
+body[data-mode=wireframe] .finding .hit{background:#dcdcdc}
+body[data-mode=wireframe] .finding .hit.now{background:#b5b5b5;outline:1px solid #1f1f1f}
+.mc{display:none}
+.multi .mc{display:inline-block;width:0;height:15px;border-left:1.5px solid var(--fg);vertical-align:-3px}
+.multi .caret{display:none}
+.multi>div.cur{box-shadow:none}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;margin:6px 0 2px;align-items:baseline}
+.kbd{font:10.5px Consolas,monospace;border:1px solid #bdb8a6;border-bottom-width:2px;border-radius:3px;padding:0 4px;background:#fff;white-space:nowrap}
+
+/* wireframe annotations */
+.pin{display:none;position:absolute;z-index:50;width:20px;height:20px;border-radius:50%;background:#c2410c;color:#fff;font:700 11px/20px "Segoe UI",sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
+.notes{display:none;flex:none;width:700px;overflow:auto;background:#fffdf7;border-left:2px solid #1f1f1f;padding:12px 14px;line-height:1.45}
+.notes h3{margin:0 0 4px;font-size:14px}
+.notes ol{list-style:none;margin:10px 0 0;padding:0;column-count:2;column-gap:18px}
+.notes li{position:relative;padding:0 0 9px 28px;break-inside:avoid}
+.notes li>b:first-child{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#c2410c;color:#fff;font-size:11px;line-height:20px;text-align:center}
+.tg{display:inline-block;font-size:10px;font-weight:700;padding:0 5px;border-radius:3px;border:1px solid;margin-right:3px;white-space:nowrap}
+.tg.d{color:#0b5a4a;border-color:#0b5a4a;background:#e6f2ef}
+.tg.s{color:#8a4b00;border-color:#8a4b00;background:#fdf3e0}
+.tg.x{color:#8f1220;border-color:#8f1220;background:#fbe9eb}
+.tg.a{color:#3d3d3d;border-color:#6f6f6f;background:#f3f3f3}
+.notes code{font:11px Consolas,monospace;background:#f1efe6;padding:0 3px}
+body[data-mode=wireframe] .notes{display:block}
+body[data-mode=wireframe] .pin{display:block}
+body[data-mode=wireframe] .pane-h{padding-right:36px}
+body[data-mode=wireframe] .p-top,body[data-mode=wireframe] .p-rail{background:repeating-linear-gradient(45deg,#f6f6f6 0 6px,#e8e8e8 6px 12px)}
+body[data-mode=wireframe] .hostnote{display:inline;font-weight:600;color:#1f1f1f;opacity:1;background:#fff;padding:0 6px;border:1px dashed #6f6f6f}
+body[data-mode=wireframe] .app{border-width:2px 0 0 2px;border-color:#1f1f1f}
+body[data-mode=wireframe] .ribbon{border:1px solid var(--stroke)}
+body[data-mode=wireframe] .avatar{background:#3d3d3d}
+</style>
+</head>
+<body data-mode="visual">
+
+<div class="modebar">
+  <b>Explore+</b> design mockup
+  <span class="seg" id="modeSeg"><button data-m="wireframe">Wireframe</button><button data-m="visual" class="on">Visual</button></span>
+  <span>Try: the view switcher bottom left, fold markers in the editor gutter, Find, Define measure, the Table and Visual toggles, hover or the ... menu on a saved query, the model picker and Export.</span>
+</div>
+
+<div class="stage">
+<div class="portal">
+  <div class="p-top">
+    <i data-ic="waffle"></i><span class="sb">Fabric</span>
+    <span>Sales Analytics</span><i data-ic="chevR" style="width:12px"></i><span>Explore+</span>
+    <span class="hostnote">Fabric portal chrome (host). The app is the framed area below.</span>
+    <span class="p-search"><i data-ic="search"></i>Search</span>
+    <i data-ic="more"></i><span class="avatar">JD</span>
+  </div>
+  <div class="p-body">
+    <nav class="p-rail">
+      <div><i data-ic="home"></i>Home</div>
+      <div><i data-ic="builder"></i>Workspaces</div>
+      <div><i data-ic="cube"></i>OneLake</div>
+      <div><i data-ic="history"></i>Monitor</div>
+      <div><i data-ic="more"></i>More</div>
+      <div class="on"><i data-ic="code"></i>Explore+</div>
+    </nav>
+
+    <main class="app">
+      <!-- ribbon tabs, as in Power BI -->
+      <div class="rtabs">
+        <span class="rt on">Home</span><span class="rt">Help</span>
+        <span class="sp"></span>
+        <span class="who">Running as jake@contoso.com</span>
+      </div>
+
+      <!-- compact ribbon, as in DAX query view -->
+      <div class="ribbon">
+        <button class="tb"><i data-ic="format"></i>Format</button>
+        <button class="tb"><i data-ic="comment"></i>Comment</button>
+        <button class="tb"><i data-ic="uncomment"></i>Uncomment</button>
+        <button class="tb" id="findBtn"><i data-ic="search"></i>Find</button>
+        <button class="tb" id="replaceBtn"><i data-ic="replace"></i>Replace</button>
+        <button class="tb"><i data-ic="palette"></i>Command palette</button>
+        <span class="sep"></span>
+        <span style="position:relative">
+          <button class="tb" id="defineBtn"><span class="fx">fx</span>Define measure<i data-ic="chevD" style="width:12px"></i></button>
+          <div class="menu" id="defineMenu" style="left:0;width:310px">
+            <div class="mi"><span class="fx">fx</span><span>Define measure<span class="ms">Copy the selected measure into DEFINE</span></span></div>
+            <div class="mi"><span class="fx">fx</span><span>Define dependent measures<span class="ms">Also define every measure it references</span></span></div>
+            <div class="mi"><span class="fx">fx</span><span>Define and expand measure<span class="ms">Inline the referenced measures into one expression</span></span></div>
+            <div class="mi"><i data-ic="plus"></i><span>New query measure</span></div>
+          </div>
+        </span>
+        <span class="sep"></span>
+        <button class="tb"><i data-ic="save"></i>Save</button>
+        <span style="position:relative">
+          <button class="tb" id="exportBtn"><i data-ic="excel"></i>Export<i data-ic="chevD" style="width:12px"></i></button>
+          <b class="pin" style="top:-6px;right:-14px">10</b>
+          <div class="menu" id="exportMenu" style="left:0;width:330px">
+            <div class="mi"><i data-ic="copy"></i><span>Copy to clipboard<span class="ms">Paste straight into Excel</span></span></div>
+            <div class="mi"><i data-ic="table"></i><span>Static<span class="ms">Workbook with a copy of the current result (.xlsx)</span></span></div>
+            <div class="mi"><i data-ic="link"></i><span>Linked table<span class="ms">Connection file carrying this query. Opens in Excel as a refreshable table (.odc)</span></span></div>
+            <div class="mi"><i data-ic="builder"></i><span>PivotTable on the model<span class="ms">Connection file to the model, no query (.odc)</span></span></div>
+          </div>
+        </span>
+        <button class="tb"><i data-ic="import"></i>Open from Excel</button>
+        <span class="sp"></span>
+        <i data-ic="chevU" class="mut"></i>
+      </div>
+
+      <div class="a-main">
+        <!-- left panes, as in a Fabric warehouse, lakehouse or SQL database: Queries (with the model on top), then Data -->
+        <aside class="side q">
+          <b class="pin" style="top:9px;right:34px">11</b>
+          <div class="ph">Queries<span class="sp"></span><i data-ic="chevLL"></i></div>
+          <div style="padding:0 10px 8px;position:relative">
+            <button class="picker" id="pickerBtn">
+              <i data-ic="cube"></i>
+              <span class="ell"><small>Sales Analytics</small><span class="nm">Retail Sales</span></span>
+              <span class="sp"></span><span class="pill brand">Certified</span><i data-ic="chevD" style="width:12px"></i>
+            </button>
+            <b class="pin" style="top:-8px;right:2px">1</b>
+            <div class="menu" id="pickerMenu" style="left:10px;width:330px">
+              <div class="find" style="margin:4px"><i data-ic="search"></i>Search models</div>
+              <div class="mh">Sales Analytics</div>
+              <div class="mi on"><i data-ic="cube"></i><span>Retail Sales<span class="ms">5 tables, 14 measures</span></span><span class="sp"></span><span class="pill brand">Certified</span></div>
+              <div class="mi"><i data-ic="cube"></i><span>Finance P&amp;L<span class="ms">9 tables, 41 measures</span></span><span class="sp"></span><span class="pill">Promoted</span></div>
+              <div class="mh">Supply Chain</div>
+              <div class="mi"><i data-ic="cube"></i><span>Inventory<span class="ms">7 tables, 22 measures</span></span></div>
+              <div class="mi off"><i data-ic="lock"></i><span>Supplier Scorecard<span class="ms">You need Build permission on this model</span></span></div>
+              <div class="mf">3 of 4 registered models are available to you. Queries run as you, so row-level security applies. Models are registered by the app owner.</div>
+            </div>
+          </div>
+          <div class="scroll tree">
+            <div class="tr"><i data-ic="chevD" style="width:12px"></i><i data-ic="folder"></i>Saved queries<span class="sp"></span><i data-ic="plus" style="width:13px"></i></div>
+            <div class="tr c sel"><i data-ic="builder"></i><span class="ell">Margin by category</span><span class="sp"></span><i data-ic="more" id="qMoreBtn" style="width:14px;cursor:pointer"></i><span class="hov"><b>Margin by category</b>Sales and margin % by product category for the last two years. Margin % is overridden in the query to treat missing sales as zero.<small>Builder query. Saved today 10:42. 5 earlier versions.</small></span>
+              <div class="menu" id="qMenu" style="left:118px;top:22px;width:206px;min-width:0">
+                <div class="mi"><i data-ic="code"></i>Open in new tab</div>
+                <div class="mi"><i data-ic="pencil"></i>Rename<span class="sp"></span><span class="dim">F2</span></div>
+                <div class="mi"><i data-ic="comment"></i>Edit description</div>
+                <div class="mi on"><i data-ic="history"></i>Version history<span class="sp"></span><i data-ic="chevR" style="width:12px"></i></div>
+                <div class="mi"><i data-ic="copy"></i>Duplicate</div>
+                <div class="mi"><i data-ic="close"></i>Delete</div>
+                <div class="menu open" style="left:100%;top:84px;width:292px;margin-left:2px">
+                  <div class="mh">Version history</div>
+                  <div class="mi"><span>Today 10:42<span class="ms">Builder query</span></span><span class="sp"></span><span class="pill brand">Current</span></div>
+                  <div class="mi on"><span>Today 09:15<span class="ms">Builder query</span></span><span class="sp"></span><span class="lnk">Preview</span><span class="lnk sb">Restore</span></div>
+                  <div class="mi"><span>Yesterday 16:40<span class="ms">Builder query</span></span></div>
+                  <div class="mi"><span>4 Dec 11:02<span class="ms">DAX only</span></span></div>
+                  <div class="mi"><span>2 Dec 14:30<span class="ms">Builder query</span></span></div>
+                  <div class="mi"><span>28 Nov 09:05<span class="ms">Builder query</span></span></div>
+                  <div class="mf">Saving over a query keeps the five before it. Restoring one makes it current and keeps what it replaced.</div>
+                </div>
+              </div>
+            </div>
+            <div class="tr c"><i data-ic="builder"></i><span class="ell">Top 20 customers</span><span class="hov h1"><b>Top 20 customers</b>Customers ranked by Total Sales for the selected year, with margin. Used for the monthly account review.<small>Builder query. Saved today 10:31. 2 earlier versions.</small></span></div>
+            <div class="tr c"><i data-ic="code"></i><span class="ell">YoY by store</span><span class="sp"></span><span class="dim">DAX only</span><span class="hov"><b>YoY by store</b>No description.<small>DAX only. Saved 3 Dec 15:20. No earlier versions.</small></span></div>
+            <div class="tr c"><i data-ic="builder"></i><span class="ell">Returns by brand</span><span class="hov"><b>Returns by brand</b>Returned quantity and value by brand, current quarter.<small>Builder query. Saved 1 Dec 09:48. 1 earlier version.</small></span></div>
+            <div class="tr" style="margin-top:6px"><i data-ic="chevD" style="width:12px"></i><i data-ic="history"></i>Recent runs</div>
+            <div class="qi"><i data-ic="check"></i><span class="ell">10:42 Margin by category<small>10 rows, 412 ms</small></span></div>
+            <div class="qi"><i data-ic="check"></i><span class="ell">10:41 Margin by category<small>10 rows, 420 ms</small></span></div>
+            <div class="qi err"><i data-ic="warn"></i><span class="ell">10:38 Margin by category<small>Cannot find table 'Prodcut'</small></span></div>
+            <div class="qi"><i data-ic="check"></i><span class="ell">10:31 Top 20 customers<small>20 rows, 1,902 ms</small></span></div>
+          </div>
+        </aside>
+
+        <aside class="side d">
+          <b class="pin" style="top:9px;right:34px">7</b>
+          <div class="ph">Data<span class="sp"></span><i data-ic="chevLL"></i></div>
+          <div style="padding:0 10px 6px"><div class="find"><i data-ic="search"></i>Search</div></div>
+          <div class="scroll tree">
+            <div class="tr"><i data-ic="chevD" style="width:12px"></i><i data-ic="table"></i>Sales</div>
+            <div class="tr c"><span class="cb on"></span><i data-ic="calc"></i>Total Sales</div>
+            <div class="tr c"><span class="cb"></span><i data-ic="calc"></i>Total Cost</div>
+            <div class="tr c"><span class="cb"></span><i data-ic="calc"></i>Margin</div>
+            <div class="tr c sel"><span class="cb on"></span><i data-ic="calc"></i>Margin %<span class="act">fx Define</span></div>
+            <div class="tr c"><span class="cb"></span><i data-ic="calc"></i>Sales PY</div>
+            <div class="tr c"><span class="cb"></span><i data-ic="sigma"></i>Quantity</div>
+            <div class="tr"><i data-ic="chevD" style="width:12px"></i><i data-ic="table"></i>Product</div>
+            <div class="tr c"><span class="cb on"></span><i data-ic="none"></i>Category</div>
+            <div class="tr c"><span class="cb"></span><i data-ic="none"></i>Subcategory</div>
+            <div class="tr c"><span class="cb"></span><i data-ic="none"></i>Brand</div>
+            <div class="tr"><i data-ic="chevD" style="width:12px"></i><i data-ic="table"></i>Date</div>
+            <div class="tr c"><span class="cb on"></span><i data-ic="sigma"></i>Year</div>
+            <div class="tr c"><span class="cb"></span><i data-ic="none"></i>Quarter</div>
+            <div class="tr c"><span class="cb"></span><i data-ic="none"></i>Month</div>
+            <div class="tr"><i data-ic="chevR" style="width:12px"></i><i data-ic="table"></i>Customer</div>
+            <div class="tr"><i data-ic="chevR" style="width:12px"></i><i data-ic="table"></i>Store</div>
+          </div>
+        </aside>
+
+        <section class="center">
+          <div class="banner"><i data-ic="info"></i><span><b>This query is generated from the builder.</b> Editing the DAX by hand detaches it. <span class="lnk">Learn more</span></span><span class="sp"></span><i data-ic="close" class="mut"></i></div>
+          <div class="runbar">
+            <button class="btn run"><i data-ic="play"></i>Run</button>
+            <button class="btn dis"><i data-ic="stop"></i>Cancel</button>
+            <span class="pill brand" style="margin-left:6px">Builder in sync</span>
+            <span class="sp"></span>
+            <span class="mut">Row limit</span><span class="inp">1,000</span>
+          </div>
+          <div class="panes">
+            <!-- builder -->
+            <div class="pane" data-pane="builder">
+              <b class="pin" style="top:4px;right:8px">3</b>
+              <div class="pane-h"><b>Builder</b></div>
+              <div class="builder">
+                <div class="well">
+                  <div class="well-h">Columns and measures<span class="add"><i data-ic="plus" style="width:12px"></i>Add</span></div>
+                  <div class="row"><i data-ic="grip" class="g"></i>Date[Year]</div>
+                  <div class="row"><i data-ic="grip" class="g"></i>Product[Category]</div>
+                  <div class="row"><i data-ic="grip" class="g"></i><i data-ic="calc"></i>Total Sales<span class="x"><i data-ic="pencil" title="Edit for this query"></i></span></div>
+                  <div class="row"><i data-ic="grip" class="g"></i><i data-ic="calc"></i>Margin %<span class="x"><span class="pill warn">Query override</span><i data-ic="pencil" title="Edit for this query"></i></span></div>
+                </div>
+                <div class="well">
+                  <div class="well-h">Filters<span class="add"><i data-ic="plus" style="width:12px"></i>Add</span></div>
+                  <div class="row"><i data-ic="filter"></i>Date[Year]<span class="inp op">In<i data-ic="chevD" style="width:10px;height:10px"></i></span><span class="pill">2025</span><span class="pill">2026</span></div>
+                </div>
+                <div class="well" style="position:relative">
+                  <b class="pin" style="top:-4px;right:60px">5</b>
+                  <div class="well-h">Query measures<span class="add"><i data-ic="plus" style="width:12px"></i>New</span></div>
+                  <div class="row"><span class="fx">fx</span>Margin %<span class="x">overrides model measure, edited</span></div>
+                  <div class="row"><span class="fx">fx</span>Margin<span class="x">dependency of Margin %</span></div>
+                </div>
+                <div class="well">
+                  <div class="well-h">Sort</div>
+                  <div class="row"><i data-ic="sort"></i>Date[Year]<span class="x">Descending</span></div>
+                  <div class="row"><i data-ic="sort"></i>Total Sales<span class="x">Descending</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DAX -->
+            <div class="pane" data-pane="dax">
+              <b class="pin" style="top:4px;right:8px">4</b>
+              <div class="pane-h"><b>DAX query</b><span class="sp"></span><span>F1 for commands</span><span>Ln 13, Col 21</span></div>
+              <b class="pin" style="top:36px;right:344px">9</b>
+              <div class="findw">
+                <div class="fr"><span class="fi act"><span class="ell" style="flex:1">\[Total (\w+)\]</span><span class="ft" title="Match case (Alt+C)">Aa</span><span class="ft" title="Match whole word (Alt+W)"><u>ab</u></span><span class="ft on" title="Use regular expression (Alt+R)">.*</span></span><span class="fc">4 of 5</span><i data-ic="arrU"></i><i data-ic="arrD"></i><i data-ic="close"></i></div>
+                <div class="fr"><span class="fi"><span class="ell" style="flex:1">[Net $1]</span></span><span class="fb">Replace</span><span class="fb">Replace all</span></div>
+              </div>
+              <div class="code" id="code">
+<div data-n="1" data-fold="5"><span class="k">DEFINE</span></div>
+<div data-n="2" data-fold="3">    <span class="k">MEASURE</span> Sales<span class="b">[Margin %]</span> =   <span class="c">// overrides the model measure</span></div>
+<div data-n="3">        <span class="f">DIVIDE</span> ( <span class="b">[Margin]</span>, <span class="b hit">[Total Sales]</span>, <span class="n">0</span> )</div>
+<div data-n="4" data-fold="5" class="folded">    <span class="k">MEASURE</span> Sales<span class="b">[Margin]</span> =     <span class="c">// dependency, unchanged</span></div>
+<div data-n="5">        <span class="b hit">[Total Sales]</span> - <span class="b hit">[Total Cost]</span></div>
+<div data-n="6"> </div>
+<div data-n="7"><span class="k">EVALUATE</span></div>
+<div data-n="8" data-fold="15"><span class="f">SUMMARIZECOLUMNS</span> (</div>
+<div data-n="9">    <span class="s">'Date'</span><span class="b">[Year]</span>,</div>
+<div data-n="10">    <span class="s">'Product'</span><span class="b">[Category]</span>,</div>
+<div data-n="11">    <span class="f">TREATAS</span> ( { <span class="n">2025</span>, <span class="n">2026</span> }, <span class="s">'Date'</span><span class="b">[Year]</span> ),</div>
+<div data-n="12">    <span class="mc"></span><span class="s">"Total Sales"</span>, <span class="b hit now">[Total Sales]</span>,</div>
+<div data-n="13" class="cur">    <span class="mc"></span><span class="s">"Sales PY"</span>, <span class="b">[Sal</span><span class="caret"><span class="suggest" id="suggest">
+<span class="si on"><i data-ic="calc"></i>Sales PY<em>measure</em></span>
+<span class="si"><i data-ic="calc"></i>Sales YoY %<em>measure</em></span>
+<span class="si"><i data-ic="calc"></i>Total Sales<em>measure</em></span>
+<span class="si"><i data-ic="table"></i>Sales<em>table</em></span>
+<span class="si"><i data-ic="format"></i>SAMEPERIODLASTYEAR<em>function</em></span>
+<span class="sd"><b>Sales PY</b>, Sales table, currency<br><code>CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )</code></span>
+</span></span></div>
+<div data-n="14">    <span class="mc"></span><span class="s">"Margin %"</span>, <span class="b">[Margin %]</span></div>
+<div data-n="15">)</div>
+<div data-n="16"><span class="k">ORDER BY</span> <span class="s">'Date'</span><span class="b">[Year]</span> <span class="k">DESC</span>, <span class="b hit">[Total Sales]</span> <span class="k">DESC</span></div>
+              </div>
+            </div>
+
+            <!-- model view -->
+            <div class="pane" data-pane="model" hidden>
+              <b class="pin" style="top:4px;right:8px">6</b>
+              <div class="pane-h"><b>Model view</b><span class="sp"></span><span class="lnk">Tables in query</span><span class="lnk">Fit</span></div>
+              <div class="model" id="model"></div>
+            </div>
+          </div>
+
+          <!-- results + timing -->
+          <div class="results">
+            <b class="pin" style="top:7px;left:292px">8</b>
+            <div class="res-h">
+              <span class="ttl">Results</span><span class="mut">Messages</span>
+              <span class="rsw" id="resViews"><button data-r="grid" class="on"><i data-ic="table"></i>Table</button><button data-r="viz" class="on"><i data-ic="vcol"></i>Visual</button></span>
+              <span class="sp"></span>
+              <span class="stat"><b>10</b> rows</span>
+              <span class="stat"><b>4</b> columns</span>
+              <span class="stat"><i data-ic="timer"></i><b>412 ms</b></span>
+              <i data-ic="chevDD" class="mut"></i>
+            </div>
+            <div class="res-b">
+              <div class="grid">
+                <table>
+                  <thead><tr><th></th><th>Year<small>Int64</small><i data-ic="filter" class="hf"></i></th><th>Category<small>String</small><i data-ic="filter" class="hf" id="colBtn"></i>
+                    <div class="menu" id="colMenu" style="left:0;top:100%;width:226px;font-weight:400;white-space:normal">
+                      <div class="mi"><i data-ic="arrU"></i>Sort ascending</div>
+                      <div class="mi"><i data-ic="arrD"></i>Sort descending</div>
+                      <div class="find" style="margin:6px 4px 4px"><i data-ic="search"></i>Search values</div>
+                      <div class="mi"><span class="cb on"></span>(Select all)</div>
+                      <div class="mi"><span class="cb on"></span>Clothing</div>
+                      <div class="mi"><span class="cb on"></span>Electronics</div>
+                      <div class="mi"><span class="cb on"></span>Furniture</div>
+                      <div class="mi"><span class="cb on"></span>Grocery</div>
+                      <div class="mi"><span class="cb on"></span>Toys</div>
+                      <div class="mf">Sorts and filters the rows already returned. The query is not run again. <span class="lnk">Add to query</span></div>
+                    </div></th><th class="r">Total Sales<small>Decimal</small><i data-ic="filter" class="hf"></i></th><th class="r">Margin %<small>Double</small><i data-ic="filter" class="hf"></i></th></tr></thead>
+                  <tbody>
+                    <tr><td class="i">1</td><td>2026</td><td>Electronics</td><td class="r">4,812,300</td><td class="r">31.2%</td></tr>
+                    <tr><td class="i">2</td><td>2026</td><td>Furniture</td><td class="r">3,104,870</td><td class="r">27.8%</td></tr>
+                    <tr><td class="i">3</td><td>2026</td><td>Clothing</td><td class="r">2,296,410</td><td class="r">42.5%</td></tr>
+                    <tr><td class="i">4</td><td>2026</td><td>Grocery</td><td class="r">1,875,020</td><td class="r">18.4%</td></tr>
+                    <tr><td class="i">5</td><td>2026</td><td>Toys</td><td class="r">962,150</td><td class="r">35.1%</td></tr>
+                    <tr><td class="i">6</td><td>2025</td><td>Electronics</td><td class="r">4,390,640</td><td class="r">30.6%</td></tr>
+                    <tr><td class="i">7</td><td>2025</td><td>Furniture</td><td class="r">2,987,300</td><td class="r">26.9%</td></tr>
+                    <tr><td class="i">8</td><td>2025</td><td>Clothing</td><td class="r">2,410,980</td><td class="r">41.7%</td></tr>
+                    <tr><td class="i">9</td><td>2025</td><td>Grocery</td><td class="r">1,790,400</td><td class="r">18.9%</td></tr>
+                    <tr><td class="i">10</td><td>2025</td><td>Toys</td><td class="r">884,720</td><td class="r">33.8%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- the same result as a visual, to cover what the Explore item does -->
+              <div class="viz" id="viz">
+                <b class="pin" style="top:5px;right:8px">13</b>
+                <div class="viz-h">
+                  <span class="vt on" title="Clustered column"><i data-ic="vcol"></i></span><span class="vt" title="Clustered bar"><i data-ic="vbar"></i></span><span class="vt" title="Line"><i data-ic="vline"></i></span><span class="vt" title="Matrix"><i data-ic="builder"></i></span>
+                  <span class="sep"></span>
+                  <span class="mut">Axis</span><span class="pill">Category</span><span class="mut">Legend</span><span class="pill">Year</span><span class="mut">Values</span><span class="pill">Total Sales</span>
+                </div>
+                <div class="viz-b" id="chart"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- open queries as tabs, as in DAX query view -->
+          <div class="qtabs">
+            <i data-ic="chevL" class="nav"></i><i data-ic="chevR" class="nav"></i>
+            <span class="qt on">Margin by category</span>
+            <span class="qt">Top 20 customers</span>
+            <span class="qplus"><i data-ic="plus" style="width:14px;height:14px"></i></span>
+          </div>
+        </section>
+      </div>
+
+      <!-- bottom bar: view switcher where Power BI has Model view / DAX query view / TMDL view -->
+      <footer class="a-status">
+        <b class="pin" style="top:-14px;left:2px">2</b>
+        <b class="pin" style="top:4px;right:400px">12</b>
+        <span class="vsw" id="views">
+          <button data-v="builder" class="on"><i data-ic="builder"></i>Builder</button>
+          <button data-v="dax" class="on"><i data-ic="code"></i>DAX query view</button>
+          <button data-v="model"><i data-ic="model"></i>Model view</button>
+        </span>
+        <span class="sep"></span>
+        <span>Query 1 of 2</span>
+        <span class="sp"></span>
+        <span>Retail Sales</span>
+        <span>Timeout 5 min</span>
+        <span>Read only</span>
+        <span>-<i class="zoom"></i>+ 100%</span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<aside class="notes">
+  <h3>Wireframe notes</h3>
+  <div><span class="tg d">Documented</span><span class="tg s">Needs a spike</span><span class="tg x">Not available</span><span class="tg a">App logic</span></div>
+  <ol>
+    <li><b>1</b><span class="tg d">Documented</span><span class="tg s">Needs a spike</span><b>Model picker.</b> Top of the Queries pane, where a Fabric warehouse or lakehouse shows its name. It drives both left panes. Lists the <code>fabric-semanticmodel</code> connectors declared in <code>rayfin.yml</code>, one per model, any workspace. Adding a model means <code>rayfin up</code>. Queries run as the viewer, so each model is probed with a one-row query and greyed out without Build. Spike: the itemless Fabric IQ connector takes an artifact ID per call and has <code>listTools()</code> / <code>callTool()</code>; if it exposes discovery and query tools the list could be any model the viewer can reach.</li>
+    <li><b>2</b><span class="tg a">App logic</span><b>View switcher.</b> Bottom left, where Power BI has Model view, DAX query view and TMDL view. Unlike Power BI each one is a toggle: any one fills the canvas, any two or three sit side by side. Results stay docked below.</li>
+    <li><b>3</b><span class="tg a">App logic</span><b>Builder.</b> Same shape as DAX Studio's: Columns / Measures, Filters with operators that depend on the data type, Order By, a New measure button and a pencil to override a model measure. DAX Studio's builder is one-way (Edit Query sends the DAX to the editor). Here the builder state is saved as JSON next to the DAX and stays the source of truth while "in sync". Hand-editing the DAX detaches the query (shown as "DAX only"); it re-attaches if the text still parses to the builder shape.</li>
+    <li><b>4</b><span class="tg a">App logic</span><span class="tg s">Needs a spike</span><b>Editor.</b> Monaco, the same editor as DAX query view, with DAX highlighting and code folding from the gutter (line 4 is folded here). Completion for tables, columns and measures comes from the model metadata, functions and signatures from a bundled list. No live error squiggles: errors come back from the model when the query runs. <b>Format</b> sends the query to DAX Formatter; an outbound call from a Fabric App is untested, and it is the one place query text leaves Fabric.</li>
+    <li><b>5</b><span class="tg d">Documented</span><b>Query measures.</b> Three commands, as in DAX Studio. <b>Define measure</b> copies a model measure into <code>DEFINE MEASURE</code> so it can be edited for this query only. <b>Define dependent measures</b> also follows the <code>[Measure]</code> references. <b>Define and expand</b> inlines those references into one expression. <code>INFO.VIEW.MEASURES</code> only returns <code>[Expression]</code> to users with write permission on the model, so Build-only users can add new query measures but cannot pull in existing definitions.</li>
+    <li><b>6</b><span class="tg s">Needs a spike</span><b>Model view.</b> Cards and relationship lines drawn like Power BI's model view, from <code>INFO.VIEW.TABLES / COLUMNS / RELATIONSHIPS</code> run through the same connector. The API accepts INFO functions; whether Build is enough to run them is not documented. Positions are auto-laid out and saved per user. Tables and fields used by the query are highlighted.</li>
+    <li><b>7</b><span class="tg s">Needs a spike</span><b>Data pane.</b> Its own pane, between Queries and the builder. Tables, columns and measures of the selected model. Tick a field to add it to the builder, drag it into the editor, or use Define on a measure. Same metadata and permission question as 6; hidden objects are filtered out.</li>
+    <li><b>8</b><span class="tg d">Documented</span><span class="tg x">Not available</span><b>Results and duration.</b> The connector has no default row limit, so the app sends <code>resultSetRowCountLimit</code> (1,000 by default, set beside Run). Oversized results come back as an <code>overflow</code> error. Values are shown with the model's format strings where a result column matches a measure or column. Each column header sorts and filters the rows already returned, in the browser, without running the query again; the visual follows. If the row limit was hit the grid says so, since a sort then only covers what was fetched, and "Add to query" moves the sort or filter into the builder instead. Duration is the round trip measured in the browser. There is no timing detail: the connector returns no server timings.</li>
+    <li><b>9</b><span class="tg a">App logic</span><b>Find, replace and editing keys.</b> Monaco's own find widget with match case, whole word and regex, and capture groups in the replacement. Monaco defaults are kept so it behaves like DAX query view and VS Code, with two Ctrl aliases added.<div class="keys"><span><span class="kbd">Ctrl+F</span> <span class="kbd">Ctrl+H</span></span><span>Find, replace. <span class="kbd">Alt+R</span> regex, <span class="kbd">Alt+C</span> case, <span class="kbd">Alt+W</span> word</span><span><span class="kbd">Alt+↑↓</span> <span class="kbd">Ctrl+↑↓</span></span><span>Move line up or down (the Ctrl alias replaces scroll by line)</span><span><span class="kbd">Shift+Alt+↑↓</span></span><span>Copy line up or down</span><span><span class="kbd">Ctrl+Alt+↑↓</span> <span class="kbd">Ctrl+Shift+↑↓</span></span><span>Add a cursor on the line above or below, to edit several rows at once</span><span><span class="kbd">Ctrl+D</span> <span class="kbd">Ctrl+Shift+L</span></span><span>Add the next match, or all matches, to the selection</span><span><span class="kbd">Ctrl+Shift+[</span> <span class="kbd">]</span></span><span>Fold, unfold. <span class="kbd">Ctrl+K Ctrl+0</span> fold all, <span class="kbd">Ctrl+K Ctrl+J</span> unfold all</span><span><span class="kbd">Ctrl+/</span></span><span>Comment or uncomment</span><span><span class="kbd">Ctrl++</span> <span class="kbd">Ctrl+-</span> <span class="kbd">Ctrl+0</span></span><span>Editor text larger, smaller, reset. Also Ctrl+wheel and the zoom slider bottom right. Only while the editor has focus; elsewhere the browser zooms the page</span><span><span class="kbd">Ctrl+Enter</span></span><span>Run. <span class="kbd">Shift+Alt+F</span> format, <span class="kbd">Ctrl+S</span> save, <span class="kbd">F1</span> command palette</span></div></li>
+    <li><b>10</b><span class="tg s">Needs a spike</span><b>Export and reopen.</b> DAX Studio's output modes, minus the ones that need a desktop: Clipboard, Static (<code>.xlsx</code>), Linked (an <code>.odc</code> carrying the connection and the query, which is what DAX Studio writes outside Excel) and a plain <code>.odc</code> for a PivotTable on the model. The builder state rides along as a comment in the query so "Open from Excel" can read it back. Clipboard needs no download; file download from an app framed in the portal is untested.</li>
+    <li><b>11</b><span class="tg d">Documented</span><b>Queries pane and tabs.</b> Its own pane on the far left, as in a Fabric warehouse, lakehouse or SQL database. Saved queries and recent runs for the selected model; switching model switches the list and the Data pane. A saved query can be renamed and given a description, which shows on hover with when it was saved. Saving over a query keeps the five versions before it; the row menu opens the version history to preview or restore one. Open queries are tabs along the bottom. Queries, versions and runs are Rayfin data entities with a per-user row policy. Works in a Pro workspace (PostgreSQL, 1 GB). No Functions needed anywhere in the design.</li>
+    <li><b>12</b><span class="tg d">Documented</span><b>Limits.</b> 5 minute connector timeout. 120 queries per minute per user, 40 on Pro and PPU. No cancel call is documented, so Cancel stops waiting, not the query.</li>
+    <li><b>13</b><span class="tg a">App logic</span><b>Visual.</b> The result can be shown as a table, a visual, or both, to cover what the Explore item does. Drawn in the browser from the result set: column, bar, line and matrix to start. Axis, legend and values are mapped from the builder (first column, second column, measures) and can be changed; a DAX-only query is mapped by column type. The visual settings are saved with the query. There is no save as report.</li>
+  </ol>
+</aside>
+</div>
+
+<script>
+const IC={play:'<path d="M6 4l10 6-10 6z"/>',stop:'<rect x="5" y="5" width="10" height="10"/>',
+format:'<path d="M3 5h14M3 10h9M3 15h12"/>',comment:'<path d="M3 5h9M3 10h14M3 15h7M15 3l-3 5"/>',uncomment:'<path d="M3 5h9M3 10h14M3 15h7M14 3l4 4M18 3l-4 4"/>',
+replace:'<path d="M4 7a5 5 0 0 1 9-2M13 2v3h-3M16 13a5 5 0 0 1-9 2M7 18v-3h3"/>',save:'<path d="M4 4h10l2 2v10H4zM7 4v4h6V4M7 16v-5h6v5"/>',
+excel:'<path d="M4 3h8l4 4v10H4zM12 3v4h4M7.5 10l4 5M11.5 10l-4 5"/>',import:'<path d="M10 12V3M6 7l4-4 4 4M4 16h12"/>',
+builder:'<path d="M3 4h6v5H3zM11 4h6v5h-6zM3 11h6v5H3zM11 11h6v5h-6z"/>',code:'<path d="M7 6l-4 4 4 4M13 6l4 4-4 4"/>',
+model:'<path d="M2 4h6v4H2zM12 3h6v4h-6zM12 13h6v4h-6zM8 6h2v9h2M10 5h2"/>',table:'<path d="M3 4h14v12H3zM3 8h14M8 8v8"/>',
+calc:'<path d="M5 3h10v14H5zM7.5 6h5"/><path stroke-width="1.8" d="M7.6 10h.01M10 10h.01M12.4 10h.01M7.6 13.5h.01M10 13.5h.01M12.4 13.5h.01"/>',
+sigma:'<path d="M14 5H6l4.5 5L6 15h8"/>',none:'',search:'<circle cx="9" cy="9" r="5"/><path d="M13 13l4 4"/>',
+chevD:'<path d="M5 8l5 5 5-5"/>',chevU:'<path d="M5 12l5-5 5 5"/>',chevR:'<path d="M8 5l5 5-5 5"/>',chevL:'<path d="M12 5l-5 5 5 5"/>',
+chevRR:'<path d="M5 5l5 5-5 5M10 5l5 5-5 5"/>',chevLL:'<path d="M15 5l-5 5 5 5M10 5l-5 5 5 5"/>',folder:'<path d="M3 5h5l2 2h7v9H3z"/>',chevDD:'<path d="M5 5l5 5 5-5M5 10l5 5 5-5"/>',
+history:'<circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/>',timer:'<circle cx="10" cy="11" r="6"/><path d="M10 8v3M8 2h4"/>',copy:'<path d="M7 7h9v9H7zM4 13V4h9"/>',
+cube:'<path d="M10 2l7 4v8l-7 4-7-4V6zM3 6l7 4 7-4M10 10v8"/>',filter:'<path d="M3 4h14l-5 6v5l-4 2v-7z"/>',
+sort:'<path d="M6 4v12M3 13l3 3 3-3M14 16V4M11 7l3-3 3 3"/>',plus:'<path d="M10 4v12M4 10h12"/>',
+pencil:'<path d="M4 16l1-4 8-8 3 3-8 8zM12 5l3 3"/>',
+vcol:'<path d="M4 16V9h3v7zM9 16V4h3v12zM14 16v-5h3v5z"/>',vbar:'<path d="M4 4h8v3H4zM4 9h12v3H4zM4 14h5v3H4z"/>',vline:'<path d="M3 15l4-5 4 3 6-8"/>',
+palette:'<path d="M3 5h14v10H3zM6 8.5l2 1.5-2 1.5M10 12h4"/>',arrU:'<path d="M10 15V5M6 9l4-4 4 4"/>',arrD:'<path d="M10 5v10M6 11l4 4 4-4"/>',
+grip:'<path stroke-width="2.2" d="M7 5h.01M13 5h.01M7 10h.01M13 10h.01M7 15h.01M13 15h.01"/>',lock:'<path d="M5 9h10v8H5zM7 9V6a3 3 0 0 1 6 0v3"/>',
+home:'<path d="M3 10l7-6 7 6v7H3z"/>',waffle:'<path stroke-width="2.2" d="M5 5h.01M10 5h.01M15 5h.01M5 10h.01M10 10h.01M15 10h.01M5 15h.01M10 15h.01M15 15h.01"/>',
+more:'<path stroke-width="2.2" d="M5 10h.01M10 10h.01M15 10h.01"/>',check:'<path d="M4 10l4 4 8-8"/>',close:'<path d="M5 5l10 10M15 5L5 15"/>',
+info:'<circle cx="10" cy="10" r="7"/><path d="M10 9v5M10 6v.5"/>',
+link:'<path d="M8 12l4-4M6 10l-2 2a3 3 0 0 0 4 4l2-2M14 10l2-2a3 3 0 0 0-4-4l-2 2"/>',warn:'<path d="M10 3l8 14H2zM10 8v4M10 14.5v.5"/>'};
+document.querySelectorAll('i[data-ic]').forEach(e=>e.innerHTML='<svg viewBox="0 0 20 20">'+(IC[e.dataset.ic]||'')+'</svg>');
+
+// model diagram, drawn like Power BI's model view. A trailing * marks a field the current query uses.
+const W=124,HD=26,RH=17,FT=16;
+const T={Date:{x:14,y:16,c:['Date','Year*','Quarter','Month']},Product:{x:150,y:16,c:['ProductKey','Category*','Subcategory','Brand']},
+Customer:{x:286,y:16,c:['CustomerKey','Customer','Segment','Country']},Store:{x:422,y:16,c:['StoreKey','Store','Region','Format']},
+Sales:{x:218,y:214,c:['OrderDate','ProductKey','CustomerKey','StoreKey','Quantity','Total Sales*','Margin %*'],inq:1}};
+const h=t=>HD+t.c.length*RH+FT,used=t=>t.inq||t.c.some(c=>c.endsWith('*'));
+const mk=(x,y,ch,q)=>`<rect class="mk${q?' inq':''}" x="${x-6}" y="${y-6}" width="12" height="12"/>`+(ch?`<text class="mt" x="${x}" y="${y+3.5}">${ch}</text>`:`<path class="arr" d="M${x-3} ${y-2}h6l-3 4.5z"/>`);
+let s='<svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMid meet">';
+[['Date',244,182],['Product',268,164],['Customer',292,164],['Store',316,182]].forEach(([n,ex,by])=>{
+  const t=T[n],cx=t.x+W/2,y1=t.y+h(t),q=used(t);
+  s+=`<path class="rel${q?' inq':''}" d="M${cx} ${y1}V${by}H${ex}V214"/>`+mk(cx,y1+7,'1',q)+mk(ex,207,'✱',q)+mk(cx,(y1+by)/2+8,'',q);
+});
+for(const n in T){const t=T[n];
+  s+=`<g><rect class="card" x="${t.x}" y="${t.y}" width="${W}" height="${h(t)}" rx="2"/><rect class="ico" x="${t.x+8}" y="${t.y+7}" width="12" height="12" rx="2.5"/><path class="ico" d="M${t.x+11} ${t.y+11.5}h6M${t.x+11} ${t.y+14.5}h6"/>`
+   +`<text class="t" x="${t.x+26}" y="${t.y+17}">${n}</text><text class="dots" x="${t.x+W-20}" y="${t.y+15}">···</text><path class="hl" d="M${t.x} ${t.y+HD}h${W}"/>`;
+  t.c.forEach((c,i)=>{const u=c.endsWith('*'),y=t.y+HD+13+i*RH;
+    s+=(u?`<rect class="used" x="${t.x}" y="${y-11}" width="3" height="${RH-2}"/>`:'')+`<text class="${u?'u':''}" x="${t.x+26}" y="${y}">${c.replace('*','')}</text>`;});
+  s+=`<path class="chev" d="M${t.x+W-18} ${t.y+h(t)-10}l4 4 4-4"/></g>`;}
+document.getElementById('model').innerHTML=s+'</svg>';
+
+// result visual: clustered column of the mock result
+(()=>{const cats=['Electronics','Furniture','Clothing','Grocery','Toys'],ys=[[4390640,2987300,2410980,1790400,884720],[4812300,3104870,2296410,1875020,962150]];
+const X0=40,Y0=196,H=156,GW=92;let c='<svg viewBox="0 0 520 232" preserveAspectRatio="xMidYMid meet"><text class="tt" x="40" y="13">Total Sales by Category and Year</text>';
+['2025','2026'].forEach((l,j)=>c+=`<rect x="${400+j*54}" y="5" width="9" height="9" fill="var(--c${j+1})"/><text x="${413+j*54}" y="13">${l}</text>`);
+for(let t=0;t<=5;t++){const y=Y0-t*H/5;c+=`<path class="gl" d="M${X0} ${y}H510"/><text x="${X0-6}" y="${y+3}" text-anchor="end">${t}M</text>`;}
+cats.forEach((n,i)=>{const x=X0+14+i*GW;ys.forEach((s,j)=>{const h=s[i]/5e6*H;c+=`<rect x="${x+j*32}" y="${Y0-h}" width="30" height="${h}" fill="var(--c${j+1})"/>`;});c+=`<text x="${x+31}" y="${Y0+14}" text-anchor="middle">${n}</text>`;});
+document.getElementById('chart').innerHTML=c+'<text x="275" y="229" text-anchor="middle">Category</text></svg>';})();
+
+const $=id=>document.getElementById(id);
+function setRes(v){$('resViews').querySelectorAll('button').forEach(b=>{const on=v.includes(b.dataset.r);b.classList.toggle('on',on);document.querySelector(b.dataset.r==='grid'?'.grid':'#viz').hidden=!on;});}
+$('resViews').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  const on=[...$('resViews').querySelectorAll('.on')].map(x=>x.dataset.r),i=on.indexOf(b.dataset.r);
+  i<0?on.push(b.dataset.r):on.length>1&&on.splice(i,1);setRes(on);};
+function setMode(m){document.body.dataset.mode=m;$('modeSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));}
+function setViews(v){let first=true;$('views').querySelectorAll('button').forEach(b=>{const on=v.includes(b.dataset.v),p=document.querySelector(`[data-pane=${b.dataset.v}]`);
+  b.classList.toggle('on',on);p.hidden=!on;p.classList.toggle('first',on&&first);if(on)first=false;});}
+setViews(['builder','dax']);
+
+// code folding: a line with data-fold="n" collapses everything down to line n
+const lines=[...$('code').children];
+function refold(){lines.forEach(l=>l.hidden=false);
+  lines.filter(l=>l.classList.contains('folded')).forEach(l=>lines.forEach(x=>{if(+x.dataset.n>+l.dataset.n&&+x.dataset.n<=+l.dataset.fold)x.hidden=true;}));}
+lines.filter(l=>l.dataset.fold).forEach(l=>{const f=document.createElement('b');f.className='fold';l.prepend(f);
+  f.onclick=e=>{e.stopPropagation();l.classList.toggle('folded');refold();};});
+refold();
+
+$('modeSeg').onclick=e=>e.target.dataset.m&&setMode(e.target.dataset.m);
+$('views').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  const on=[...$('views').querySelectorAll('.on')].map(x=>x.dataset.v),i=on.indexOf(b.dataset.v);
+  i<0?on.push(b.dataset.v):on.length>1&&on.splice(i,1);setViews(on);};
+const daxPane=document.querySelector('[data-pane=dax]');
+['findBtn','replaceBtn'].forEach(b=>$(b).onclick=()=>daxPane.classList.toggle('finding'));
+[['pickerBtn','pickerMenu'],['exportBtn','exportMenu'],['defineBtn','defineMenu'],['qMoreBtn','qMenu'],['colBtn','colMenu']].forEach(([b,m])=>$(b).onclick=e=>{e.stopPropagation();$(m).classList.toggle('open');});
+document.addEventListener('click',()=>document.querySelectorAll('.menu.open').forEach(m=>m.classList.remove('open')));
+$('code').onclick=()=>$('suggest').classList.toggle('hide');
+
+// state from the URL hash, e.g. #mode=wireframe&views=dax,model&find=1&multi=1&define=1&picker=1&fold=0&bare=1
+const q=new URLSearchParams(location.hash.slice(1));
+if(q.get('mode'))setMode(q.get('mode'));
+if(q.get('views'))setViews(q.get('views').split(','));
+if(q.get('find'))daxPane.classList.add('finding');
+if(q.get('multi'))$('code').classList.add('multi');
+if(q.get('res'))setRes(q.get('res').split(','));
+if(q.get('define'))$('defineMenu').classList.add('open');
+if(q.get('qmenu'))$('qMenu').classList.add('open');
+if(q.get('colmenu'))$('colMenu').classList.add('open');
+if(q.get('hover'))document.querySelector('.hov.h1').classList.add('show');
+if(q.get('suggest')==='0')$('suggest').classList.add('hide');
+if(q.get('fold')==='0'){lines.forEach(l=>l.classList.remove('folded'));refold();}
+if(q.get('picker'))$('pickerMenu').classList.add('open');
+if(q.get('export'))$('exportMenu').classList.add('open');
+if(q.get('bare'))document.body.classList.add('bare');
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+id: explore-plus
+name: explore-plus
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+    # Only the deployed app's own origin may receive a signed-in session. No localhost origin is listed:
+    # a page on a local port could otherwise sign in against this backend as whoever has it open.
+    # The default is an address that can never be served; it stands in until the first deployment
+    # prints the real origin for rayfin/.env.
+    allowedRedirectUris:
+      - ${RAYFIN_HOSTED_ORIGIN:-https://hosted-origin-not-set.invalid}
+  data:
+    enabled: false
+  storage:
+    enabled: false
+  staticHosting:
+    enabled: true
+    assetAccess: protected
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+  functions:
+    enabled: false
+connectors:
+  - name: model1
+    config:
+      workspaceId: ${RAYFIN_MODEL1_WORKSPACE_ID}
+      itemId: ${RAYFIN_MODEL1_ITEM_ID}
+    auth:
+      type: delegated
+    version: "1"
+    operations:
+      - name: executeQuery
+    type: fabric-semanticmodel

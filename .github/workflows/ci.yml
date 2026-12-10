@@ -1,0 +1,48 @@
+name: ci
+# Checks every pull request and every push to main. It has no secrets and a
+# read-only token, so a pull request from a fork is safe to run. Nothing is
+# deployed from here: docs.yml publishes the site, from main only.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+permissions:
+  contents: read
+# A newer push to the same branch or pull request replaces the run in progress
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  # Required by the rule for main (.github/rulesets/main.json)
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      # The type check stands in for the app build, which reads a deployment's
+      # env file. The demo build below reads none.
+      - run: npx tsc -b
+      - run: npm test
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: 3.x
+      - run: pip install -r requirements-docs.txt
+      # The pages with --strict, then the demo, as docs.yml builds them
+      - run: npm run docs:build
+  # Browser tests, in fixture mode, in the Edge installed on the runner. Required by the rule for main too.
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run e2e

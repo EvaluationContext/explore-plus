@@ -1,0 +1,175 @@
+{#-
+  The home page (docs/index.md sets `template: home.html`). Everything is drawn
+  here and styled by docs/assets/home/home.css, scoped to .xh so no other page
+  changes. The page's Markdown is not rendered: it stays the README-style
+  version GitHub shows, and search still indexes it.
+-#}
+{% extends "main.html" %}
+
+{#- In the tabs block, after the tabs: the base template puts its hero block
+    above them. -#}
+{% block tabs %}
+{{ super() }}
+{% set arrow %}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{% endset %}
+<div class="xh">
+<div class="xh-wrap">
+
+<section class="xh-hero">
+  <div>
+    <p class="xh-gloss xh-fade"><b>Explore+</b><span>a community Fabric App</span></p>
+    <h1 class="xh-title">
+      <span class="xh-word" style="animation-delay:.05s">Explore</span>
+      <span class="xh-word" style="animation-delay:.12s">your</span>
+      <span class="xh-word" style="animation-delay:.19s">model</span><br>
+      <span class="xh-word" style="animation-delay:.26s">in</span>
+      <span class="xh-word" style="animation-delay:.33s">Fabric.</span><br>
+      <em class="xh-word" style="animation-delay:.45s">Take</em>
+      <em class="xh-word" style="animation-delay:.52s">it</em>
+      <em class="xh-word" style="animation-delay:.59s">to</em>
+      <em class="xh-word" style="animation-delay:.66s">Excel.</em>
+    </h1>
+    <p class="xh-lede xh-fade" style="animation-delay:.7s">A Fabric-native way to explore a Power BI semantic model and take the result to Excel. Build a DAX query, export it, and open it again to change it. It runs inside Fabric, as you.</p>
+    <div class="xh-ctas xh-fade" style="animation-delay:.85s">
+      <a class="xh-btn xh-btn--primary" href="{{ 'try-it/' | url }}">Try it {{ arrow }}</a>
+      <a class="xh-btn xh-btn--ghost" href="{{ 'get-started/' | url }}">Get started</a>
+      <a class="xh-btn xh-btn--ghost" href="{{ config.repo_url }}">
+        <span class="xh-btn-ic">{% include ".icons/fontawesome/brands/github.svg" %}</span>Source</a>
+    </div>
+  </div>
+
+  {#- The round trip: the builder writes the DAX, the DAX gives a result,
+      the query goes to Excel and opens in the app again. Field names and
+      figures are the fixture model's, as in the screenshots. -#}
+  <div class="xh-vis xh-fade" style="animation-delay:.3s">
+    <svg class="xh-loop" viewBox="0 0 480 512" role="img" aria-label="A query's round trip: the builder writes the DAX, the DAX returns a result, the query goes to Excel and opens in the app again">
+      <defs>
+        <marker id="xh-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 8 5 1 8.5" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      </defs>
+
+      <g class="xh-links">
+        <path d="M212 130H238" marker-end="url(#xh-arrow)"/>
+        <path d="M276 262V316" marker-end="url(#xh-arrow)"/>
+        <path d="M316 420H346" marker-end="url(#xh-arrow)"/>
+        <path d="M422 350V268" marker-end="url(#xh-arrow)"/>
+      </g>
+
+      <g class="xh-card xh-n1" transform="translate(8 24)">
+        <rect class="xh-shadow" x="3" y="5" width="204" height="184" rx="14"/>
+        <rect class="xh-face" width="204" height="184" rx="14"/>
+        <text class="xh-hd" x="16" y="27">Builder</text>
+        <text class="xh-lbl" x="16" y="47">Columns and measures</text>
+        <text class="xh-add" x="188" y="47" text-anchor="end">+ Add</text>
+        <g class="xh-row"><rect x="16" y="56" width="172" height="24" rx="5"/><text x="27" y="72">Date[Year]</text></g>
+        <g class="xh-row"><rect x="16" y="85" width="172" height="24" rx="5"/><text x="27" y="101">Product[Category]</text></g>
+        <g class="xh-row"><rect x="16" y="114" width="172" height="24" rx="5"/><text x="27" y="130">Total Sales</text></g>
+        <g class="xh-row"><rect x="16" y="143" width="172" height="24" rx="5"/><text x="27" y="159">Margin %</text>
+          <rect class="xh-pill" x="104" y="148" width="76" height="14" rx="7"/><text class="xh-pill-t" x="142" y="158" text-anchor="middle">Query override</text></g>
+      </g>
+
+      <g class="xh-card xh-n2" transform="translate(244 84)">
+        <rect class="xh-shadow" x="3" y="5" width="228" height="178" rx="14"/>
+        <rect class="xh-face" width="228" height="178" rx="14"/>
+        <text class="xh-hd" x="16" y="27">DAX query</text>
+        <g class="xh-code">
+          <text x="16" y="52"><tspan class="xh-kw">EVALUATE</tspan></text>
+          <text x="16" y="67"><tspan class="xh-kw">SUMMARIZECOLUMNS</tspan> (</text>
+          <text x="32" y="82">'Date'[Year],</text>
+          <text x="32" y="97">'Product'[Category],</text>
+          <text x="32" y="112"><tspan class="xh-str">"Total Sales"</tspan>, [Total Sales],</text>
+          <text x="32" y="127"><tspan class="xh-str">"Margin %"</tspan>, [Margin %]</text>
+          <text x="16" y="142">)</text>
+          <text x="16" y="157"><tspan class="xh-kw">ORDER BY</tspan> 'Date'[Year] <tspan class="xh-kw">DESC</tspan></text>
+        </g>
+      </g>
+
+      <g class="xh-card xh-n3" transform="translate(8 322)">
+        <rect class="xh-shadow" x="3" y="5" width="308" height="178" rx="14"/>
+        <rect class="xh-face" width="308" height="178" rx="14"/>
+        <text class="xh-hd" x="16" y="27">Results</text>
+        <g class="xh-toggle"><rect x="204" y="13" width="44" height="20" rx="5"/><text x="226" y="27" text-anchor="middle">Table</text></g>
+        <g class="xh-toggle xh-toggle--on"><rect x="250" y="13" width="44" height="20" rx="5"/><text x="272" y="27" text-anchor="middle">Visual</text></g>
+        {#- Total sales of the query above by category, a column for each year, as the visual charts it. -#}
+        <path class="xh-grid" d="M16 58H292M16 89H292M16 120H292"/>
+        <path class="xh-axis" d="M16 150H292"/>
+        <g class="xh-bars">
+          <rect class="xh-c1" x="26" y="58" width="17" height="92" rx="2"/><rect class="xh-c2" x="45" y="66" width="17" height="84" rx="2"/>
+          <rect class="xh-c1" x="81" y="91" width="17" height="59" rx="2"/><rect class="xh-c2" x="100" y="93" width="17" height="57" rx="2"/>
+          <rect class="xh-c1" x="136" y="106" width="17" height="44" rx="2"/><rect class="xh-c2" x="155" y="104" width="17" height="46" rx="2"/>
+          <rect class="xh-c1" x="191" y="114" width="17" height="36" rx="2"/><rect class="xh-c2" x="210" y="116" width="17" height="34" rx="2"/>
+          <rect class="xh-c1" x="246" y="132" width="17" height="18" rx="2"/><rect class="xh-c2" x="265" y="133" width="17" height="17" rx="2"/>
+        </g>
+        <g class="xh-cats"><text x="44" y="163">Electronics</text><text x="99" y="163">Furniture</text><text x="154" y="163">Clothing</text><text x="209" y="163">Grocery</text><text x="264" y="163">Toys</text></g>
+        <g class="xh-legend"><circle class="xh-c1" cx="20" cy="42" r="3.5"/><text x="28" y="45">2026</text><circle class="xh-c2" cx="64" cy="42" r="3.5"/><text x="72" y="45">2025</text></g>
+      </g>
+
+      <g class="xh-card xh-n4" transform="translate(352 356)">
+        <rect class="xh-shadow" x="3" y="5" width="120" height="128" rx="14"/>
+        <rect class="xh-face" width="120" height="128" rx="14"/>
+        <text class="xh-hd" x="16" y="27">Excel</text>
+        <text class="xh-lbl" x="104" y="27" text-anchor="end">.xlsx</text>
+        <g class="xh-sheet">
+          <rect class="xh-sheet-hd" x="16" y="40" width="88" height="16" rx="3"/>
+          <path d="M16 56H104M16 72H104M16 88H104M16 104H104M16 40V104M48 40V104M76 40V104M104 40V104"/>
+        </g>
+      </g>
+
+      <g class="xh-tag"><rect x="132" y="12" width="68" height="24" rx="12"/><text x="146" y="28"><tspan class="xh-tn">1</tspan> build</text></g>
+      <g class="xh-tag"><rect x="390" y="72" width="62" height="24" rx="12"/><text x="404" y="88"><tspan class="xh-tn">2</tspan> edit</text></g>
+      <g class="xh-tag"><rect x="124" y="310" width="56" height="24" rx="12"/><text x="138" y="326"><tspan class="xh-tn">3</tspan> run</text></g>
+      <g class="xh-tag"><rect x="372" y="490" width="100" height="22" rx="11"/><text x="384" y="505"><tspan class="xh-tn">4</tspan> and back</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="xh-section">
+  <p class="xh-label xh-rv">What it does</p>
+  <h2 class="xh-h2 xh-rv">A builder, an editor and the model, side by side.</h2>
+  <p class="xh-sub xh-rv">Queries run as you and only read. Explore+ cannot change a model.</p>
+  <div class="xh-grid xh-rv">
+    <a class="xh-cell" href="{{ 'using/builder/' | url }}">
+      <span class="xh-ic">{% include ".icons/material/playlist-plus.svg" %}</span>
+      <h3>Builder</h3>
+      <p>Pick fields, filters and a sort order. The builder writes the DAX.</p>
+      <span class="xh-more">Building a query →</span>
+    </a>
+    <a class="xh-cell" href="{{ 'using/editor/' | url }}">
+      <span class="xh-ic">{% include ".icons/material/code-brackets.svg" %}</span>
+      <h3>DAX editor</h3>
+      <p>Edit the query by hand, with completion from the model.</p>
+      <span class="xh-more">The DAX editor →</span>
+    </a>
+    <a class="xh-cell" href="{{ 'using/screen/' | url }}#model-view">
+      <span class="xh-ic">{% include ".icons/material/sitemap-outline.svg" %}</span>
+      <h3>Model view</h3>
+      <p>Tables and relationships, with what the query uses highlighted.</p>
+      <span class="xh-more">The screen →</span>
+    </a>
+    <a class="xh-cell" href="{{ 'using/results/' | url }}">
+      <span class="xh-ic">{% include ".icons/material/chart-bar.svg" %}</span>
+      <h3>Table or visual</h3>
+      <p>Sort and filter the rows, or chart them. A chart's values come from the model.</p>
+      <span class="xh-more">Results and visuals →</span>
+    </a>
+    <a class="xh-cell" href="{{ 'using/saved-queries/' | url }}">
+      <span class="xh-ic">{% include ".icons/material/history.svg" %}</span>
+      <h3>History</h3>
+      <p>A saved query keeps its five previous versions, in your browser. No database, by design, so it runs in a Pro workspace too.</p>
+      <span class="xh-more">Saved queries →</span>
+    </a>
+    <a class="xh-cell" href="{{ 'using/excel/' | url }}">
+      <span class="xh-ic">{% include ".icons/material/swap-horizontal.svg" %}</span>
+      <h3>Excel, both ways</h3>
+      <p>Export a query, and open it in the app again.</p>
+      <span class="xh-more">Excel →</span>
+    </a>
+  </div>
+</section>
+
+</div>
+</div>
+{% endblock %}
+
+{#- No Markdown body: the tabs block above is the page. The sidebars stay,
+    hidden by the page's `hide:`, because the navigation sidebar is also the
+    mobile drawer. -#}
+{% block container %}{% endblock %}

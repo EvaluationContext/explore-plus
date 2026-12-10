@@ -1,0 +1,100 @@
+/* The Data pane. The tree's own classes (.tree, .tr, .cb, .act) come from layout/shell.css. */
+.xp-app {
+    .xp-data-tools {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 0 10px 6px;
+    }
+
+    .xp-data-tools .find {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .xp-data-refresh {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: var(--xp-r);
+        color: var(--xp-fg2);
+    }
+
+    .xp-data-refresh:hover:not(:disabled) {
+        background: var(--xp-bg);
+        color: var(--xp-fg);
+    }
+
+    .xp-data-refresh:disabled {
+        opacity: 0.4;
+    }
+
+    /* A waiting row has a table row's size and spacing, so the list does not shift when the tables arrive. */
+    .xp-skel-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 24px;
+        padding: 0 6px;
+    }
+
+    /* A table row is a button, which does not stretch or left-align on its own. */
+    .xp-table {
+        width: 100%;
+        text-align: left;
+    }
+
+    /* The table or field clicked in the model diagram. The tint is the tree's own for a selected row; the bar
+       tells it from a row the pointer is on, and stays while the pointer is on it. */
+    .xp-table.sel,
+    .xp-field.sel {
+        background: var(--xp-brand-tint);
+        box-shadow: inset 2px 0 0 var(--xp-brand);
+    }
+
+    .xp-used-dot {
+        flex: none;
+        width: 6px;
+        height: 6px;
+        margin-left: auto;
+        border-radius: 50%;
+        background: var(--xp-brand);
+    }
+
+    .xp-field {
+        cursor: grab;
+    }
+
+    .xp-field .cb {
+        background: var(--xp-surface);
+    }
+
+    .xp-field .cb.on {
+        background: var(--xp-brand);
+    }
+
+    .xp-field .cb[aria-disabled="true"] {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    /* Define appears on the row in use. Hidden by opacity so it can still be reached with the keyboard. */
+    .xp-field .act {
+        flex: none;
+        opacity: 0;
+    }
+
+    .xp-field:hover .act,
+    .xp-field:focus-within .act {
+        opacity: 1;
+    }
+
+    .xp-field .act[aria-disabled="true"] {
+        color: var(--xp-fg3);
+        border-color: var(--xp-stroke);
+        cursor: not-allowed;
+    }
+}

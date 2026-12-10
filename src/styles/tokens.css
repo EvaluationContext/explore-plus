@@ -1,0 +1,26 @@
+/* Design tokens, taken from design/mockup.html. */
+:root {
+    --xp-brand: #117865;
+    --xp-brand-hover: #0c695a;
+    --xp-brand-tint: #e6f2ef;
+    --xp-brand-tint2: #b9dcd3;
+    --xp-bg: #f3f3f3;
+    --xp-canvas: #f0f0f0;
+    --xp-surface: #fff;
+    --xp-surface2: #fafafa;
+    --xp-stroke: #e0e0e0;
+    --xp-stroke2: #c7c7c7;
+    --xp-fg: #242424;
+    --xp-fg2: #616161;
+    --xp-fg3: #8a8a8a;
+    --xp-line: #3b3a39;
+    --xp-warn: #bc4b09;
+    --xp-warn-tint: #fdf3ea;
+    --xp-err: #b10e1c;
+    --xp-shadow: 0 4px 12px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+    --xp-shadow1: 0 1px 2px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.08);
+    --xp-r: 4px;
+    --xp-r2: 6px;
+    --xp-font: "Segoe UI", "Segoe UI Variable Text", system-ui, sans-serif;
+    --xp-mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+}

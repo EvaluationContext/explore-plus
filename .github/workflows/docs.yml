@@ -1,0 +1,68 @@
+name: docs
+on:
+  push:
+    branches:
+      - main
+    paths:
+      # The site
+      - docs/**
+      - overrides/**
+      - zensical.toml
+      - requirements-docs.txt
+      - .github/workflows/docs.yml
+      # The demo of the app that the site embeds
+      - src/**
+      - package.json
+      - package-lock.json
+      - vite.config.ts
+      - index.html
+  workflow_dispatch:
+# Every job reads only, unless it says otherwise below
+permissions:
+  contents: read
+# One deploy at a time; a newer push waits rather than cancelling a live deploy
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  # Installs packages and runs their code, so it holds no right to publish
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: 3.x
+      - run: pip install -r requirements-docs.txt
+      # --clean: Zensical's page cache does not invalidate on theme feature
+      # changes, so always render from scratch.
+      # --strict: fail on warnings such as broken links or missing anchors.
+      - run: zensical build --clean --strict
+      # The demo: the app in fixture mode, built into site/demo. It runs on
+      # made-up data, reads no env file and connects to nothing. It has to come
+      # after the Zensical build, which empties site/.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:demo
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site/
+  # Publishes what build made, and runs nothing from the repository or a package.
+  # Deploys site/ straight to GitHub Pages (Settings > Pages > Source must be
+  # "GitHub Actions"). A project repository is served under the user site's
+  # custom domain, at the site_url set in zensical.toml.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
