@@ -35,7 +35,7 @@ Registering semantic models made simpler, installing on a corporate network made
 ### :material-cursor-default-click-outline: Adding Fields
 
 - :material-gesture-double-tap: **Double-click a field to add it.** In the Data pane or the model view, a double-click adds a field to the builder, or into the DAX editor at its cursor when the query is DAX only. [Data Pane](using/screen.md#data-pane).
-- :material-menu: **A field's menu.** Right-click a field, or use the menu key, for Add to builder, Add to DAX query and, on a measure, all three Define commands, which then need no measure picked from a list. [Define Measure](using/builder.md#define-measure).
+- :material-menu: **A field's menu.** Right-click a field, or use the menu key, for Add to builder, Add to DAX query and, on a measure, all three Define commands, which act on that measure. [Define Measure](using/builder.md#define-measure).
 
 ### :material-playlist-plus: Query Builder
 
