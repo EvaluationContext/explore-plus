@@ -75,7 +75,7 @@ A query measure is defined in the query's `#!dax DEFINE` block. It exists only i
 
 ### Define Measure
 
-**Define measure** brings a model measure's own definition into the query, from the ribbon or from a measure in the Data pane.
+**Define measure** brings a model measure's own definition into the query, from the ribbon or from a measure in the Data pane. All three commands are also in a measure's menu, in the Data pane and the model view: right-click the measure, and the command runs on it without asking which measure.
 
 ![The Define measure menu on the ribbon](../assets/screenshots/define-measure.png)
 

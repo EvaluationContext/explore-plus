@@ -24,6 +24,6 @@ None.
 
 ## Impact
 
-- **New files**: `src/model/FieldMenu.tsx`, the menu shared by the Data pane and the model view, and its styles.
-- **Changed files**: `src/model/DataPane.tsx`, `src/model/view/DiagramParts.tsx` and `ModelDiagram.tsx`, `src/app/store.ts` (adding a field without removing it, and a request to insert text into the editor), `src/editor/mount-editor.ts` and `EditorView.tsx` (taking that request), `docs/using/screen.md` and `docs/using/builder.md`.
+- **New files**: `src/model/FieldMenu.tsx` and `useFieldMenu.tsx`, the menu shared by the Data pane and the model view, with its styles, and `src/model/field-commands.ts`, what can be done with a field.
+- **Changed files**: `src/model/DataPane.tsx`, `src/model/view/DiagramParts.tsx` and `ModelDiagram.tsx`, `src/app/store.ts` (a request to insert text into the editor), `src/editor/mount-editor.ts` and `EditorView.tsx` (taking that request), `docs/using/screen.md` and `docs/using/builder.md`.
 - **Out of scope**: adding a column as a filter from the menu, and adding a whole table.

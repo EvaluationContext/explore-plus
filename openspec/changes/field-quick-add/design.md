@@ -28,7 +28,7 @@
 
 3. **Adding to the DAX query is a request the editor takes.** The store gains `insertIntoDax(text)`. It turns the DAX view on when it is off and records the text for the active tab. The mounted editor takes the request, replaces its selection with the text in one undo step, puts the cursor after it and takes focus. When the code editor could not be loaded, the plain text box takes the request in the same way. Alternative considered: writing the text into the query in the store, at the end. Rejected because the cursor is where the viewer expects it, and the drop already inserts where the viewer points.
 
-4. **Adding to the builder adds and never removes.** The store gains `addField(item)`, which leaves a field already in the output as it is. The tick box keeps `toggleField`.
+4. **Adding to the builder adds and never removes.** It goes through the builder's own `addItem`, as a drop does, which leaves a field already in the output as it is. The tick box keeps `toggleField`.
 
 5. **The keyboard reaches the menu where focus already is.** In the Data pane the tick box is the focusable part of a row, and in the model view a field is focusable on its card. On either, the menu key or Shift+F10 opens the menu.
 
