@@ -12,7 +12,7 @@
 
 ## 3. Picker
 
-- [ ] 3.1 Say in the picker when no model is registered; verify with a unit test of the picker
+- [x] 3.1 Say in the picker when no model is registered; verify with a browser test, in fixture mode with no model registered
 - [ ] 3.2 Keep the service's message for a refused model beside the Build permission hint and offer Retry; verify with a unit test of the client and the browser test of the picker
 
 ## 4. Docs and a deployment

@@ -34,7 +34,14 @@ export function ModelPicker() {
                 <span className="sp" />
                 <Icon name="chevD" size={12} />
             </button>
-            {open && (
+            {open && models.length === 0 && (
+                <div className="menu open" style={{ left: 10, width: 330 }} data-testid="model-picker-menu">
+                    <div className="mf" style={{ border: 0, margin: 0 }} data-testid="model-picker-none">
+                        No models are registered with this app. The app owner registers them in rayfin/models.yml and deploys it again.
+                    </div>
+                </div>
+            )}
+            {open && models.length > 0 && (
                 <div className="menu open" style={{ left: 10, width: 330 }} data-testid="model-picker-menu">
                     <label className="find" style={{ margin: 4 }}>
                         <Icon name="search" />

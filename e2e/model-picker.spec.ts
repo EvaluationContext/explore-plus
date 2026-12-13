@@ -19,6 +19,15 @@ test("lists registered models under their workspace with the selected one marked
     await expect(menu.getByRole("option")).toHaveText([/Inventory/]);
 });
 
+test("with no model registered, the picker says so rather than that no models match", async ({ page }) => {
+    await page.goto("/?fixture.latency=0&fixture.models=none");
+    await expect(page.getByTestId("status-model")).toHaveText("No model selected");
+    await page.getByTestId("model-picker").click();
+
+    await expect(page.getByTestId("model-picker-none")).toHaveText(/^No models are registered with this app\. The app owner registers them/);
+    await expect(page.getByRole("searchbox", { name: "Search models" })).toHaveCount(0);
+});
+
 test("a model the viewer cannot query is shown as unavailable and cannot be selected", async ({ page }) => {
     await openApp(page);
     await page.getByTestId("model-picker").click();

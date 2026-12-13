@@ -19,6 +19,8 @@ export interface FixtureControls {
     metadataUnavailable: boolean;
     /** `probe` fails with a non-permission error for every model. */
     probeError: boolean;
+    /** `listModels` returns none, as in a deployment that registered no model. */
+    noModels: boolean;
 }
 
 export function defaultControls(): FixtureControls {
@@ -30,6 +32,7 @@ export function defaultControls(): FixtureControls {
         definitionsUnreadable: false,
         metadataUnavailable: false,
         probeError: false,
+        noModels: false,
     };
 }
 
@@ -60,6 +63,7 @@ export function controlsFromSearch(search: string): Partial<FixtureControls> {
     if (params.get("fixture.definitions") === "hidden") controls.definitionsUnreadable = true;
     if (params.get("fixture.metadata") === "unavailable") controls.metadataUnavailable = true;
     if (params.get("fixture.probe") === "error") controls.probeError = true;
+    if (params.get("fixture.models") === "none") controls.noModels = true;
 
     return controls;
 }

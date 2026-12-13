@@ -85,7 +85,7 @@ export class FixtureModelClient implements ModelClient {
     }
 
     listModels(): readonly RegisteredModel[] {
-        return fixtureModels;
+        return this.controls.noModels ? [] : fixtureModels;
     }
 
     async probe(model: RegisteredModel): Promise<ProbeResult> {
