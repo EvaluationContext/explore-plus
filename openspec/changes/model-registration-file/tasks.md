@@ -7,7 +7,7 @@
 ## 2. Registration
 
 - [x] 2.1 Build the connector configs and runtimes from the model list, and remove `rayfin/connectors/` and the generated part of `src/lib/connectors.ts`; verify the type check, the unit tests and the browser tests pass
-- [ ] 2.2 Add `rayfin/models.yml`, ignored by version control, with `rayfin/models.example.yml`, and `npm run models`, which validates the file, looks up names left out, writes them back, writes the connectors in `rayfin.yml` and the keys in `rayfin/.env`, makes the file from `RAYFIN_PUBLIC_MODELS` when there is none, and reports a renamed connector; verify with unit tests of the validation and the writing, and by running it on a deployment with three models in three workspaces
+- [x] 2.2 Add `rayfin/models.yml`, ignored by version control, with `rayfin/models.example.yml`, and `npm run models`, which validates the file, looks up names left out, writes them back, writes the connectors in `rayfin.yml` and the keys in `rayfin/.env`, makes the file from `RAYFIN_PUBLIC_MODELS` when there is none, and reports a renamed connector; verify with unit tests of the validation and the writing, and by running it on a deployment with three models in three workspaces
 - [ ] 2.3 Replace the comparison before a deployment build with `npm run models check`, which never skips, and keep the checks of the committed `rayfin.yml` as unit tests; verify the build stops on a missing file, a malformed entry and a stale `rayfin.yml`
 
 ## 3. Picker

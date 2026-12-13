@@ -82,8 +82,8 @@ function describeThrownError(err: unknown): ThrownErrorFields {
 
 export function getMissingConnectorMessage(connection: string): string {
     return (
-        `No connector named "${connection}". Check that the name matches rayfin/rayfin.yml, ` +
-        `or add it with \`npx rayfin connector add\`.`
+        `No connector named "${connection}". List the model in rayfin/models.yml, run \`npm run models\`, ` +
+        `and deploy again.`
     );
 }
 

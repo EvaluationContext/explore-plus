@@ -31,14 +31,14 @@ describe("semantic-model error normalization", () => {
         expect(toError(result.error.message, getErrorCause(result.error)).cause).toBe(thrown);
     });
 
-    it("names the CLI registration fix without dropping the connector error code", () => {
+    it("names the registration fix without dropping the connector error code", () => {
         const thrown: ConnectorsError = new ConnectorsError("missing", "UNKNOWN_CONNECTOR");
         const result = toThrownQueryResult(thrown, "sales");
         if (result.status !== "error") throw new Error("Expected an error result");
         expect(result.error).toMatchObject({ category: "unknown", code: "UNKNOWN_CONNECTOR" });
         expect(result.error.message).toBe(
-            'No connector named "sales". Check that the name matches rayfin/rayfin.yml, ' +
-            'or add it with `npx rayfin connector add`.',
+            'No connector named "sales". List the model in rayfin/models.yml, run `npm run models`, ' +
+            'and deploy again.',
         );
         expect(getErrorCause(result.error)).toBe(thrown);
     });

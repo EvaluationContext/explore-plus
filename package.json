@@ -25,6 +25,7 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "check:registry": "vitest run src/model/registry-consistency.spec.ts",
+    "models": "node scripts/models.mjs",
     "test:live": "vitest run --config vitest.live.config.ts"
   },
   "dependencies": {

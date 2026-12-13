@@ -27,6 +27,8 @@ dist
 # Connector results over 8 KB spill into rayfin/.temp/invoke-results and contain model data.
 *.local
 rayfin/.env*
+# The semantic models a deployment registers, with their ids. rayfin/models.example.yml shows its shape.
+rayfin/models.yml
 rayfin/.env.secrets
 rayfin/.deployments.json
 rayfin/.*.tmp
