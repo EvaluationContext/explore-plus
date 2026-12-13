@@ -36,8 +36,14 @@ Registering semantic models made simpler, installing on a corporate network made
 
 - :material-gesture-double-tap: **Double-click a field to add it.** In the Data pane or the model view, a double-click adds a field to the builder, or into the DAX editor at its cursor when the query is DAX only. [Data Pane](using/screen.md#data-pane).
 - :material-menu: **A field's menu.** Right-click a field, or use the menu key, for Add to builder, Add to DAX query and, on a measure, all three Define commands, which then need no measure picked from a list. [Define Measure](using/builder.md#define-measure).
-- :material-palette-outline: **The DAX editor's right-click menu stands out.** It has a background, dividers and a shadow, where before it showed over the query text with none. [The DAX Editor](using/editor.md).
+
+### :material-playlist-plus: Query Builder
+
 - :material-function-variant: **A query measure shows in the DAX as soon as it is defined.** With nothing in the output, Define and an edit to a query measure used to change only the builder. The DAX is now the `DEFINE` block, and Run waits for a column or measure. [Query Measures](using/builder.md#query-measures).
+
+### :material-code-brackets: DAX Editor
+
+- :material-palette-outline: **The right-click menu stands out.** It has a background, dividers and a shadow, where before it showed over the query text with none. [The DAX Editor](using/editor.md).
 
 ### :material-database-outline: Model Picker
 
