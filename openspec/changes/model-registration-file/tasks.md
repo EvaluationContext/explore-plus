@@ -2,7 +2,7 @@
 
 ## 1. Guard
 
-- [ ] 1.1 Add a unit test that fails when a tracked file, or an untracked file version control does not ignore, holds a GUID that is neither made up nor a listed Microsoft constant, naming the file and the line; verify it passes on the repository and fails on a file holding a random GUID
+- [x] 1.1 Add a unit test that fails when a tracked file, or an untracked file version control does not ignore, holds a GUID that is neither made up nor a listed Microsoft constant, naming the file and the line; verify it passes on the repository and fails on a file holding a random GUID
 
 ## 2. Registration
 
