@@ -34,7 +34,14 @@ export function ModelPicker() {
                 <span className="sp" />
                 <Icon name="chevD" size={12} />
             </button>
-            {open && (
+            {open && models.length === 0 && (
+                <div className="menu open" style={{ left: 10, width: 330 }} data-testid="model-picker-menu">
+                    <div className="mf" style={{ border: 0, margin: 0 }} data-testid="model-picker-none">
+                        No models are registered with this app. The app owner registers them in rayfin/models.yml and deploys it again.
+                    </div>
+                </div>
+            )}
+            {open && models.length > 0 && (
                 <div className="menu open" style={{ left: 10, width: 330 }} data-testid="model-picker-menu">
                     <label className="find" style={{ margin: 4 }}>
                         <Icon name="search" />
@@ -69,6 +76,11 @@ export function ModelPicker() {
                                                 <span>
                                                     {model.name}
                                                     {probe?.status === "unavailable" && <span className="ms">{probe.message}</span>}
+                                                    {probe?.status === "unavailable" && probe.detail && (
+                                                        <span className="ms" data-testid={`model-detail-${model.id}`}>
+                                                            {probe.detail}
+                                                        </span>
+                                                    )}
                                                     {(!probe || probe.status === "checking") && <span className="ms">Checking access…</span>}
                                                 </span>
                                                 {/* Shown for a model the viewer cannot query too: the queries are theirs whatever the model allows today. */}
@@ -78,7 +90,8 @@ export function ModelPicker() {
                                                     </span>
                                                 )}
                                             </div>
-                                            {probe?.status === "unavailable" && probe.reason === "error" && (
+                                            {/* Offered for a refusal too: access granted after the app opened shows without a reload. */}
+                                            {probe?.status === "unavailable" && (
                                                 <button type="button" className="lnk" data-testid={`model-retry-${model.id}`} onClick={() => void probeModel(model.id)}>
                                                     Retry
                                                 </button>

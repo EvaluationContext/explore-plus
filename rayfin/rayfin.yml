@@ -24,14 +24,6 @@ services:
     indexDocument: index.html
   functions:
     enabled: false
-connectors:
-  - name: model1
-    config:
-      workspaceId: ${RAYFIN_MODEL1_WORKSPACE_ID}
-      itemId: ${RAYFIN_MODEL1_ITEM_ID}
-    auth:
-      type: delegated
-    version: "1"
-    operations:
-      - name: executeQuery
-    type: fabric-semanticmodel
+# Written by `npm run models` from rayfin/models.yml, with placeholders in place of ids. Do not edit.
+# The repository ships with none: each deployment lists its own semantic models.
+connectors: []

@@ -10,6 +10,32 @@ hide:
 
 Versions are numbered `<major>.<minor>.<patch>`. Explore+ is not published as a package: you [deploy it](get-started/index.md) from a clone of the [repository](https://github.com/EvaluationContext/explore-plus), so a version is a state of its `main` branch, and the number is the `version` in `package.json`.
 
+## 0.2.0 - December 2026
+
+:fontawesome-brands-github: [Source on GitHub](https://github.com/EvaluationContext/explore-plus) · :material-rocket-launch-outline: [Install in Fabric](get-started/index.md)
+
+!!! info "Work in Progress"
+
+    0.2.0 is still being worked on. What is listed here is on the `main` branch, and more may be added before the version is tagged.
+
+Registering semantic models made simpler, and installing on a corporate network made possible. You list the models in one file and run one command, which tells you what is wrong rather than failing quietly. It is not tagged in the repository yet, and has not been published as a GitHub release.
+
+### :material-download-outline: Installing
+
+- :material-domain: **`npm install` works with a corporate npm registry.** Every version in the lockfile is at least 7 days old, so that your organisation's registry has had time to take it in. Install in Fabric says what to do when the registry does not have a version yet, or when the network gives a certificate error. [Clone and Install](get-started/index.md#clone-and-install).
+
+### :material-rocket-launch-outline: Deployment
+
+- :material-file-document-edit-outline: **Semantic models are listed in one file.** You list them in `rayfin/models.yml`, which git ignores, and `npm run models` checks each entry, looks it up in Fabric, fills in the names you left out and writes the connectors. When something is wrong it names the model and the key to fix, and writes nothing. [Register Semantic Models](get-started/models.md).
+- :material-format-list-checks: **Every deployment build checks the list first.** The build stops when `rayfin/models.yml` is missing or malformed, or was changed without running `npm run models`, and says what to fix. [The Check Before a Deployment](get-started/models.md#the-check-before-a-deployment).
+- :material-swap-horizontal: **A deployment made with 0.1.0 moves over by itself.** If your clone lists its models in `RAYFIN_PUBLIC_MODELS` in `rayfin/.env`, the first run of `npm run models` makes `rayfin/models.yml` from that list. [Deployed Before `models.yml`?](get-started/models.md#deployed-before-modelsyml).
+- :material-lock-outline: **The tests catch a tenant's id about to be committed.** `npm test` fails on a workspace or model id in a tracked file, or in a new file git does not ignore, and names the file and the line. The repository ships with no connector of its own. [Invariants](contributing/index.md#invariants).
+
+### :material-database-outline: Model Picker
+
+- :material-playlist-remove: **The picker says when no model is registered.** It no longer says that no models match the search. [When the Picker Says a Model Is Unavailable](get-started/models.md#when-the-picker-says-a-model-is-unavailable).
+- :material-message-alert-outline: **A refused model shows the service's own message.** It is under the Build permission hint, so a tenant setting that is off can be told apart from a missing permission, and every unavailable model offers Retry. [When the Picker Says a Model Is Unavailable](get-started/models.md#when-the-picker-says-a-model-is-unavailable).
+
 ## 0.1.0 - December 2026
 
 :fontawesome-brands-github: [Source on GitHub](https://github.com/EvaluationContext/explore-plus) · :material-play-circle-outline: [Try it in your browser](try-it.md) · :material-rocket-launch-outline: [Install in Fabric](get-started/index.md)

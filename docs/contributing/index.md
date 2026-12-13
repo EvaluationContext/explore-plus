@@ -32,7 +32,7 @@ Code is grouped by capability, matching the specs.
 | `src/queries` | Saved queries, versions, recent runs, tabs |
 | `src/excel` | Export to Excel and opening a query from Excel |
 | `src/layout` | Shell, ribbon, panes, view switcher |
-| `rayfin/` | The app's Fabric configuration. Every id comes from `rayfin/.env`, which git ignores. |
+| `rayfin/` | The app's Fabric configuration. Every id comes from `rayfin/models.yml` and `rayfin/.env`, which git ignores. |
 
 ## Specs and Notes
 
@@ -71,6 +71,6 @@ Look at each picture before committing it.
 
 ## Invariants
 
-- Nothing tenant-specific is committed, in the code or on this site.
+- Nothing tenant-specific is committed, in the code or on this site. `npm test` fails on a workspace or model id in a tracked file, or in a new file git does not ignore, and names the file and the line.
 - The app only reads: it runs DAX queries as the signed-in viewer.
 - Query text leaves Fabric in one place only, the Format command, after the viewer agrees.

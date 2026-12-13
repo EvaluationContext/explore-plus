@@ -61,6 +61,7 @@ Add any of these parameters to the page URL. They can be combined, for example `
 | `fixture.definitions=hidden` | Metadata comes back without measure expressions, as it does for a viewer without write permission on the model. The Define commands are disabled. |
 | `fixture.metadata=unavailable` | Loading metadata fails. The Data pane, builder and model view are unavailable. The editor still runs queries. |
 | `fixture.probe=error` | The access check fails for every model with an error that is not about permission. |
+| `fixture.models=none` | No model is registered, as in a deployment whose `rayfin/models.yml` lists none. |
 
 There is no switch for a model without Build permission, because Supplier Scorecard is always in that state. There is no switch for a timeout or a cancel either: use `fixture.hang=1` and then wait or press Cancel.
 

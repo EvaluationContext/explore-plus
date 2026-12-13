@@ -41,6 +41,7 @@ describe("FixtureModelClient", () => {
                 status: "unavailable",
                 reason: "permission",
                 message: "You need Build permission on this model.",
+                detail: "The service refused the viewer. (Simulated by fixture mode.)",
             });
         });
 

@@ -1,0 +1,19 @@
+# The semantic models Explore+ can query. Copy this file to rayfin/models.yml, which version control ignores
+# because it holds ids, and list your models there. After a change, run `npm run models`, then deploy.
+# See docs/get-started/models.md.
+#
+#   id           the connector name: letters, digits, - and _. Saved queries are kept under it, so do not rename it.
+#   workspaceId  the workspace the semantic model is in
+#   modelId      the semantic model
+#   name         what the picker calls the model       (looked up when left out)
+#   workspace    what the picker calls the workspace   (looked up when left out)
+
+models:
+  - id: sales
+    workspaceId: 00000000-0000-0000-0000-000000000000
+    modelId: 00000000-0000-0000-0000-000000000000
+  - id: finance
+    workspaceId: 00000000-0000-0000-0000-000000000000
+    modelId: 00000000-0000-0000-0000-000000000000
+    name: Finance
+    workspace: Finance Reporting

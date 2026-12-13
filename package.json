@@ -10,12 +10,12 @@
   },
   "bugs": "https://github.com/EvaluationContext/explore-plus/issues",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:fabric": "npm run check:registry && rayfin env --framework vite && tsc -b && vite build",
+    "build:fabric": "npm run models check && rayfin env --framework vite && tsc -b && vite build",
     "build:demo": "vite build --mode demo --outDir site/demo --emptyOutDir",
     "docs:build": "zensical build --clean --strict && npm run build:demo",
     "docs:screenshots": "node scripts/docs-screenshots.mjs",
@@ -24,7 +24,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
-    "check:registry": "vitest run src/model/registry-consistency.spec.ts",
+    "models": "node scripts/models.mjs",
     "test:live": "vitest run --config vitest.live.config.ts"
   },
   "dependencies": {
