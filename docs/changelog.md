@@ -14,7 +14,11 @@ Versions are numbered `<major>.<minor>.<patch>`. Explore+ is not published as a 
 
 :fontawesome-brands-github: [Source on GitHub](https://github.com/EvaluationContext/explore-plus) · :material-rocket-launch-outline: [Install in Fabric](get-started/index.md)
 
-Registering semantic models made simpler. You list them in one file and run one command, which tells you what is wrong rather than failing quietly. It is not tagged in the repository, and has not been published as a GitHub release.
+Registering semantic models made simpler, and installing on a corporate network made possible. You list the models in one file and run one command, which tells you what is wrong rather than failing quietly. It is not tagged in the repository, and has not been published as a GitHub release.
+
+### :material-download-outline: Installing
+
+- :material-domain: **`npm install` works with a corporate npm registry.** Every version in the lockfile is at least 7 days old, so that your organisation's registry has had time to take it in. Install in Fabric says what to do when the registry does not have a version yet, or when the network gives a certificate error. [Clone and Install](get-started/index.md#clone-and-install).
 
 ### :material-rocket-launch-outline: Deployment
 
