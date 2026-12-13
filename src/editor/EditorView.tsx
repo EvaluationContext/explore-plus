@@ -63,10 +63,28 @@ export function EditorView() {
 function PlainEditor() {
     const tab = useApp(selectActiveTab);
     const setDax = useApp((s) => s.setDax);
+    const waiting = useApp((s) => s.daxInsert);
+    const takeDaxInsert = useApp((s) => s.takeDaxInsert);
+    const box = useRef<HTMLTextAreaElement>(null);
+    // Text the app asked to insert replaces the selection here too.
+    useEffect(() => {
+        const area = box.current;
+        if (!tab || tab.readOnly || waiting?.tabId !== tab.id || !area) return;
+        const text = takeDaxInsert(tab.id);
+        if (text === null) return;
+        const { selectionStart, selectionEnd, value } = area;
+        setDax(value.slice(0, selectionStart) + text + value.slice(selectionEnd));
+        const caret = selectionStart + text.length;
+        requestAnimationFrame(() => {
+            area.focus();
+            area.setSelectionRange(caret, caret);
+        });
+    }, [tab, waiting, takeDaxInsert, setDax]);
     return (
         <>
             <div className="xp-editor-status" role="alert">The code editor could not be loaded, so this is a plain text box. Reload the page to try again.</div>
             <textarea
+                ref={box}
                 className="xp-editor-plain"
                 aria-label="DAX query"
                 spellCheck={false}
