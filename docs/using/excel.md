@@ -41,6 +41,8 @@ The file is read in your browser.
 
 If file downloads are not possible where the app is running, Static, Linked table and PivotTable on the model are shown as unavailable with the reason. Copy to clipboard still works.
 
-Linked table is unavailable while a builder query only defines measures, with nothing in its output. The DAX is then only a `#!dax DEFINE` block, which Excel could not refresh. Add a column or measure to the output first. [Query Measures](builder.md#query-measures).
+!!! info "Queries That Only Define Measures"
+
+    Linked table is unavailable while a builder query only defines measures, with nothing in its output. The DAX is then only a `#!dax DEFINE` block, which Excel could not refresh. Add a column or measure to the output first. [Query Measures](builder.md#query-measures).
 
 In the [demo](../try-it.md), Linked table and PivotTable on the model are unavailable: its models are made up, so Excel would have nothing to connect to.
