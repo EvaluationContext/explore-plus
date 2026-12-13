@@ -14,7 +14,11 @@ Versions are numbered `<major>.<minor>.<patch>`. Explore+ is not published as a 
 
 :fontawesome-brands-github: [Source on GitHub](https://github.com/EvaluationContext/explore-plus) · :material-rocket-launch-outline: [Install in Fabric](get-started/index.md)
 
-Registering semantic models made simpler, and installing on a corporate network made possible. You list the models in one file and run one command, which tells you what is wrong rather than failing quietly. It is not tagged in the repository, and has not been published as a GitHub release.
+!!! info "Work in Progress"
+
+    0.2.0 is still being worked on. What is listed here is on the `main` branch, and more may be added before the version is tagged.
+
+Registering semantic models made simpler, and installing on a corporate network made possible. You list the models in one file and run one command, which tells you what is wrong rather than failing quietly. It is not tagged in the repository yet, and has not been published as a GitHub release.
 
 ### :material-download-outline: Installing
 
