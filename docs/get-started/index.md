@@ -3,8 +3,6 @@ description: Installing Explore+ in a Fabric workspace, from registering semanti
 tags:
   - setup
   - deployment
-hide:
-  - navigation
 ---
 
 # Install in Fabric
