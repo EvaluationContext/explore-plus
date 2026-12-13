@@ -44,6 +44,7 @@ npm run docs:build
 - **Nothing that identifies a tenant.** No workspace, model, tenant or app ids, no hosted app address, and no real workspace or model names, in code, tests, docs, screenshots or commit messages.
 - **The app only reads.** It runs DAX queries as the signed-in viewer and never changes a model.
 - **A spec.** What the app does is written down in [openspec/](openspec/) as requirements with scenarios. If your change alters behaviour, add or correct the scenario that describes it.
+- **Dependencies at least 7 days old.** `.npmrc` sets `min-release-age=7`, which npm 11 applies when it resolves a version, so that a corporate registry has had time to take in every version in the lockfile. Do not ask for a newer version in `package.json` than the hold allows.
 - **Few, meaningful tests.** One test per behaviour someone depends on.
 - **Docs that are still true.** If a viewer would notice the change, update the page under `docs/`.
 
