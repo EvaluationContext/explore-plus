@@ -72,7 +72,7 @@ A query measure is defined in the query's `#!dax DEFINE` block. It exists only i
 
 - **New** creates a measure with a name and an expression. The expression box has the DAX editor's completion.
 - Define a model measure in the query and change its expression, and the builder marks it as a **Query override**. The model's measure is unchanged.
-- Query measures show in the DAX as soon as they are defined, even with nothing in the output. The DAX is then the `#!dax DEFINE` block alone, which has nothing to evaluate, so **Run** waits until a column or measure is in the output.
+- Query measures show in the DAX as soon as they are defined, even with nothing in the output. The DAX is then the `#!dax DEFINE` block alone, which has nothing to evaluate, so **Run** and the **Linked table** export wait until a column or measure is in the output.
 
 ### Define Measure
 

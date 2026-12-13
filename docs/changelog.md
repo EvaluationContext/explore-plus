@@ -18,7 +18,7 @@ Versions are numbered `<major>.<minor>.<patch>`. Explore+ is not published as a 
 
     0.2.0 is still being worked on. What is listed here is on the `main` branch, and more may be added before the version is tagged.
 
-Registering semantic models made simpler, installing on a corporate network made possible, and fields added without dragging. You list the models in one file and run one command, which tells you what is wrong rather than failing quietly. It is not tagged in the repository yet, and has not been published as a GitHub release.
+Registering semantic models made simpler, installing on a corporate network made possible, and fields added without dragging. You list the models in one file and run one command, which tells you what is wrong rather than failing quietly.
 
 ### :material-download-outline: Installing
 
