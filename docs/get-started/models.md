@@ -11,94 +11,112 @@ Explore+ can query the semantic models you register with it, and no others. A vi
 
 ![The model picker listing four registered semantic models under their workspaces, one of them unavailable because the viewer lacks Build permission](../assets/screenshots/model-picker.png)
 
-Each semantic model is two things:
+You list the semantic models in one file, `rayfin/models.yml`, and run one command, which writes everything else. The file holds ids, so git ignores it.
 
-- a **connector** in `rayfin/rayfin.yml`, which lets the app run queries on it;
-- an entry in **`RAYFIN_PUBLIC_MODELS`**, which is what the model picker lists.
+## List Your Semantic Models
 
-The repository ships with one connector, `model1`. Its ids are placeholders that are filled from `rayfin/.env`. You add a connector for each further semantic model.
+Copy the example:
 
-## Find a Semantic Model's IDs
+```bash
+cp rayfin/models.example.yml rayfin/models.yml
+```
+
+Then list each semantic model with a connector name and its two ids. They can be in the same workspace or in different ones.
+
+```yaml title="rayfin/models.yml"
+models:
+  - id: sales
+    workspaceId: <workspace-id>
+    modelId: <semantic-model-id>
+  - id: finance
+    workspaceId: <workspace-id>
+    modelId: <semantic-model-id>
+```
+
+| Key | What it is |
+| --- | --- |
+| `id` | The connector name: letters, digits, `-` and `_`. Viewers' saved queries are kept under it, so do not change it once the app is in use. |
+| `workspaceId` | The workspace the semantic model is in. |
+| `modelId` | The semantic model. |
+| `name` | What the picker calls the semantic model. Leave it out to use its name in Fabric. |
+| `workspace` | What the picker calls the workspace. Leave it out to use its name in Fabric. |
+
+### Find a Semantic Model's IDs
 
 === "CLI"
 
     ```bash
-    npx rayfin connector search "<semantic model name>" --workspace-id <workspace-id> --type fabric-semanticmodel --json
+    npx rayfin connector search "<semantic model name>" --all-workspaces --type fabric-semanticmodel --json
     ```
+
+    Each result's `workspaceId` and `itemId` are the two ids.
 
 === "Address"
 
     Read them from the semantic model's address in Fabric: the workspace id follows `/groups/`, and the semantic model id is the next id in the address.
 
-## Your First Semantic Model
+## Write the Connectors
 
-Put its ids in `rayfin/.env`:
-
-```plaintext title="rayfin/.env"
-RAYFIN_MODEL1_WORKSPACE_ID=<workspace-id>
-RAYFIN_MODEL1_ITEM_ID=<semantic-model-id>
-
-# connectorName|Display name|Workspace name|workspaceId|modelId
-RAYFIN_PUBLIC_MODELS=model1|<Display name>|<Workspace name>|<workspace-id>|<semantic-model-id>
+```bash
+npm run models
 ```
 
-## Add Another Semantic Model
+The command:
 
-Do this for each further semantic model. It can be in the same workspace or another one.
+1. checks every entry, and stops on any that is malformed, naming it;
+2. looks each semantic model up in Fabric as you, and stops if one cannot be found, naming the id to check;
+3. writes the names you left out into `rayfin/models.yml`;
+4. writes a connector for each semantic model into `rayfin/rayfin.yml`, with placeholders in place of its ids, and the ids and the picker's list into `rayfin/.env`.
 
-1. Add a connector, with a name of your choice:
+When it stops, it has written nothing.
+
+```plaintext
+✔ 2 models registered in rayfin/rayfin.yml and rayfin/.env:
+  sales                Sales  (Sales Analytics)
+  finance              Finance  (Finance Reporting)
+```
+
+Then [deploy](index.md#deploy). A change to the registered semantic models takes effect when you deploy again.
+
+!!! note "`rayfin/rayfin.yml` in Your Clone"
+
+    The connectors the command writes are your deployment's own. They name placeholders, never ids. Before you pull a change to `rayfin/rayfin.yml`, put the file back as it was, then write the connectors again:
 
     ```bash
-    npx rayfin connector add --type fabric-semanticmodel --workspace-id <workspace-id> --item-id <semantic-model-id> --name model2
+    git checkout rayfin/rayfin.yml
+    git pull
+    npm run models
     ```
 
-    The CLI creates `rayfin/connectors/model2`, and adds the connector to `rayfin/rayfin.yml` and `src/lib/connectors.ts`.
+## Add or Remove a Semantic Model
 
-    ```diff
-     📁 rayfin
-     ├── 📁 connectors
-     │   ├── 📁 model1
-    +│   └── 📁 model2
-     └ rayfin.yml
-    ```
+Add or remove its entry in `rayfin/models.yml`, run `npm run models`, and deploy.
 
-2. In `rayfin/rayfin.yml`, replace the two ids the CLI wrote with placeholders, so that no id is committed:
+!!! warning "Renaming an `id`"
 
-    ```diff title="rayfin/rayfin.yml"
-     - name: model2
-       config:
-    -    workspaceId: <workspace-id>
-    -    itemId: <semantic-model-id>
-    +    workspaceId: ${RAYFIN_MODEL2_WORKSPACE_ID}
-    +    itemId: ${RAYFIN_MODEL2_ITEM_ID}
-    ```
+    Saved queries are kept in each viewer's browser under the connector name. If you change an `id`, its viewers' saved queries stay under the old one, and `npm run models` warns you.
 
-3. Put the ids in `rayfin/.env`, and add the semantic model to the list after a `;`:
+## Deployed Before `models.yml`?
 
-    ```plaintext title="rayfin/.env"
-    RAYFIN_MODEL2_WORKSPACE_ID=<workspace-id>
-    RAYFIN_MODEL2_ITEM_ID=<semantic-model-id>
+If your clone was deployed when models were listed in `RAYFIN_PUBLIC_MODELS` in `rayfin/.env`, run `npm run models`. Its first run makes `rayfin/models.yml` from that list.
 
-    RAYFIN_PUBLIC_MODELS=model1|<Display name>|<Workspace name>|<workspace-id>|<semantic-model-id>;model2|<Display name>|<Workspace name>|<workspace-id>|<semantic-model-id>
-    ```
+## The Check Before a Deployment
 
-## Remove a Semantic Model
+Every deployment build runs `npm run models check` first. It needs no network and writes nothing. It stops the build when:
 
-```bash
-npx rayfin connector remove model2
-```
+- there is no `rayfin/models.yml`;
+- an entry is malformed;
+- `rayfin/rayfin.yml` or `rayfin/.env` no longer match `rayfin/models.yml`, because the file was changed and `npm run models` was not run.
 
-Then take its two ids out of `rayfin/.env` and its entry out of `RAYFIN_PUBLIC_MODELS`.
+Each message says what to fix.
 
-## Check, Then Deploy
+## When the Picker Says a Model Is Unavailable
 
-```bash
-npm run check:registry
-```
-
-The ids appear twice, once for the connector and once for the model picker and the Excel exports. This check fails if the two disagree. It also runs at the start of every deployment.
-
-A change to the registered semantic models takes effect when you [deploy](index.md#deploy) again.
+| The picker says | What it means |
+| --- | --- |
+| No models are registered with this app | The app was deployed with no semantic model. List some in `rayfin/models.yml`, run `npm run models` and deploy. |
+| You need Build permission on this model | The service refused the viewer. The usual cause is that they lack Read and Build permission on the semantic model. The service's own message is under the hint: the same refusal comes from a tenant setting that is off. See [Permissions](../reference/permissions.md). Once it is fixed, choose **Retry**. |
+| Any other message | The access check could not be completed, for example because the service could not be reached. Choose **Retry**. |
 
 ## Access
 

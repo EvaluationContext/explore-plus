@@ -47,9 +47,9 @@ npx rayfin login
 
 !!! warning "Before You Deploy"
 
-    Explore+ can query the semantic models you register with it, and no others. Each one is a few lines in `rayfin/.env`: [Register Semantic Models](models.md).
+    Explore+ can query the semantic models you register with it, and no others. List them in `rayfin/models.yml` and run `npm run models`: [Register Semantic Models](models.md).
 
-    Without this step, the model picker has nothing to list.
+    Without this step, the deployment build stops and says so.
 
 ## Deploy
 
@@ -65,10 +65,11 @@ The first deployment prints the app's address as the **Static Hosting URL**. It 
 RAYFIN_HOSTED_ORIGIN=<the Static Hosting URL, without a path>
 ```
 
-Then undo the CLI's edit to `rayfin/rayfin.yml` and deploy again:
+Then undo the CLI's edit to `rayfin/rayfin.yml`, write your semantic models' connectors into it again, and deploy again:
 
 ```bash
 git checkout rayfin/rayfin.yml
+npm run models
 npx rayfin up --workspace-id <workspace-id>
 ```
 

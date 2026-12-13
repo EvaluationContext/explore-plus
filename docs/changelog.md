@@ -61,8 +61,8 @@ The first public version. Explore+ was built privately before this; that work is
 ### :material-rocket-launch-outline: Deployment
 
 - :material-rocket-launch-outline: **A Fabric App you deploy yourself.** Clone the repository, register the semantic models it may query and deploy with the Rayfin CLI, to a workspace that is Pro or on a capacity. The app has no database and no functions. [Install in Fabric](get-started/index.md).
-- :material-format-list-checks: **Only the models you register.** Each semantic model is a connector that runs as the signed-in viewer. A model a viewer cannot query is listed as unavailable, with the reason. [Register Semantic Models](get-started/models.md).
-- :material-lock-outline: **Nothing about your tenant in the repository.** Workspace and model ids live in `rayfin/.env`, which git ignores, and sign-in is accepted only from the deployed app's own address. [Allow Sign-In](get-started/index.md#allow-sign-in).
+- :material-format-list-checks: **Only the models you register.** You list them in `rayfin/models.yml` and run `npm run models`, which writes a connector for each that runs as the signed-in viewer. Every deployment build checks the list first. A model a viewer cannot query is listed as unavailable, with the reason and the service's own message. [Register Semantic Models](get-started/models.md).
+- :material-lock-outline: **Nothing about your tenant in the repository.** Workspace and model ids live in `rayfin/models.yml` and `rayfin/.env`, which git ignores, the tests fail if a tenant's id is about to be committed, and sign-in is accepted only from the deployed app's own address. [Allow Sign-In](get-started/index.md#allow-sign-in).
 - :material-clipboard-check-outline: **Platform checks, off unless you turn them on.** A deployment can offer checks on the Help tab that report what the platform allows. They query every registered model, so they are for the person deploying the app. [Platform Checks](reference/limits.md#platform-checks).
 
 ### :material-book-open-variant: Documentation and Repository

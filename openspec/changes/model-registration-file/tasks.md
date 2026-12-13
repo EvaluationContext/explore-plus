@@ -17,5 +17,5 @@
 
 ## 4. Docs and a deployment
 
-- [ ] 4.1 Rewrite Register Semantic Models around `models.yml` and `npm run models`, with what each picker message means; verify the strict docs build passes
+- [x] 4.1 Rewrite Register Semantic Models around `models.yml` and `npm run models`, with what each picker message means; verify the strict docs build passes
 - [ ] 4.2 Deploy with three models in three workspaces, with the owner's go-ahead and without `--yes`; verify each model is listed under its workspace and answers a query

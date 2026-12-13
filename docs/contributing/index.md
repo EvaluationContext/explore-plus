@@ -32,7 +32,7 @@ Code is grouped by capability, matching the specs.
 | `src/queries` | Saved queries, versions, recent runs, tabs |
 | `src/excel` | Export to Excel and opening a query from Excel |
 | `src/layout` | Shell, ribbon, panes, view switcher |
-| `rayfin/` | The app's Fabric configuration. Every id comes from `rayfin/.env`, which git ignores. |
+| `rayfin/` | The app's Fabric configuration. Every id comes from `rayfin/models.yml` and `rayfin/.env`, which git ignores. |
 
 ## Specs and Notes
 
