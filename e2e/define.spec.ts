@@ -32,6 +32,8 @@ function expressionText(page: Page) {
 async function fillExpression(page: Page, text: string) {
     await expressionText(page).click();
     await page.keyboard.press("Control+A");
+    // Cleared first: a bracket typed over a selection wraps it rather than replacing it
+    await page.keyboard.press("Delete");
     await page.keyboard.insertText(text);
 }
 
@@ -179,6 +181,28 @@ test("Define on a measure in the Data pane adds its definition to the query", as
     await row.hover();
     await row.getByTestId("field-define").click();
     expect(definitions(await currentDax(page))).toEqual(["Margin"]);
+});
+
+test("with nothing in the output, Define writes the DEFINE block, edits to the measure show in it, and Run waits for a field", async ({ page }) => {
+    await openApp(page);
+    await page.getByTestId("table-Sales").click();
+    const row = page.getByTestId("region-data").getByTestId("field-[Margin]");
+    await row.hover();
+    await row.getByTestId("field-define").click();
+
+    await expect.poll(() => currentDax(page)).toBe("DEFINE\n    MEASURE 'Sales'[Margin] =\n        [Total Sales] - [Total Cost]");
+    await expect(page.getByTestId("builder-notice")).toHaveAttribute("data-state", "attached");
+    await expect(page.getByTestId("run-button")).toBeDisabled();
+
+    await queryMeasure(page, "Margin").getByTestId("query-measure-edit").click();
+    await fillExpression(page, "[Total Sales] - [Total Cost] * 2");
+    await page.getByTestId("measure-save").click();
+    await expect.poll(() => currentDax(page)).toBe("DEFINE\n    MEASURE 'Sales'[Margin] =\n        [Total Sales] - [Total Cost] * 2");
+    await expect(page.getByTestId("builder-notice")).toHaveAttribute("data-state", "attached");
+
+    await tick(page, "Product", "Product[Category]");
+    await expect.poll(() => currentDax(page)).toContain("\n\nEVALUATE\nSUMMARIZECOLUMNS (\n    'Product'[Category]\n)");
+    await expect(page.getByTestId("run-button")).toBeEnabled();
 });
 
 test("Define dependent measures defines the measure and each measure it depends on, once", async ({ page }) => {

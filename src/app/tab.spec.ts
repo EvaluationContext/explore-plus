@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { BuilderState } from "@/builder/types";
 import { fixtures } from "@/model/fixture";
 import type { ModelMetadata } from "@/model/types";
-import { contentAfterBuilderUpdate, contentAfterDaxEdit, createTab, EMPTY_CONTENT, isDirty, nextQueryName, normalizeItems } from "./tab";
+import { contentAfterBuilderUpdate, contentAfterDaxEdit, createTab, EMPTY_CONTENT, hasQueryToRun, isDirty, nextQueryName, normalizeItems } from "./tab";
 
 const metadata: ModelMetadata = { tables: fixtures.retailSales.tables, relationships: fixtures.retailSales.relationships, definitionsReadable: true };
 
@@ -61,6 +61,25 @@ describe("tab content", () => {
 
     it("stays attached when an empty query is left empty", () => {
         expect(contentAfterDaxEdit(EMPTY_CONTENT, "  ", metadata).attached).toBe(true);
+    });
+
+    it("with nothing in the output, writes the query measures, and an edit to their text keeps the waiting filters", () => {
+        const waiting: BuilderState = {
+            items: [],
+            filters: [{ table: "Product", column: "Category", operator: "in", values: ["Bikes"] }],
+            measures: [{ table: "Sales", name: "Total Sales", expression: "SUM ( Sales[Quantity] )", kind: "override" }],
+            sort: [],
+        };
+        const attached = contentAfterBuilderUpdate(EMPTY_CONTENT, waiting, metadata);
+        expect(attached.dax).toBe("DEFINE\n    MEASURE 'Sales'[Total Sales] =\n        SUM ( Sales[Quantity] )");
+
+        const edited = contentAfterDaxEdit(attached, attached.dax.replace("Quantity", "UnitPrice"), metadata);
+        expect(edited.attached).toBe(true);
+        expect(edited.builder).toEqual({ ...waiting, measures: [{ ...waiting.measures[0], expression: "SUM ( Sales[UnitPrice] )" }] });
+        // Only the definitions, so there is nothing to run until the output has something in it
+        expect(hasQueryToRun(edited)).toBe(false);
+        expect(hasQueryToRun(contentAfterBuilderUpdate(EMPTY_CONTENT, { ...waiting, items: builder.items }, metadata))).toBe(true);
+        expect(hasQueryToRun({ ...edited, attached: false })).toBe(true);
     });
 });
 

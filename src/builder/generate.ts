@@ -103,7 +103,9 @@ function itemRef(item: OutputItem): string {
 }
 
 /**
- * The DAX query for the builder's state, or an empty string when nothing has been chosen.
+ * The DAX query for the builder's state, or an empty string when nothing has been chosen. With query measures
+ * and nothing in the output, the DEFINE block alone, so the definitions can be seen and edited before there is
+ * anything to evaluate. That text cannot be run.
  *
  * With `rowLimit`, the same query with the limit applied by the model: the summary is wrapped in TOPN, ordered
  * as the query is sorted, so the model returns the rows the unlimited query would have started with. That form
@@ -111,7 +113,7 @@ function itemRef(item: OutputItem): string {
  * the last one, so it can return a few more rows than the limit.
  */
 export function generateDax(state: BuilderState, metadata: ModelMetadata, rowLimit?: number): string {
-    if (state.items.length === 0) return "";
+    if (state.items.length === 0) return state.measures.length > 0 ? ["DEFINE", ...state.measures.map(formatMeasure)].join("\n") : "";
 
     const args: string[] = [];
     for (const item of state.items) if (item.kind === "column") args.push(itemRef(item));

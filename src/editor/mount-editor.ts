@@ -72,10 +72,26 @@ export function mountEditor(container: HTMLElement, host: EditorHost): () => voi
     const tabs = new TabModels(editor);
     cleanups.push(() => tabs.dispose());
 
+    // Text the app asked to insert, from a field's double-click or menu: it replaces the selection, as typing would.
+    const insertAtCursor = (text: string) => {
+        const model = editor.getModel();
+        if (!model) return;
+        const selection = editor.getSelection() ?? model.getFullModelRange().collapseToEnd();
+        editor.pushUndoStop();
+        editor.executeEdits("insert", [{ range: selection, text, forceMoveMarkers: true }]);
+        editor.pushUndoStop();
+        const end = model.getPositionAt(model.getOffsetAt(selection.getStartPosition()) + text.length);
+        editor.setPosition(end);
+        editor.revealPosition(end);
+        editor.focus();
+    };
+
     // Store to editor.
     let seenTabs: AppState["tabsByModel"] | null = null;
     let seenZoom: number | null = null;
     let seenReadOnly: boolean | null = null;
+    // Inserts wait until the editor reports its edits to the store, set up below.
+    let reportingEdits = false;
     const sync = () => {
         const state = store.getState();
         const tab = selectActiveTab(state);
@@ -93,6 +109,11 @@ export function mountEditor(container: HTMLElement, host: EditorHost): () => voi
             seenZoom = state.layout.zoom;
             editor.updateOptions({ fontSize: (BASE_FONT_SIZE * seenZoom) / 100 });
         }
+        // Only once the tab it was asked for is the one on screen.
+        if (reportingEdits && tab && !tab.readOnly && state.daxInsert?.tabId === tab.id && tabs.shownTabId === tab.id) {
+            const text = state.takeDaxInsert(tab.id);
+            if (text !== null) insertAtCursor(text);
+        }
     };
     sync();
     cleanups.push(store.subscribe(sync));
@@ -105,6 +126,9 @@ export function mountEditor(container: HTMLElement, host: EditorHost): () => voi
         if (text !== null && selectActiveTabId(store.getState()) === tabs.shownTabId) store.getState().setDax(text);
     });
     cleanups.push(() => changes.dispose());
+    // An insert asked for while the editor was off is taken now, as it mounts.
+    reportingEdits = true;
+    sync();
 
     setMetadataSource(() => selectMetadata(store.getState()));
     cleanups.push(() => setMetadataSource(() => null));

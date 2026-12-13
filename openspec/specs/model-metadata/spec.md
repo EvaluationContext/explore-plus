@@ -91,7 +91,7 @@ The system SHALL show a Data pane listing each table with its measures and colum
 - **THEN** the pane says that no tables or fields match it
 
 ### Requirement: Fields can be added to the query from the Data pane
-The system SHALL let the viewer add a field to the query from the Data pane, either by ticking it or by dragging it into the editor, and SHALL show which fields the current query uses. While the builder cannot change the query, the ticks SHALL show every field the DAX refers to and SHALL NOT be changeable.
+The system SHALL let the viewer add a field to the query from the Data pane, by ticking it, by dragging it onto the builder or into the editor, by double-clicking it or from its menu, and SHALL show which fields the current query uses. While the builder cannot change the query, the ticks SHALL show every field the DAX refers to and SHALL NOT be changeable.
 
 #### Scenario: Ticks of a hand-written query
 - **WHEN** the query is DAX only and its text refers to a column and a measure
@@ -150,3 +150,49 @@ The system SHALL keep the editor, running queries, results and saved queries wor
 #### Scenario: Metadata cannot be loaded
 - **WHEN** loading metadata fails for the selected model
 - **THEN** the Data pane, builder and model view show that metadata is unavailable and why, and the viewer can still write and run DAX in the editor
+
+### Requirement: A field can be added with a double-click
+The system SHALL add a field to the query when the viewer double-clicks it in the Data pane: to the builder's output while the builder can change the query, and otherwise into the DAX editor at its cursor. A double-click SHALL never remove a field.
+
+#### Scenario: Double-clicking a field while the builder is in sync
+- **WHEN** the viewer double-clicks a column in the Data pane and the builder can change the query
+- **THEN** the column is added to the builder's output and the DAX is regenerated
+
+#### Scenario: Double-clicking a field the output already has
+- **WHEN** the viewer double-clicks a field that is already in the builder's output
+- **THEN** the output is unchanged
+
+#### Scenario: Double-clicking a field in a hand-written query
+- **WHEN** the query is DAX only and the viewer double-clicks a measure in the Data pane
+- **THEN** a correctly quoted reference to the measure replaces the editor's selection, and the cursor is after it
+
+#### Scenario: Double-clicking a field on a read-only version
+- **WHEN** the tab shows a read-only earlier version and the viewer double-clicks a field
+- **THEN** the query is unchanged
+
+### Requirement: A field has a menu of what can be added from it
+The system SHALL open a menu on a field in the Data pane when the viewer right-clicks it, or presses the menu key or Shift+F10 on it. The menu SHALL offer Add to builder and Add to DAX query, and on a measure the three Define commands. A command that cannot run SHALL be shown turned off with the reason. Adding to the DAX query SHALL show the DAX editor when it is not on screen.
+
+#### Scenario: The menu of a measure
+- **WHEN** the viewer right-clicks a measure in the Data pane
+- **THEN** a menu opens at the pointer with Add to builder, Add to DAX query, Define measure, Define dependent measures and Define and expand measure
+
+#### Scenario: The menu of a column
+- **WHEN** the viewer right-clicks a column in the Data pane
+- **THEN** the menu offers Add to builder and Add to DAX query, and no Define command
+
+#### Scenario: Opening the menu from the keyboard
+- **WHEN** a field's tick box has focus and the viewer presses the menu key or Shift+F10
+- **THEN** the menu opens beside the field with its first command focused, the arrow keys move between commands, and Escape closes it and returns focus to the tick box
+
+#### Scenario: Adding to the DAX query when the editor is not shown
+- **WHEN** the DAX editor is not on screen and the viewer chooses Add to DAX query on a field
+- **THEN** the DAX editor is shown and the field's reference is inserted at its cursor
+
+#### Scenario: Adding to the builder of a hand-written query
+- **WHEN** the query is DAX only and the viewer opens a field's menu
+- **THEN** Add to builder is turned off and says the DAX was edited by hand, and Add to DAX query can be chosen
+
+#### Scenario: The menu on a read-only version
+- **WHEN** the tab shows a read-only earlier version and the viewer opens a field's menu
+- **THEN** every command is turned off and says the version is read-only

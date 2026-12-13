@@ -1,5 +1,6 @@
 import { useServices } from "@/app/services";
 import { selectActiveTab, selectActiveTabId, selectModelTabs, selectSelectedModel, useApp } from "@/app/store";
+import { hasQueryToRun } from "@/app/tab";
 import { BuilderNotice } from "@/builder/BuilderNotice";
 import { BuilderView } from "@/builder/BuilderView";
 import { DefineMenu } from "@/builder/DefineMenu";
@@ -123,7 +124,7 @@ function RunBar() {
     const setRowLimit = useApp((s) => s.setRowLimit);
     // The visual's own query follows the query's, and Cancel stops waiting for either.
     const running = !!tab && (tab.result.running || !!tab.visualRun?.running);
-    const canRun = !!tab && !running && tab.content.dax.trim() !== "";
+    const canRun = !!tab && !running && hasQueryToRun(tab.content);
 
     return (
         <div className="runbar" data-testid="region-runbar">

@@ -1,5 +1,6 @@
 import { useRef, type ChangeEvent } from "react";
 import { selectActiveTab, selectMetadata, selectSelectedModel, useApp, useAppStore, type AppStore, type Notice } from "@/app/store";
+import { hasQueryToRun } from "@/app/tab";
 import { Icon, type IconName } from "@/layout/Icon";
 import { usePopup } from "@/layout/usePopup";
 import { canDownloadFiles, downloadFile, DOWNLOADS_UNAVAILABLE, safeFileName } from "./download";
@@ -19,6 +20,7 @@ const EXPORTS: readonly { kind: ExportKind; icon: IconName; label: string; descr
 
 const NO_RESULT = "There is no result yet. Run the query first.";
 const NO_QUERY = "The query is empty.";
+const ONLY_DEFINITIONS = "The query only defines measures. Add a column or measure to its output first.";
 const NO_MODEL = "No model is selected.";
 
 /**
@@ -90,13 +92,15 @@ export function ExcelRibbonButtons() {
     const hasModel = useApp((s) => s.selectedModelId !== null);
     const hasResult = useApp((s) => !!selectActiveTab(s)?.result.lastSuccess);
     const hasQuery = useApp((s) => (selectActiveTab(s)?.content.dax.trim() ?? "") !== "");
+    // A builder query with nothing in its output is only its DEFINE block, which Excel could not refresh.
+    const hasQueryToLink = useApp((s) => { const tab = selectActiveTab(s); return !!tab && hasQueryToRun(tab.content); });
     const downloads = canDownloadFiles();
 
     /** Why an export cannot be used right now, apart from downloads being withheld. */
     const blocked: Readonly<Record<ExportKind, string | null>> = {
         copy: hasResult ? null : NO_RESULT,
         static: hasResult ? null : NO_RESULT,
-        linked: !CONNECTED_EXPORTS_AVAILABLE ? NO_CONNECTED_EXPORTS : !hasModel ? NO_MODEL : hasQuery ? null : NO_QUERY,
+        linked: !CONNECTED_EXPORTS_AVAILABLE ? NO_CONNECTED_EXPORTS : !hasModel ? NO_MODEL : !hasQuery ? NO_QUERY : hasQueryToLink ? null : ONLY_DEFINITIONS,
         pivot: !CONNECTED_EXPORTS_AVAILABLE ? NO_CONNECTED_EXPORTS : hasModel ? null : NO_MODEL,
     };
     const withheld = (kind: ExportKind) => kind !== "copy" && !downloads;
@@ -132,7 +136,7 @@ export function ExcelRibbonButtons() {
             downloadFile(`${safeFileName(tab.name)}.xlsx`, bytes, XLSX_TYPE);
             succeed();
         } else if (kind === "linked") {
-            if (!tab || !model || tab.content.dax.trim() === "") return;
+            if (!tab || !model || !hasQueryToRun(tab.content)) return;
             // A detached query's builder state no longer describes its DAX, so it is not sent along.
             const builder = tab.content.attached ? tab.content.builder : null;
             downloadFile(`${safeFileName(tab.name)}.xlsx`, linkedWorkbook(model, tab.name, tab.content.dax, builder), XLSX_TYPE);

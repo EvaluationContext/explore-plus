@@ -132,6 +132,13 @@ test("an export with nothing to export is unavailable, with the reason", async (
     await expect(entry(page, "pivot")).toHaveAttribute("aria-disabled", "false");
     await page.keyboard.press("Escape");
 
+    // Query measures with nothing in the output are only a DEFINE block, which Excel could not refresh.
+    await setDax(page, "DEFINE\n    MEASURE 'Sales'[Units] =\n        SUM ( Sales[Quantity] )");
+    await openExportMenu(page);
+    await expect(entry(page, "linked")).toHaveAttribute("aria-disabled", "true");
+    await expect(entry(page, "linked")).toContainText("The query only defines measures. Add a column or measure to its output first.");
+    await page.keyboard.press("Escape");
+
     // A query that has not been run can be linked, but has no result to copy or download.
     await setDax(page, RECORDED_QUERY);
     const menu = await openExportMenu(page);

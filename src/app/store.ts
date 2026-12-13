@@ -5,7 +5,7 @@ import { defineAndExpandMeasure, defineDependentMeasures, defineMeasure, insertD
 import { columnDataType } from "@/builder/generate";
 import { isBuilderDax, parseBuilderDax } from "@/builder/parse";
 import { EMPTY_BUILDER, sameItem, type BuilderFilter, type BuilderState, type OutputItem, type SortItem } from "@/builder/types";
-import { DEFAULT_LAYOUT, LAYOUT_SETTING_KEY, sanitizeLayout, setCollapsed, type LayoutSettings } from "@/layout/layout-settings";
+import { DEFAULT_LAYOUT, LAYOUT_SETTING_KEY, sanitizeLayout, setCollapsed, toggleView, type LayoutSettings } from "@/layout/layout-settings";
 import { MetadataCache } from "@/model/metadata-cache";
 import { runSettled, runStarted, startRun, type RunHandle } from "@/model/run";
 import type { ModelMetadata, ProbeResult, RegisteredModel, RunOutcome } from "@/model/types";
@@ -14,7 +14,7 @@ import { EMPTY_GRID_VIEW, type GridView, type VisualSettings } from "@/results/t
 import { reconcileVisual, shownParts } from "@/results/view-model";
 import { covers, visualQuery, type RanQuery } from "@/results/visual-query";
 import type { Services } from "./services";
-import { contentAfterBuilderUpdate, contentAfterDaxEdit, createTab, EMPTY_CONTENT, nextQueryName, type QueryTab, type RunMessage } from "./tab";
+import { contentAfterBuilderUpdate, contentAfterDaxEdit, createTab, EMPTY_CONTENT, hasQueryToRun, nextQueryName, type QueryTab, type RunMessage } from "./tab";
 
 export type { QueryTab, RunMessage } from "./tab";
 
@@ -45,6 +45,11 @@ export interface DiagramPick {
     readonly field: string | null;
 }
 
+export interface DaxInsert {
+    readonly tabId: string;
+    readonly text: string;
+}
+
 export interface AppState {
     readonly layout: LayoutSettings;
     readonly models: readonly RegisteredModel[];
@@ -62,6 +67,8 @@ export interface AppState {
     /** How many saved queries the viewer has on each registered model, for the picker. A model whose count could not be read has no entry. */
     readonly savedCounts: Readonly<Record<string, number>>;
     readonly editorCommands: Readonly<Partial<Record<EditorCommand, () => void>>>;
+    /** Text waiting to be inserted at the DAX editor's cursor, for the tab it was asked for. The editor takes it. */
+    readonly daxInsert: DaxInsert | null;
     /** A message for the viewer that is not tied to a run, such as a failed save. */
     readonly notice: Notice | null;
     /** True once the stored layout and model checks have been applied. */
@@ -77,6 +84,10 @@ export interface AppState {
     loadMetadata(refresh?: boolean): Promise<void>;
     setNotice(notice: Notice | null): void;
     registerEditorCommands(commands: Partial<Record<EditorCommand, () => void>>): void;
+    /** Asks the DAX editor to insert text at its cursor in the active tab, showing the editor first when it is off. */
+    insertIntoDax(text: string): void;
+    /** Hands the editor the text waiting for this tab, once, or null when there is none. */
+    takeDaxInsert(tabId: string): string | null;
 
     // Tabs
     newTab(): void;
@@ -248,6 +259,7 @@ export function createAppStore(services: Pick<Services, "models" | "store">): Ap
             recentRuns: [],
             savedCounts: {},
             editorCommands: {},
+            daxInsert: null,
             notice: null,
             ready: false,
 
@@ -326,6 +338,20 @@ export function createAppStore(services: Pick<Services, "models" | "store">): Ap
 
             registerEditorCommands(commands) {
                 set({ editorCommands: commands });
+            },
+
+            insertIntoDax(text) {
+                const tab = selectActiveTab(get());
+                if (!tab || tab.readOnly) return;
+                if (!get().layout.views.dax) get().updateLayout((layout) => toggleView(layout, "dax"));
+                set({ daxInsert: { tabId: tab.id, text } });
+            },
+
+            takeDaxInsert(tabId) {
+                const waiting = get().daxInsert;
+                if (waiting?.tabId !== tabId) return null;
+                set({ daxInsert: null });
+                return waiting.text;
             },
 
             newTab() {
@@ -413,7 +439,7 @@ export function createAppStore(services: Pick<Services, "models" | "store">): Ap
             async run() {
                 const model = selectedModel();
                 const tab = activeTab();
-                if (!model || !tab || tab.result.running || visualHandles.has(tab.id) || tab.content.dax.trim() === "") return;
+                if (!model || !tab || tab.result.running || visualHandles.has(tab.id) || !hasQueryToRun(tab.content)) return;
                 const { id: tabId, name } = tab;
                 const dax = tab.content.dax;
                 const ran: RanQuery = { dax, builder: tab.content.builder, attached: tab.content.attached, rowLimit: tab.content.rowLimit };

@@ -44,6 +44,8 @@ The view switcher at the bottom left turns **Builder**, **DAX query view** and *
 ## Data Pane
 
 - Tick a field to add it to the query. Untick it to remove it.
+- Double-click a field to add it: to the builder, or into the DAX editor at its cursor when the query is DAX only. A double-click never removes a field.
+- Right-click a field, or press the menu key or Shift+F10 on its tick box, for **Add to builder**, **Add to DAX query** and, on a measure, the three [Define commands](builder.md#define-measure). A command that cannot run says why. **Add to DAX query** turns the DAX query view on when it is off.
 - Drag a field onto the builder or into the DAX editor.
 - Rest the pointer on a table or a field to see its description.
 - Search by table or field name. Hidden tables and fields are not listed.
@@ -61,6 +63,7 @@ A diagram of the model's tables and relationships. Each line shows its cardinali
 - Move the cards, or collapse a table to its relationship fields. A card's menu collapses or expands all of them.
 - Click a table's header or a field to mark it in the Data pane, which opens the field's table.
 - Rest the pointer on a table or a field to see its description.
+- Double-click a field to add it to the query, or right-click it for the same menu as in the Data pane. Hidden fields can be added too.
 - Drag a field out of the diagram onto the builder or into the DAX editor.
 
 Here every table is collapsed, and the field clicked in the diagram, CustomerKey, is marked in the Data pane.

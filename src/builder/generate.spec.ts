@@ -6,7 +6,11 @@ import { EMPTY_BUILDER, type BuilderState } from "./types";
 describe("generateDax", () => {
     it("generates nothing for an empty builder", () => {
         expect(generateDax(EMPTY_BUILDER, metadata)).toBe("");
-        expect(generateDax({ ...golden.state, items: [] }, metadata)).toBe("");
+        expect(generateDax({ ...golden.state, items: [], measures: [] }, metadata)).toBe("");
+    });
+
+    it("with nothing in the output, writes only the query measures, leaving out the filters and the sort", () => {
+        expect(generateDax({ ...golden.state, items: [] }, metadata)).toBe(shapes.at(-1)!.dax);
     });
 
     it.each(shapes)("generates the query for $name", ({ state, dax }) => {

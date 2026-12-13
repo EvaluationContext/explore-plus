@@ -18,7 +18,7 @@ Versions are numbered `<major>.<minor>.<patch>`. Explore+ is not published as a 
 
     0.2.0 is still being worked on. What is listed here is on the `main` branch, and more may be added before the version is tagged.
 
-Registering semantic models made simpler, and installing on a corporate network made possible. You list the models in one file and run one command, which tells you what is wrong rather than failing quietly. It is not tagged in the repository yet, and has not been published as a GitHub release.
+Registering semantic models made simpler, installing on a corporate network made possible, and fields added without dragging. You list the models in one file and run one command, which tells you what is wrong rather than failing quietly.
 
 ### :material-download-outline: Installing
 
@@ -31,6 +31,19 @@ Registering semantic models made simpler, and installing on a corporate network 
 - :material-format-list-checks: **Every deployment build checks the list first.** The build stops when `rayfin/models.yml` is missing or malformed, or was changed without running `npm run models`, and says what to fix. [The Check Before a Deployment](get-started/models.md#the-check-before-a-deployment).
 - :material-swap-horizontal: **A deployment made with 0.1.0 moves over by itself.** If your clone lists its models in `RAYFIN_PUBLIC_MODELS` in `rayfin/.env`, the first run of `npm run models` makes `rayfin/models.yml` from that list. [Deployed Before `models.yml`?](get-started/models.md#deployed-before-modelsyml).
 - :material-lock-outline: **The tests catch a tenant's id about to be committed.** `npm test` fails on a workspace or model id in a tracked file, or in a new file git does not ignore, and names the file and the line. The repository ships with no connector of its own. [Invariants](contributing/index.md#invariants).
+
+### :material-cursor-default-click-outline: Adding Fields
+
+- :material-gesture-double-tap: **Double-click a field to add it.** In the Data pane or the model view, a double-click adds a field to the builder, or into the DAX editor at its cursor when the query is DAX only. [Data Pane](using/screen.md#data-pane).
+- :material-menu: **A field's menu.** Right-click a field, or use the menu key, for Add to builder, Add to DAX query and, on a measure, all three Define commands, which act on that measure. [Define Measure](using/builder.md#define-measure).
+
+### :material-playlist-plus: Query Builder
+
+- :material-function-variant: **A query measure shows in the DAX as soon as it is defined.** The builder's query measures and the DAX's `DEFINE` block are kept in step, even with nothing in the output. [Query Measures](using/builder.md#query-measures).
+
+### :material-code-brackets: DAX Editor
+
+- :material-palette-outline: **The right-click menu stands out.** It has a background, dividers and a shadow, where before it showed over the query text with none. [The DAX Editor](using/editor.md).
 
 ### :material-database-outline: Model Picker
 

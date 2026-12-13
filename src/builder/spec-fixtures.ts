@@ -172,6 +172,20 @@ SUMMARIZECOLUMNS (
 )
 ORDER BY [Net "Plan" [GBP]]] DESC`,
     },
+    {
+        name: "query measures with nothing in the output",
+        state: {
+            items: [],
+            filters: [],
+            measures: golden.state.measures,
+            sort: [],
+        },
+        dax: `DEFINE
+    MEASURE 'Sales'[Margin %] =
+        DIVIDE ( [Margin], [Total Sales], 0 )
+    MEASURE 'Sales'[Margin] =
+        [Total Sales] - [Total Cost]`,
+    },
 ];
 
 export interface FilterCase {

@@ -119,6 +119,19 @@ test("keywords, functions, strings, numbers and comments each have their own col
     expect(new Set(colours).size).toBe(5);
 });
 
+test("the right-click menu is drawn in the theme's colours, with a shadow to set it apart from the editor", async ({ page }) => {
+    await openEditor(page, RECORDED_QUERY);
+    await page.locator(".monaco-editor .view-lines").click({ button: "right" });
+    const menu = page.locator(".monaco-menu-container");
+    await expect(menu.getByText("Copy", { exact: true })).toBeVisible();
+
+    // Monaco attaches the menu beside the editor, so it has the theme's colours only if its host passes them down
+    expect(await menu.evaluate((element) => getComputedStyle(element).getPropertyValue("--vscode-menu-background").trim())).toBe("#ffffff");
+    expect(await menu.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe("none");
+    await page.keyboard.press("Escape");
+    await expect(menu.getByText("Copy", { exact: true })).toBeHidden();
+});
+
 test("a block folds and unfolds from the gutter, and a folded query still runs in full", async ({ page }) => {
     await openEditor(page, RECORDED_QUERY);
     await expect(lineNumbers(page)).toHaveCount(15);

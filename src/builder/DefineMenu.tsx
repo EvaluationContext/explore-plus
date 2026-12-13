@@ -4,14 +4,8 @@ import { Icon } from "@/layout/Icon";
 import { usePopup } from "@/layout/usePopup";
 import { visibleTables } from "@/model/visible";
 import { MeasureDialog } from "./MeasureDialog";
-import { DEFINITIONS_UNREADABLE, METADATA_UNAVAILABLE, READ_ONLY } from "./query-state";
+import { DEFINE_COMMANDS as COMMANDS, DEFINITIONS_UNREADABLE, METADATA_UNAVAILABLE, READ_ONLY } from "./query-state";
 import "./builder.css";
-
-const COMMANDS: readonly { mode: DefineMode; label: string; description: string }[] = [
-    { mode: "define", label: "Define measure", description: "Copy a model measure into DEFINE" },
-    { mode: "dependents", label: "Define dependent measures", description: "Also define every measure it references" },
-    { mode: "expand", label: "Define and expand measure", description: "Inline the referenced measures into one expression" },
-];
 
 /**
  * The ribbon's Define measure menu. A Define command first asks which model measure it is for,

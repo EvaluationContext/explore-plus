@@ -239,3 +239,17 @@ describe("a result column's name", () => {
         expect(resultColumnToItem("Value")).toBeNull();
     });
 });
+
+describe("inserting into the DAX editor", () => {
+    it("shows the DAX view, and hands the text to the editor of that tab once", async () => {
+        const store = await startedStore();
+        store.getState().updateLayout((layout) => ({ ...layout, views: { ...layout.views, dax: false } }));
+        const tabId = selectActiveTab(store.getState())!.id;
+
+        store.getState().insertIntoDax("[Total Sales]");
+        expect(store.getState().layout.views.dax).toBe(true);
+        expect(store.getState().takeDaxInsert("another tab")).toBeNull();
+        expect(store.getState().takeDaxInsert(tabId)).toBe("[Total Sales]");
+        expect(store.getState().takeDaxInsert(tabId)).toBeNull();
+    });
+});
