@@ -10,6 +10,24 @@ hide:
 
 Versions are numbered `<major>.<minor>.<patch>`. Explore+ is not published as a package: you [deploy it](get-started/index.md) from a clone of the [repository](https://github.com/EvaluationContext/explore-plus), so a version is a state of its `main` branch, and the number is the `version` in `package.json`.
 
+## 0.2.0 - December 2026
+
+:fontawesome-brands-github: [Source on GitHub](https://github.com/EvaluationContext/explore-plus) · :material-rocket-launch-outline: [Install in Fabric](get-started/index.md)
+
+Registering semantic models made simpler. You list them in one file and run one command, which tells you what is wrong rather than failing quietly. It is not tagged in the repository, and has not been published as a GitHub release.
+
+### :material-rocket-launch-outline: Deployment
+
+- :material-file-document-edit-outline: **Semantic models are listed in one file.** You list them in `rayfin/models.yml`, which git ignores, and `npm run models` checks each entry, looks it up in Fabric, fills in the names you left out and writes the connectors. When something is wrong it names the model and the key to fix, and writes nothing. [Register Semantic Models](get-started/models.md).
+- :material-format-list-checks: **Every deployment build checks the list first.** The build stops when `rayfin/models.yml` is missing or malformed, or was changed without running `npm run models`, and says what to fix. [The Check Before a Deployment](get-started/models.md#the-check-before-a-deployment).
+- :material-swap-horizontal: **A deployment made with 0.1.0 moves over by itself.** If your clone lists its models in `RAYFIN_PUBLIC_MODELS` in `rayfin/.env`, the first run of `npm run models` makes `rayfin/models.yml` from that list. [Deployed Before `models.yml`?](get-started/models.md#deployed-before-modelsyml).
+- :material-lock-outline: **The tests catch a tenant's id about to be committed.** `npm test` fails on a workspace or model id in a tracked file, or in a new file git does not ignore, and names the file and the line. The repository ships with no connector of its own. [Invariants](contributing/index.md#invariants).
+
+### :material-database-outline: Model Picker
+
+- :material-playlist-remove: **The picker says when no model is registered.** It no longer says that no models match the search. [When the Picker Says a Model Is Unavailable](get-started/models.md#when-the-picker-says-a-model-is-unavailable).
+- :material-message-alert-outline: **A refused model shows the service's own message.** It is under the Build permission hint, so a tenant setting that is off can be told apart from a missing permission, and every unavailable model offers Retry. [When the Picker Says a Model Is Unavailable](get-started/models.md#when-the-picker-says-a-model-is-unavailable).
+
 ## 0.1.0 - December 2026
 
 :fontawesome-brands-github: [Source on GitHub](https://github.com/EvaluationContext/explore-plus) · :material-play-circle-outline: [Try it in your browser](try-it.md) · :material-rocket-launch-outline: [Install in Fabric](get-started/index.md)
@@ -61,8 +79,8 @@ The first public version. Explore+ was built privately before this; that work is
 ### :material-rocket-launch-outline: Deployment
 
 - :material-rocket-launch-outline: **A Fabric App you deploy yourself.** Clone the repository, register the semantic models it may query and deploy with the Rayfin CLI, to a workspace that is Pro or on a capacity. The app has no database and no functions. [Install in Fabric](get-started/index.md).
-- :material-format-list-checks: **Only the models you register.** You list them in `rayfin/models.yml` and run `npm run models`, which writes a connector for each that runs as the signed-in viewer. Every deployment build checks the list first. A model a viewer cannot query is listed as unavailable, with the reason and the service's own message. [Register Semantic Models](get-started/models.md).
-- :material-lock-outline: **Nothing about your tenant in the repository.** Workspace and model ids live in `rayfin/models.yml` and `rayfin/.env`, which git ignores, the tests fail if a tenant's id is about to be committed, and sign-in is accepted only from the deployed app's own address. [Allow Sign-In](get-started/index.md#allow-sign-in).
+- :material-format-list-checks: **Only the models you register.** Each semantic model is a connector that runs as the signed-in viewer. A model a viewer cannot query is listed as unavailable, with the reason. [Register Semantic Models](get-started/models.md).
+- :material-lock-outline: **Nothing about your tenant in the repository.** Workspace and model ids live in `rayfin/.env`, which git ignores, and sign-in is accepted only from the deployed app's own address. [Allow Sign-In](get-started/index.md#allow-sign-in).
 - :material-clipboard-check-outline: **Platform checks, off unless you turn them on.** A deployment can offer checks on the Help tab that report what the platform allows. They query every registered model, so they are for the person deploying the app. [Platform Checks](reference/limits.md#platform-checks).
 
 ### :material-book-open-variant: Documentation and Repository

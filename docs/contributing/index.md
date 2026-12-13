@@ -71,6 +71,6 @@ Look at each picture before committing it.
 
 ## Invariants
 
-- Nothing tenant-specific is committed, in the code or on this site.
+- Nothing tenant-specific is committed, in the code or on this site. `npm test` fails on a workspace or model id in a tracked file, or in a new file git does not ignore, and names the file and the line.
 - The app only reads: it runs DAX queries as the signed-in viewer.
 - Query text leaves Fabric in one place only, the Format command, after the viewer agrees.
