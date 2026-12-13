@@ -59,6 +59,8 @@ class Parser {
 
     query(): BuilderState {
         const measures = this.at("DEFINE") ? this.define() : [];
+        // Query measures with nothing in the output are written as the DEFINE block alone.
+        if (measures.length > 0 && !this.peek()) return { items: [], filters: [], measures, sort: [] };
         this.keyword("EVALUATE");
         this.keyword("SUMMARIZECOLUMNS");
         this.symbol("(");
@@ -102,12 +104,13 @@ class Parser {
         if (equals.kind !== "punctuation" || equals.text !== "=") fail();
 
         const first = this.position;
-        while (!this.at("MEASURE") && !this.at("EVALUATE")) this.next();
+        while (this.peek() && !this.at("MEASURE") && !this.at("EVALUATE")) this.next();
         if (hasOtherDefinition(this.tokens.slice(first, this.position))) fail();
-        const end = this.peek() ?? fail();
+        // The last definition of a DEFINE block with nothing after it runs to the end of the text.
+        const end = this.peek()?.start ?? this.text.length;
 
         // Taken from the text rather than the tokens, so the expression keeps its comments and layout.
-        const expression = unindentExpression(this.text.slice(equals.start + 1, end.start));
+        const expression = unindentExpression(this.text.slice(equals.start + 1, end));
         return { table, name, expression, kind: measureKind(this.metadata, name, expression) };
     }
 

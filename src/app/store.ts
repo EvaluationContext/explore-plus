@@ -14,7 +14,7 @@ import { EMPTY_GRID_VIEW, type GridView, type VisualSettings } from "@/results/t
 import { reconcileVisual, shownParts } from "@/results/view-model";
 import { covers, visualQuery, type RanQuery } from "@/results/visual-query";
 import type { Services } from "./services";
-import { contentAfterBuilderUpdate, contentAfterDaxEdit, createTab, EMPTY_CONTENT, nextQueryName, type QueryTab, type RunMessage } from "./tab";
+import { contentAfterBuilderUpdate, contentAfterDaxEdit, createTab, EMPTY_CONTENT, hasQueryToRun, nextQueryName, type QueryTab, type RunMessage } from "./tab";
 
 export type { QueryTab, RunMessage } from "./tab";
 
@@ -439,7 +439,7 @@ export function createAppStore(services: Pick<Services, "models" | "store">): Ap
             async run() {
                 const model = selectedModel();
                 const tab = activeTab();
-                if (!model || !tab || tab.result.running || visualHandles.has(tab.id) || tab.content.dax.trim() === "") return;
+                if (!model || !tab || tab.result.running || visualHandles.has(tab.id) || !hasQueryToRun(tab.content)) return;
                 const { id: tabId, name } = tab;
                 const dax = tab.content.dax;
                 const ran: RanQuery = { dax, builder: tab.content.builder, attached: tab.content.attached, rowLimit: tab.content.rowLimit };

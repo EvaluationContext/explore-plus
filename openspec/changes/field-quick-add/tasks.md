@@ -14,6 +14,7 @@
 - [x] 3.1 Add the field menu, shared by the Data pane and the model view, with Add to builder, Add to DAX query and on a measure the three Define commands, each turned off with its reason when it cannot run; verify with browser tests of a measure, a column, a DAX-only query and a read-only version in the Data pane, and of a measure on a card
 - [x] 3.2 Open the menu from the keyboard with the menu key or Shift+F10, move with the arrow keys and close with Escape back to the field; verify with a browser test in each place
 - [x] 3.3 Draw the DAX editor's own right-click menu in the theme's colours, with a shadow and dividers, so it stands out from the editor as the field menu does; verify with a browser test that fails without the fix
+- [x] 3.4 Write the query measures as a DEFINE block alone when the builder's output is empty, read that form back so the query stays generated from the builder, keep the waiting filters and sort when it is edited, and keep Run off until the output has something in it; verify with unit tests of the generator, the parser and the tab content, and a browser test of Define on an empty query followed by an edit of the measure
 
 ## 4. Docs
 

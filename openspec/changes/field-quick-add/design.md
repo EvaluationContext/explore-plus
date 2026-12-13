@@ -34,8 +34,11 @@
 
 6. **The Data pane keeps its Define button.** It is the quickest route for the commonest command. The menu adds the other two beside it.
 
+7. **Query measures are written to the DAX before there is an output.** With nothing in the output, the builder writes the DEFINE block alone, and reads that form back, so the query stays generated from the builder and an edit in either place shows in the other. DEFINE with no EVALUATE is not a query the model accepts, so Run stays off until a column or measure is in the output. The filters and sort are not written until then, and an edit to the DEFINE text keeps them. Alternative considered: adding the measure to the output on Define, as Power BI's quick queries evaluate it. Rejected because Define should only define: adding the measure to the output is a separate choice, which the field menu offers beside it.
+
 ## Risks / Trade-offs
 
 - **A double-click on a diagram field also marks it in the Data pane**, because its first click does. → This is what a single click does already, and the mark is harmless.
 - **Adding to the DAX query of a builder query makes it DAX only.** → This is what a drop into the editor does today. The menu item says so in its description.
 - **A double-click on a tick box would tick and untick it.** → The Data pane ignores a double-click that starts on the tick box or the Define button.
+- **A hand-written DEFINE block with nothing after it now counts as a builder query.** → It is read as query measures with an empty output, which is what the builder writes. Run stays off for it until a field is added, where before it ran and the model refused it.

@@ -11,7 +11,8 @@ import type { OutputItem } from "./types";
 export type QueryState = "empty" | "attached" | "outOfDate" | "daxOnly" | "readOnly";
 
 function hasBuilderState(content: QueryContent): boolean {
-    return (content.builder?.items.length ?? 0) > 0;
+    // Query measures alone count: the builder writes them as a DEFINE block
+    return (content.builder?.items.length ?? 0) > 0 || (content.builder?.measures.length ?? 0) > 0;
 }
 
 export function queryState(tab: QueryTab | null): QueryState {

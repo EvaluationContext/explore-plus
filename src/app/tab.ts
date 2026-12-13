@@ -81,6 +81,12 @@ export function normalizeItems(items: readonly OutputItem[]): OutputItem[] {
     return [...items.filter((item) => item.kind === "column"), ...items.filter((item) => item.kind === "measure")];
 }
 
+/** Whether the content holds a query to run. A builder query with nothing in its output is only its DEFINE block, which the model refuses. */
+export function hasQueryToRun(content: QueryContent): boolean {
+    if (content.dax.trim() === "") return false;
+    return !content.attached || (content.builder?.items.length ?? 0) > 0;
+}
+
 /** The content after the builder changed: the DAX is regenerated and the query is attached. */
 export function contentAfterBuilderUpdate(content: QueryContent, builder: BuilderState, metadata: ModelMetadata): QueryContent {
     const normalized = { ...builder, items: normalizeItems(builder.items) };
@@ -94,7 +100,10 @@ export function contentAfterBuilderUpdate(content: QueryContent, builder: Builde
  */
 export function contentAfterDaxEdit(content: QueryContent, dax: string, metadata: ModelMetadata | null): QueryContent {
     if (metadata && isBuilderDax(dax, metadata)) {
-        return { ...content, dax, builder: parseBuilderDax(dax, metadata), attached: true };
+        const parsed = parseBuilderDax(dax, metadata)!;
+        // With nothing in the output the text holds only the definitions, so the filters and sort waiting for an output are kept.
+        const builder = parsed.items.length === 0 && content.builder ? { ...parsed, filters: content.builder.filters, sort: content.builder.sort } : parsed;
+        return { ...content, dax, builder, attached: true };
     }
     const builderIsEmpty = !content.builder || content.builder.items.length === 0;
     if (dax.trim() === "" && builderIsEmpty) return { ...content, dax, builder: EMPTY_BUILDER, attached: true };
