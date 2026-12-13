@@ -52,7 +52,8 @@ export function EditorView() {
 
     return (
         <div className="xp-editor" data-testid="dax-editor" data-state={loadState}>
-            {loadState === "failed" ? <PlainEditor /> : <div ref={hostRef} className="xp-editor-host" {...TAB_IS_THE_EDITORS} />}
+            {/* monaco-component carries the theme's colours to the right-click menu, which Monaco attaches here, beside the editor rather than in it */}
+            {loadState === "failed" ? <PlainEditor /> : <div ref={hostRef} className="xp-editor-host monaco-component" {...TAB_IS_THE_EDITORS} />}
             {loadState === "loading" && <div className="xp-editor-status">Loading the editor...</div>}
             <FormatConsentDialog open={answerConsent !== null} onAnswer={answer} />
         </div>

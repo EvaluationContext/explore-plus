@@ -125,6 +125,14 @@ function defineTheme() {
             "inputOption.activeBorder": "#117865",
             "inputOption.activeBackground": "#e6f2ef",
             "inputOption.activeForeground": "#117865",
+            // The right-click menu, drawn as the app's own menus are, so it stands out from the white editor
+            "menu.background": "#ffffff",
+            "menu.foreground": "#242424",
+            "menu.border": "#c7c7c7",
+            "menu.selectionBackground": "#e6f2ef",
+            "menu.selectionForeground": "#242424",
+            "menu.separatorBackground": "#e0e0e0",
+            "widget.shadow": "#00000024",
             focusBorder: "#117865",
         },
     });

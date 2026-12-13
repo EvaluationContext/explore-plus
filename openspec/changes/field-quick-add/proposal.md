@@ -10,6 +10,7 @@ A field reaches a query only by ticking it in the Data pane or by dragging it on
 - Right-clicking a field, or pressing the menu key on it, opens a menu with **Add to builder** and **Add to DAX query**, and on a measure the three Define commands.
 - A command that cannot run is shown turned off with the reason, as the ribbon's commands are.
 - Adding to the DAX query shows the DAX editor first when it is not on screen.
+- The DAX editor's own right-click menu is drawn in the theme's colours. Today it has no background, border or shadow, so it is hard to tell apart from the text behind it.
 
 ## Capabilities
 
@@ -25,5 +26,5 @@ None.
 ## Impact
 
 - **New files**: `src/model/FieldMenu.tsx` and `useFieldMenu.tsx`, the menu shared by the Data pane and the model view, with its styles, and `src/model/field-commands.ts`, what can be done with a field.
-- **Changed files**: `src/model/DataPane.tsx`, `src/model/view/DiagramParts.tsx` and `ModelDiagram.tsx`, `src/app/store.ts` (a request to insert text into the editor), `src/editor/mount-editor.ts` and `EditorView.tsx` (taking that request), `docs/using/screen.md` and `docs/using/builder.md`.
+- **Changed files**: `src/model/DataPane.tsx`, `src/model/view/DiagramParts.tsx` and `ModelDiagram.tsx`, `src/app/store.ts` (a request to insert text into the editor), `src/editor/mount-editor.ts` and `EditorView.tsx` (taking that request, and passing the theme to the right-click menu), `src/editor/monaco-setup.ts` (the menu's colours), `docs/using/screen.md` and `docs/using/builder.md`.
 - **Out of scope**: adding a column as a filter from the menu, and adding a whole table.
