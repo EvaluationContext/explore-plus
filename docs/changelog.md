@@ -23,6 +23,7 @@ Registering semantic models made simpler, and installing on a corporate network 
 ### :material-download-outline: Installing
 
 - :material-domain: **`npm install` works with a corporate npm registry.** Every version in the lockfile is at least 7 days old, so that your organisation's registry has had time to take it in. Install in Fabric says what to do when the registry does not have a version yet, or when the network gives a certificate error. [Clone and Install](get-started/index.md#clone-and-install).
+- :material-shield-check-outline: **Packages with known vulnerabilities are moved to fixed versions.** That covers `dompurify`, which comes with the DAX editor, and `unzipper`, `uuid` and `glob`, which come with the Excel library. Only `dompurify` is in the app itself; the others are in its tooling. The Rayfin CLI's own packages are left as Rayfin ships them. [Pull request #9](https://github.com/EvaluationContext/explore-plus/pull/9).
 
 ### :material-rocket-launch-outline: Deployment
 
