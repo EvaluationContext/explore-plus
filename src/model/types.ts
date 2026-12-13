@@ -69,7 +69,13 @@ export interface ModelMetadata {
 
 export type ProbeResult =
     | { readonly status: "available" }
-    | { readonly status: "unavailable"; readonly reason: "permission" | "error"; readonly message: string };
+    | {
+          readonly status: "unavailable";
+          readonly reason: "permission" | "error";
+          readonly message: string;
+          /** What the service said, where `message` is the app's own summary of it. */
+          readonly detail?: string;
+      };
 
 /**
  * Why a query failed, as the specs distinguish them.

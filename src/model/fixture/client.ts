@@ -94,7 +94,9 @@ export class FixtureModelClient implements ModelClient {
         }
         const fixture: ModelFixture | undefined = fixtures[model.id];
         if (!fixture) return { status: "unavailable", reason: "error", message: `Fixture mode has no model '${model.id}'.` };
-        if (fixture.access === "noPermission") return { status: "unavailable", reason: "permission", message: NO_PERMISSION };
+        if (fixture.access === "noPermission") {
+            return { status: "unavailable", reason: "permission", message: NO_PERMISSION, detail: "The service refused the viewer. (Simulated by fixture mode.)" };
+        }
         return { status: "available" };
     }
 

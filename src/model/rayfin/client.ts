@@ -57,7 +57,8 @@ export class RayfinModelClient implements ModelClient {
         try {
             const result = await this.execute(model.id, { query: PROBE_QUERY, resultSetRowCountLimit: 1 });
             if (result.status === "success") return { status: "available" };
-            if (looksLikePermission(result.error)) return { status: "unavailable", reason: "permission", message: "You need Build permission on this model." };
+            // The hint covers the usual cause. The service's own words are kept, as a wrong id or a tenant setting is refused the same way.
+            if (looksLikePermission(result.error)) return { status: "unavailable", reason: "permission", message: "You need Build permission on this model.", detail: result.error.message };
             return { status: "unavailable", reason: "error", message: result.error.message };
         } catch (error) {
             return { status: "unavailable", reason: "error", message: error instanceof Error ? error.message : String(error) };

@@ -129,7 +129,7 @@ describe("RayfinModelClient", () => {
 
     it("tells a permission failure from any other failed access check", async () => {
         const denied = new RayfinModelClient([model], async () => failure("api", "Forbidden", 403));
-        expect(await denied.probe(model)).toEqual({ status: "unavailable", reason: "permission", message: "You need Build permission on this model." });
+        expect(await denied.probe(model)).toEqual({ status: "unavailable", reason: "permission", message: "You need Build permission on this model.", detail: "Forbidden" });
         const down = new RayfinModelClient([model], async () => failure("network", "fetch failed"));
         expect(await down.probe(model)).toEqual({ status: "unavailable", reason: "error", message: "fetch failed" });
         const thrown = new RayfinModelClient([model], async () => { throw new Error("no client"); });

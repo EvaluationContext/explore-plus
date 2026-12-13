@@ -76,6 +76,11 @@ export function ModelPicker() {
                                                 <span>
                                                     {model.name}
                                                     {probe?.status === "unavailable" && <span className="ms">{probe.message}</span>}
+                                                    {probe?.status === "unavailable" && probe.detail && (
+                                                        <span className="ms" data-testid={`model-detail-${model.id}`}>
+                                                            {probe.detail}
+                                                        </span>
+                                                    )}
                                                     {(!probe || probe.status === "checking") && <span className="ms">Checking access…</span>}
                                                 </span>
                                                 {/* Shown for a model the viewer cannot query too: the queries are theirs whatever the model allows today. */}
@@ -85,7 +90,8 @@ export function ModelPicker() {
                                                     </span>
                                                 )}
                                             </div>
-                                            {probe?.status === "unavailable" && probe.reason === "error" && (
+                                            {/* Offered for a refusal too: access granted after the app opened shows without a reload. */}
+                                            {probe?.status === "unavailable" && (
                                                 <button type="button" className="lnk" data-testid={`model-retry-${model.id}`} onClick={() => void probeModel(model.id)}>
                                                     Retry
                                                 </button>

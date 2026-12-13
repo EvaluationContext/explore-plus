@@ -35,6 +35,9 @@ test("a model the viewer cannot query is shown as unavailable and cannot be sele
 
     await expect(option).toHaveAttribute("aria-disabled", "true");
     await expect(option).toContainText("You need Build permission on this model.");
+    // The service's own words stay beside the hint, and the check can be run again once access is granted.
+    await expect(page.getByTestId("model-detail-supplierScorecard")).toHaveText("The service refused the viewer. (Simulated by fixture mode.)");
+    await expect(page.getByTestId("model-retry-supplierScorecard")).toBeVisible();
     // A person can still click a disabled option; force past Playwright's own enabled check to prove nothing happens.
     await option.click({ force: true });
     await expect(page.getByTestId("status-model")).toHaveText("Retail Sales");
