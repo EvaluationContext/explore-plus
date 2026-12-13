@@ -1,0 +1,26 @@
+/* A field's menu, in the Data pane and the model view. The menu's own classes (.menu, .mi, .mh, .ms) come from layout/shell.css. */
+.xp-app {
+    /* Fixed to the viewport, as the saved query menu is, so a scrolling pane or the diagram cannot clip it. */
+    .xp-fmenu {
+        position: fixed;
+        z-index: 60;
+        width: 260px;
+    }
+
+    .xp-fmenu > .menu {
+        position: static;
+        min-width: 0;
+    }
+
+    .xp-fmenu .menu button.mi {
+        width: 100%;
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    .xp-fmenu .mh {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}

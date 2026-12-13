@@ -1,7 +1,9 @@
 import { memo } from "react";
 import type { UsedFields } from "@/builder/used-fields";
 import { columnKey } from "@/builder/used-fields";
+import { useFieldCommands, type ModelField } from "@/model/field-commands";
 import { writeFieldDrag } from "@/model/field-drag";
+import { asksForMenu } from "@/model/useFieldMenu";
 import { fieldInfoKey, tableInfoKey } from "@/model/useInfoCard";
 import type { ModelRelationship, ModelTable } from "@/model/types";
 import { CARD, cardFields, fitChars, HIDDEN_MARK, type Box, type Point } from "./layout";
@@ -41,6 +43,8 @@ interface TableCardProps {
     onPickField: (table: string, field: string) => void;
     /** A field was picked up to be dragged out. */
     onSelectField: (table: string, field: string) => void;
+    /** Opens a field's menu, from a right-click or a key, beside the field. */
+    onFieldMenu: (field: ModelField, event: React.MouseEvent | React.KeyboardEvent, element: HTMLElement) => void;
 }
 
 /**
@@ -52,8 +56,10 @@ interface TableCardProps {
  * The card is SVG, but its buttons and field rows are HTML inside `foreignObject`: a browser only starts a
  * drag-and-drop from an HTML element, and HTML buttons bring their keyboard behaviour with them.
  */
-export const TableCard = memo(function TableCard({ table, box, used, inRelationship, collapsed, selected, tableSelected, menuOpen, onHeaderPointerDown, onToggleCollapsed, onMenu, onPickField, onSelectField }: TableCardProps) {
+export const TableCard = memo(function TableCard({ table, box, used, inRelationship, collapsed, selected, tableSelected, menuOpen, onHeaderPointerDown, onToggleCollapsed, onMenu, onPickField, onSelectField, onFieldMenu }: TableCardProps) {
     const { width, height } = box;
+    // A double-click adds a field wherever the query can take it, hidden or not, as a drag does.
+    const { add } = useFieldCommands();
     const tableUsed = used.tables.has(table.name);
     const fields = cardFields(table, inRelationship, collapsed);
     // The relationship fields are the first rows. A rule under the last of them says where the rest begin.
@@ -107,6 +113,7 @@ export const TableCard = memo(function TableCard({ table, box, used, inRelations
                             const id = field.kind === "column" ? columnKey(table.name, field.name) : `[${field.name}]`;
                             const fieldUsed = field.kind === "column" ? used.columns.has(id) : used.measures.has(field.name);
                             const isSelected = selected === id;
+                            const modelField: ModelField = { kind: field.kind, table: table.name, name: field.name };
                             return (
                                 <div
                                     key={`${field.kind}:${field.name}`}
@@ -125,14 +132,21 @@ export const TableCard = memo(function TableCard({ table, box, used, inRelations
                                     data-hidden={field.isHidden}
                                     data-info={fieldInfoKey(field.kind, table.name, field.name)}
                                     onClick={() => onPickField(table.name, id)}
+                                    onDoubleClick={() => add(modelField)}
+                                    onContextMenu={(event) => {
+                                        // Selected on its card, as a field picked up to drag is. The Data pane is left as it is.
+                                        onSelectField(table.name, id);
+                                        onFieldMenu(modelField, event, event.currentTarget);
+                                    }}
                                     onKeyDown={(event) => {
-                                        if (event.key === "Enter" || event.key === " ") {
+                                        if (asksForMenu(event)) onFieldMenu(modelField, event, event.currentTarget);
+                                        else if (event.key === "Enter" || event.key === " ") {
                                             event.preventDefault();
                                             onPickField(table.name, id);
                                         } else focusNeighbour(event);
                                     }}
                                     onDragStart={(event) => {
-                                        writeFieldDrag(event.dataTransfer, { kind: field.kind, table: table.name, name: field.name });
+                                        writeFieldDrag(event.dataTransfer, modelField);
                                         onSelectField(table.name, id);
                                     }}
                                 >

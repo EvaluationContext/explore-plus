@@ -1,3 +1,4 @@
+import type { DefineMode } from "@/app/store";
 import type { QueryTab } from "@/app/tab";
 import type { QueryContent } from "@/queries/types";
 import type { OutputItem } from "./types";
@@ -21,6 +22,13 @@ export function queryState(tab: QueryTab | null): QueryState {
     if (hasBuilderState(content)) return "outOfDate";
     return content.dax.trim() === "" ? "empty" : "daxOnly";
 }
+
+/** The three Define commands, as the ribbon's menu and a measure's menu offer them. */
+export const DEFINE_COMMANDS: readonly { readonly mode: DefineMode; readonly label: string; readonly description: string }[] = [
+    { mode: "define", label: "Define measure", description: "Copy a model measure into DEFINE" },
+    { mode: "dependents", label: "Define dependent measures", description: "Also define every measure it references" },
+    { mode: "expand", label: "Define and expand measure", description: "Inline the referenced measures into one expression" },
+];
 
 export const READ_ONLY = "This is an earlier version, shown read-only.";
 export const DEFINITIONS_UNREADABLE = "You need write permission on the model to read measure definitions.";

@@ -4,6 +4,7 @@ import { selectActiveTab, useApp, type DiagramPick } from "@/app/store";
 import { usedFields, type UsedFields } from "@/builder/used-fields";
 import { Icon } from "@/layout/Icon";
 import { usePopup } from "@/layout/usePopup";
+import { useFieldMenu } from "@/model/useFieldMenu";
 import { useInfoCard } from "@/model/useInfoCard";
 import type { ModelMetadata } from "@/model/types";
 import { RelationshipLine, TableCard } from "./DiagramParts";
@@ -119,6 +120,7 @@ export function ModelDiagram({ modelId, metadata }: { modelId: string; metadata:
     // The pick goes when the diagram does: with the model view closed there would be nothing left to let go of it with.
     useEffect(() => () => pickInDiagram(null), [pickInDiagram]);
     const info = useInfoCard(metadata.tables);
+    const fieldMenu = useFieldMenu();
 
     const svgRef = useRef<SVGSVGElement>(null);
     // What the listeners below need of the latest render. They are attached once, or kept stable so cards are not redrawn on every pan.
@@ -335,6 +337,7 @@ export function ModelDiagram({ modelId, metadata }: { modelId: string; metadata:
                                     onMenu={toggleMenu}
                                     onPickField={pickField}
                                     onSelectField={selectField}
+                                    onFieldMenu={fieldMenu.openAt}
                                 />
                             ))}
                         </g>
@@ -365,6 +368,7 @@ export function ModelDiagram({ modelId, metadata }: { modelId: string; metadata:
                         {menuItem("model-card-menu-expand-all", "chevDD", "Expand all tables", () => NONE_COLLAPSED, true, !metadata.tables.some((table) => collapsed.has(table.name)))}
                     </div>
                 )}
+                {fieldMenu.menu}
                 {info.card}
             </div>
         </>

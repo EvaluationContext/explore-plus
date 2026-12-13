@@ -8,7 +8,9 @@ import type { OutputItem } from "@/builder/types";
 import { columnKey, usedFields } from "@/builder/used-fields";
 import { Icon, type IconName } from "@/layout/Icon";
 import { LoadingOutline, Skeleton } from "@/layout/Loading";
+import { useFieldCommands, type ModelField } from "./field-commands";
 import { writeFieldDrag } from "./field-drag";
+import { asksForMenu, useFieldMenu } from "./useFieldMenu";
 import { isNumeric, type ModelMetadata, type ModelTable } from "./types";
 import { fieldInfoKey, tableInfoKey, useInfoCard } from "./useInfoCard";
 import { visibleTables } from "./visible";
@@ -130,6 +132,8 @@ function FieldTree({ metadata, search, expanded, picked, onToggleTable }: { meta
     const lock = builderLock(tab);
     const tickLock = lock && tab && !tab.readOnly ? `${lock} Drag the field into the editor instead.` : lock;
     const defineLock = !tab ? lock : tab.readOnly ? READ_ONLY : metadata.definitionsReadable ? null : DEFINITIONS_UNREADABLE;
+    const { add } = useFieldCommands();
+    const { openAt, menu } = useFieldMenu();
 
     if (tables.length === 0) return <div className="xp-placeholder" data-testid="data-no-match">{searching ? `No tables or fields match "${search.trim()}".` : "This model has no visible tables."}</div>;
 
@@ -161,6 +165,8 @@ function FieldTree({ metadata, search, expanded, picked, onToggleTable }: { meta
                                 picked={pickedHere?.field === fieldId({ kind: "measure", name: measure.name })}
                                 tickLock={tickLock}
                                 defineLock={defineLock}
+                                onAdd={add}
+                                onMenu={openAt}
                             />
                         ))}
                         {open && table.columns.map((column) => (
@@ -172,11 +178,14 @@ function FieldTree({ metadata, search, expanded, picked, onToggleTable }: { meta
                                 checked={ticked.columns.has(columnKey(column.table, column.name))}
                                 picked={pickedHere?.field === fieldId({ kind: "column", table: column.table, name: column.name })}
                                 tickLock={tickLock}
+                                onAdd={add}
+                                onMenu={openAt}
                             />
                         ))}
                     </div>
                 );
             })}
+            {menu}
         </>
     );
 }
@@ -193,11 +202,18 @@ interface FieldRowProps {
     readonly tickLock: string | null;
     /** Measures only: why Define is off, or null when it can run. */
     readonly defineLock?: string | null;
+    /** Adds the field wherever the query can take it, for a double-click. */
+    readonly onAdd: (field: ModelField) => void;
+    /** Opens the field's menu, from a right-click or a key, beside the element given. */
+    readonly onMenu: (field: ModelField, event: React.MouseEvent | React.KeyboardEvent, element: HTMLElement) => void;
 }
 
-function FieldRow({ item, table, icon, checked, picked, tickLock, defineLock }: FieldRowProps) {
+function FieldRow({ item, table, icon, checked, picked, tickLock, defineLock, onAdd, onMenu }: FieldRowProps) {
     const toggleField = useApp((s) => s.toggleField);
     const defineMeasure = useApp((s) => s.defineMeasure);
+    const field: ModelField = { kind: item.kind, table, name: item.name };
+    // The tick box is the part of the row that takes focus, so the menu returns there.
+    const tickBox = useRef<HTMLButtonElement>(null);
 
     // `aria-disabled` rather than `disabled`, so the control can still be focused and hovered to read why it is off.
     // A control that is off says why in a tooltip of its own, so it opts out of the row's card (an empty `data-info`).
@@ -212,8 +228,12 @@ function FieldRow({ item, table, icon, checked, picked, tickLock, defineLock }: 
             aria-label={`${item.name}, ${item.kind} in ${table}`}
             data-info={tickLock ? "" : undefined}
             className={`cb${checked ? " on" : ""}`}
+            ref={tickBox}
             onClick={() => {
                 if (!tickLock) toggleField(item);
+            }}
+            onKeyDown={(event) => {
+                if (asksForMenu(event)) onMenu(field, event, event.currentTarget);
             }}
         />
     );
@@ -240,7 +260,12 @@ function FieldRow({ item, table, icon, checked, picked, tickLock, defineLock }: 
             data-kind={item.kind}
             data-info={fieldInfoKey(item.kind, table, item.name)}
             draggable
-            onDragStart={(event) => writeFieldDrag(event.dataTransfer, { kind: item.kind, table, name: item.name })}
+            onDragStart={(event) => writeFieldDrag(event.dataTransfer, field)}
+            onDoubleClick={(event) => {
+                // A double-click on the tick box or on Define is two clicks on that control, not one on the row.
+                if (!(event.target as Element).closest("button")) onAdd(field);
+            }}
+            onContextMenu={(event) => onMenu(field, event, tickBox.current ?? event.currentTarget)}
         >
             {tickLock ? <Tooltip content={tickLock} relationship="description" positioning="after">{checkbox}</Tooltip> : checkbox}
             {/* The row's card says what kind of field this is, so the icon needs no tooltip of its own. */}
