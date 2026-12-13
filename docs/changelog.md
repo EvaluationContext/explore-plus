@@ -39,7 +39,7 @@ Registering semantic models made simpler, installing on a corporate network made
 
 ### :material-playlist-plus: Query Builder
 
-- :material-function-variant: **A query measure shows in the DAX as soon as it is defined.** Define, or an edit to a query measure, writes its `DEFINE` block straight away, before any column or measure is in the output. Run is off until one is. [Query Measures](using/builder.md#query-measures).
+- :material-function-variant: **A query measure shows in the DAX as soon as it is defined.** The builder's query measures and the DAX's `DEFINE` block are kept in step, even with nothing in the output. [Query Measures](using/builder.md#query-measures).
 
 ### :material-code-brackets: DAX Editor
 
