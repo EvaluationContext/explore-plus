@@ -26,6 +26,13 @@ cd explore-plus
 npm install
 ```
 
+??? question "Installing on a Corporate Network"
+
+    `npm install` works with your organisation's npm registry, if npm is set up to use one: it fetches each package from that registry rather than from the address in `package-lock.json`. Every version in the lockfile is at least 7 days old when it is committed, to give a registry time to take it in.
+
+    - **"Version not found" (E404) from your registry.** Your registry has not taken that version in yet, or holds new releases back for longer. Ask whoever runs it to let the version through, or try again later.
+    - **A TLS or certificate error.** Your network inspects HTTPS traffic, or blocks the public registry. Ask your IT team for the proxy and certificate settings npm needs, such as `proxy`, `https-proxy` and `cafile`, or `NODE_EXTRA_CA_CERTS`. Do not turn off `strict-ssl`.
+
 ## Sign In
 
 ```bash
