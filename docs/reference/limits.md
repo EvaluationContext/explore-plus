@@ -41,7 +41,7 @@ These come from what the platform gives a Fabric App. Explore+ cannot:
 
 ## Platform Checks
 
-What has and has not been confirmed in a deployed app. **Platform checks**, on the Help tab, test several of these. They are off unless the deployment turns them on with `RAYFIN_PUBLIC_PLATFORM_CHECKS=on` in `rayfin/.env`: they query every registered model and call DAX Formatter once, so they are for the person deploying the app, not for every viewer.
+What has and has not been confirmed in a deployed app. **Platform checks**, on the Help tab, test several of these. They are off unless whoever deploys the app turns them on, with `RAYFIN_PUBLIC_PLATFORM_CHECKS=on` in `rayfin/.env`: they query every registered model and call DAX Formatter once, so they are for the person deploying the app, not for every viewer.
 
 | Question | What is known |
 |---|---|

@@ -24,7 +24,7 @@ tags:
 - Numbers and dates arrive as numbers and dates, not text.
 - The Linked table workbook carries the builder's state in a comment on the query's first line, which is how the query can be opened again.
 - The two connected workbooks hold no rows. When one opens, Excel asks you to enable editing and content, then to sign in. Until then the linked table shows one placeholder column.
-- Excel runs a linked query as the Excel user, not through Explore+.
+- Excel runs a linked query as the Excel user, not through Explore+, so whoever opens the workbook needs Read and Build permission on the semantic model ([permissions](../reference/permissions.md)).
 
 ## Open from Excel
 
