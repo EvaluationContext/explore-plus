@@ -11,10 +11,12 @@ Explore+ is a [Fabric App](https://learn.microsoft.com/en-us/fabric/apps/overvie
 
 !!! tip "Prerequisites"
 
-    - **A Fabric workspace** you can create items in, Pro or on a capacity.
-    - The [tenant settings](https://learn.microsoft.com/en-us/fabric/admin/about-tenant-settings) **Fabric Apps** and [**Semantic Model Execute Queries REST API**](https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-integration#semantic-model-execute-queries-rest-api) turned on, by a Fabric admin.
-    - **Read and Build** permission on each semantic model you register.
-    - [**Node.js**](https://nodejs.org/) 22 or later and [**git**](https://git-scm.com/), on the machine you deploy from. Nobody who uses the app needs them.
+    - :material-briefcase-outline: **A Fabric workspace** you can create items in, Pro or on a capacity.
+    - :material-toggle-switch-outline: **[Tenant settings](https://learn.microsoft.com/en-us/fabric/admin/about-tenant-settings)**, turned on by a Fabric admin:
+        - **Fabric Apps**
+        - [**Semantic Model Execute Queries REST API**](https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-integration#semantic-model-execute-queries-rest-api)
+    - :material-shield-key-outline: **Read and Build** permission on each semantic model you register.
+    - :material-nodejs: [**Node.js**](https://nodejs.org/) 22 or later and :material-git: [**git**](https://git-scm.com/), on the machine you deploy from. Nobody who uses the app needs them.
 
 ## Clone and Install
 

@@ -35,9 +35,9 @@ These come from what the platform gives a Fabric App. Explore+ cannot:
 
 ## By Design
 
-- **No database.** Saved queries, versions, recent runs and settings are kept in your browser, and clearing its site data deletes them. See [where your queries are kept](../using/saved-queries.md#storage) for why.
+- :material-database-off-outline: **No database.** Saved queries, versions, recent runs and settings are kept in your browser, and clearing its site data deletes them. See [where your queries are kept](../using/saved-queries.md#storage) for why.
 
-- **A chart never adds values up.** A chart with fewer columns than the query asks the model for its own rows, which is one more query against the model. A query written by hand is charted from its own rows only. There is no matrix, and a chart cannot sum or average a column: use a measure. See [the visual](../using/results.md#the-visual).
+- :material-chart-bar: **A chart never adds values up.** A chart with fewer columns than the query asks the model for its own rows, which is one more query against the model. A query written by hand is charted from its own rows only. There is no matrix, and a chart cannot sum or average a column: use a measure. See [the visual](../using/results.md#the-visual).
 
 ## Platform Checks
 

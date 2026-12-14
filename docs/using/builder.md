@@ -7,7 +7,7 @@ tags:
 
 # Building a Query
 
-Pick fields, filters, query measures and a sort order. The builder writes the DAX and shows it in the editor.
+Pick :material-table-column: fields, :material-filter-outline: filters, :material-function-variant: query measures and a :material-swap-vertical: sort order. The builder writes the DAX and shows it in the editor.
 
 === "Builder"
 
@@ -37,7 +37,7 @@ Pick fields, filters, query measures and a sort order. The builder writes the DA
 
 These are the fields the query returns, in order.
 
-- Add a field with **Add**, by ticking it in the Data pane, or by dragging it from the Data pane or the model diagram.
+- Add a field with :material-plus: **Add**, by ticking it in the Data pane, or by dragging it from the Data pane or the model diagram.
 - Reorder or remove items. The result columns follow the list.
 
 ## Filters
@@ -45,7 +45,7 @@ These are the fields the query returns, in order.
 Filter on any column, whether or not it is in the output. Add one with **Add**, or drag a column onto the list.
 
 - The operators depend on the column's data type. **Between** is for numbers and dates.
-- **In** and **Not in** take a list. Type the values, or use **Pick values** to tick them from the column's own values.
+- **In** and **Not in** take a list. Type the values, or use :material-checkbox-marked-outline: **Pick values** to tick them from the column's own values.
 
 ![The Pick values list of an In filter, with two years ticked](../assets/screenshots/pick-values.png)
 
@@ -68,28 +68,28 @@ The notice above the canvas says which state the query is in.
 In the last two the query is DAX only: the builder cannot change it.
 
 - An edit that keeps the DAX in the builder's own form does not detach it: the builder updates to match.
-- To go back, choose **Regenerate from builder**. Explore+ asks first, because your hand edits are replaced.
+- To go back, choose :material-refresh: **Regenerate from builder**. Explore+ asks first, because your hand edits are replaced.
 - Run always executes the DAX shown, not what the builder would write.
 
 ## Query Measures
 
 A query measure is defined in the query's `#!dax DEFINE` block. It exists only in the query and never changes the model.
 
-- **New** creates a measure with a name and an expression. The expression box has the DAX editor's completion.
+- :material-plus: **New** creates a measure with a name and an expression. The expression box has the DAX editor's completion.
 - Define a model measure in the query and change its expression, and the builder marks it as a **Query override**. The model's measure is unchanged.
 - Query measures show in the DAX as soon as they are defined, even with nothing in the output. The DAX is then the `#!dax DEFINE` block alone, which has nothing to evaluate, so **Run** and the **Linked table** export wait until a column or measure is in the output.
 
 ### Define Measure
 
-**Define measure** brings a model measure's own definition into the query, from the ribbon or from a measure in the Data pane. All three commands are also in a measure's menu, in the Data pane and the model view: right-click the measure, and the command runs on it without asking which measure.
+:material-function-variant: **Define measure** brings a model measure's own definition into the query, from the ribbon or from a measure in the Data pane. All three commands are also in a measure's menu, in the Data pane and the model view: right-click the measure, and the command runs on it without asking which measure.
 
 ![The Define measure menu on the ribbon](../assets/screenshots/define-measure.png)
 
 | Command | Adds to the query |
 |---|---|
-| Define measure | The measure, with the model's expression. |
-| Define dependent measures | The measure and every measure it refers to. |
-| Define and expand measure | One definition, with the measures it refers to written out inside it. |
+| :material-function-variant: Define measure | The measure, with the model's expression. |
+| :material-function-variant: Define dependent measures | The measure and every measure it refers to. |
+| :material-function-variant: Define and expand measure | One definition, with the measures it refers to written out inside it. |
 
 For `Margin %` in the demo's Retail Sales model, each command adds:
 

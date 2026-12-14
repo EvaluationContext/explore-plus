@@ -15,13 +15,13 @@ Everything you pick from is on the left. The builder, the DAX and the model sit 
 
 | Area | What it holds |
 |---|---|
-| Ribbon | The commands. **Help** has the keyboard shortcuts. |
-| Queries pane | The model picker, your saved queries and your recent runs. |
-| Data pane | The model's tables, with their measures and columns. |
-| Canvas | The builder, the DAX editor and the model view. |
-| Results | The result as a table, a chart or both, and the messages from each run. |
-| Query tabs | The queries you have open. |
-| Status bar | The view switcher, the model and the query timeout. |
+| :material-dock-top: Ribbon | The commands. **Help** has the keyboard shortcuts. |
+| :material-file-document-multiple-outline: Queries pane | The model picker, your saved queries and your recent runs. |
+| :material-database-outline: Data pane | The model's tables, with their measures and columns. |
+| :material-view-split-vertical: Canvas | The builder, the DAX editor and the model view. |
+| :material-table: Results | The result as a table, a chart or both, and the messages from each run. |
+| :material-tab: Query tabs | The queries you have open. |
+| :material-dock-bottom: Status bar | The view switcher, the model and the query timeout. |
 
 ## Choosing a Model
 
@@ -35,7 +35,7 @@ The model picker is at the top of the Queries pane. It lists the models register
 
 ## Views
 
-The view switcher at the bottom left turns **Builder**, **DAX query view** and **Model view** on and off, in any combination. At least one stays on.
+The view switcher at the bottom left turns :material-playlist-plus: **Builder**, :material-code-brackets: **DAX query view** and :material-sitemap-outline: **Model view** on and off, in any combination. At least one stays on.
 
 - Drag the divider between two views to resize them. Double-click it to make them equal.
 - Drag the divider above the results to change their height.
@@ -43,13 +43,13 @@ The view switcher at the bottom left turns **Builder**, **DAX query view** and *
 
 ## Data Pane
 
-- Tick a field to add it to the query. Untick it to remove it.
-- Double-click a field to add it: to the builder, or into the DAX editor at its cursor when the query is DAX only. A double-click never removes a field.
-- Right-click a field, or press the menu key or Shift+F10 on its tick box, for **Add to builder**, **Add to DAX query** and, on a measure, the three [Define commands](builder.md#define-measure). A command that cannot run says why. **Add to DAX query** turns the DAX query view on when it is off.
-- Drag a field onto the builder or into the DAX editor.
+- :material-checkbox-marked-outline: Tick a field to add it to the query. Untick it to remove it.
+- :material-gesture-double-tap: Double-click a field to add it: to the builder, or into the DAX editor at its cursor when the query is DAX only. A double-click never removes a field.
+- :material-menu: Right-click a field, or press the menu key or Shift+F10 on its tick box, for **Add to builder**, **Add to DAX query** and, on a measure, the three [Define commands](builder.md#define-measure). A command that cannot run says why. **Add to DAX query** turns the DAX query view on when it is off.
+- :material-drag: Drag a field onto the builder or into the DAX editor.
 - Rest the pointer on a table or a field to see its description.
-- Search by table or field name. Hidden tables and fields are not listed.
-- The refresh button loads the model's metadata again.
+- :material-magnify: Search by table or field name. Hidden tables and fields are not listed.
+- :material-refresh: The refresh button loads the model's metadata again.
 
 ## Model View
 
@@ -58,8 +58,8 @@ The view switcher at the bottom left turns **Builder**, **DAX query view** and *
 The model view draws the model's tables and relationships. Each line shows its cardinality and filter direction, and inactive relationships are drawn differently.
 
 - What the current query uses is highlighted.
-- **Tables in query** shows only those tables. **Fit** shows every card.
-- Tables start collapsed. **Expand all** lists every table's fields, and the same button then collapses them again.
+- :material-table-filter: **Tables in query** shows only those tables. :material-fit-to-screen-outline: **Fit** shows every card.
+- Tables start collapsed. :material-arrow-expand-vertical: **Expand all** lists every table's fields, and the same button then collapses them again.
 - Move the cards, or collapse a table to its relationship fields. A card's menu collapses or expands all of them.
 - Click a table's header or a field to mark it in the Data pane, which opens the field's table.
 - Rest the pointer on a table or a field to see its description.
