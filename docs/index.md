@@ -8,7 +8,7 @@ hide:
 
 # :explore-logo: Explore+
 
-A Fabric-native way to explore a Power BI semantic model and take the result to Excel. Build a DAX query, export it, and open it again to change it. It runs inside Fabric, as you. It is a [Fabric App](https://learn.microsoft.com/en-us/fabric/apps/overview), built with the [Rayfin SDK](https://rayfin.ai/docs).
+A DAX query builder and editor for Power BI semantic models. Export to Excel, and open the workbook in the builder again. Nothing to install: it is a [Fabric App](https://learn.microsoft.com/en-us/fabric/apps/overview).
 
 It is a community project and not a Microsoft product. It is a work in progress: see [Limits](reference/limits.md).
 
@@ -20,7 +20,7 @@ It is a community project and not a Microsoft product. It is a work in progress:
 
     ---
 
-    Pick fields, filters and a sort order. The builder writes the DAX.
+    Pick fields, filters and a sort order, and the builder writes the DAX. You do not need to write DAX to start.
 
     [:octicons-arrow-right-24: Building a Query](using/builder.md)
 
@@ -60,7 +60,7 @@ It is a community project and not a Microsoft product. It is a work in progress:
 
     ---
 
-    Export a query, and open it in the app again.
+    Export a query as a table Excel refreshes from the model, and open it in the app again to change it.
 
     [:octicons-arrow-right-24: Excel](using/excel.md)
 
