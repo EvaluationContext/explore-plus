@@ -7,17 +7,24 @@ tags:
 
 # Contributing
 
-Where things are in the repository, how a change is checked, and how this site is built.
+How to run Explore+ on your machine, how it works, where things are in the repository, how a change is checked, and how this site is built.
 
-## Check a Change
+## Run It
 
 ```bash
-npm test        # unit tests (Vitest)
-npm run e2e     # browser tests (Playwright), run against fixture mode
-npm run lint
+npm install
+npm run dev
 ```
 
-All three run with no Fabric tenant ([local development](../local-development.md)). The browser tests use the Microsoft Edge already installed on your machine, so there is no browser download.
+This starts the app in fixture mode, on made-up semantic models, with no Fabric tenant. You need Node.js 22 or later. [Local Development](../local-development.md) covers fixture mode and its switches.
+
+## How It Works
+
+Explore+ is a single-page app in React and TypeScript, built with Vite. The interface is [Fluent UI](https://react.fluentui.dev/), the editor is [Monaco](https://microsoft.github.io/monaco-editor/), charts are drawn with [Vega-Lite](https://vega.github.io/vega-lite/) and workbooks are written with [ExcelJS](https://github.com/exceljs/exceljs).
+
+[Rayfin](https://rayfin.ai/docs) hosts it as a Fabric App and signs the viewer in. Each registered semantic model is a Rayfin `fabric-semanticmodel` connector, which runs a DAX query as the signed-in viewer through the [Execute Queries REST API](https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/execute-queries). The app has no backend code of its own and no database: saved queries are kept in the browser ([storage](../using/saved-queries.md#storage)).
+
+Every call to a semantic model goes through the `ModelClient` interface in `src/model/types.ts`. The deployed app uses the Rayfin implementation, and `npm run dev` uses fixture mode's ([fixture mode](../local-development.md#fixture-mode)).
 
 ## Code
 
@@ -33,6 +40,16 @@ Code is grouped by capability, matching the specs.
 | `src/excel` | Export to Excel and opening a query from Excel |
 | `src/layout` | Shell, ribbon, panes, view switcher |
 | `rayfin/` | The app's Fabric configuration. Every id comes from `rayfin/models.yml` and `rayfin/.env`, which git ignores. |
+
+## Check a Change
+
+```bash
+npm test        # unit tests (Vitest)
+npm run e2e     # browser tests (Playwright), run against fixture mode
+npm run lint
+```
+
+All three run with no Fabric tenant ([local development](../local-development.md)). The browser tests use the Microsoft Edge already installed on your machine, so there is no browser download.
 
 ## Specs and Notes
 
