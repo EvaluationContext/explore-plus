@@ -82,13 +82,7 @@ Then [deploy](index.md#deploy). A change to the registered semantic models takes
 
 !!! note "`rayfin/rayfin.yml` in Your Clone"
 
-    The connectors the command writes are your deployment's own. They name placeholders, never ids. Before you pull a change to `rayfin/rayfin.yml`, put the file back as it was, then write the connectors again:
-
-    ```bash
-    git checkout rayfin/rayfin.yml
-    git pull
-    npm run models
-    ```
+    The connectors the command writes are your deployment's own. They name placeholders, never ids. Before you pull a newer version, put the file back as it was, then write the connectors again: see [Update](index.md#update).
 
 ## Add or Remove a Semantic Model
 
