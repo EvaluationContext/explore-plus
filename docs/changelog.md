@@ -14,11 +14,7 @@ Versions are numbered `<major>.<minor>.<patch>`. Explore+ is not published as a 
 
 :fontawesome-brands-github: [Source on GitHub](https://github.com/EvaluationContext/explore-plus) · :material-rocket-launch-outline: [Install in Fabric](get-started/index.md)
 
-!!! info "Work in Progress"
-
-    0.2.0 is still being worked on. What is listed here is on the `main` branch, and more may be added before the version is tagged.
-
-This version is mostly about deploying. You now list your semantic models in one file and run one command, which checks them and names anything that is wrong. `npm install` works with a corporate npm registry, and a field can be added with a double-click or from its menu.
+This version is mostly about deploying. You now list your semantic models in one file and run one command, which checks them and names anything that is wrong. `npm install` works with a corporate npm registry, and a field can be added with a double-click or from its menu. It is tagged [`0.2.0`](https://github.com/EvaluationContext/explore-plus/tree/0.2.0) in the repository, and has not been published as a GitHub release.
 
 ### :material-download-outline: Installing
 
