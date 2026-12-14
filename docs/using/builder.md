@@ -35,7 +35,7 @@ Pick fields, filters, query measures and a sort order. The builder writes the DA
 
 ## Columns and Measures
 
-What the query returns, in order.
+These are the fields the query returns, in order.
 
 - Add a field with **Add**, by ticking it in the Data pane, or by dragging it from the Data pane or the model diagram.
 - Reorder or remove items. The result columns follow the list.
@@ -57,13 +57,18 @@ Choose which output columns to sort by, each one's direction, and their order.
 
 The notice above the canvas says which state the query is in.
 
-| State | What it means |
+![A query generated from the builder stays that way while edits keep the builder's form. An edit the builder cannot show leaves the builder out of date, and Regenerate from builder goes back](../assets/diagrams/builder-states.svg)
+
+| Notice | What it means |
 |---|---|
-| Generated from the builder | Every change in the builder rewrites the DAX. |
-| DAX only | You edited the DAX in a way the builder cannot show. The builder keeps its last state and stops rewriting your text. |
+| This query is generated from the builder | Every change in the builder rewrites the DAX. |
+| The builder is out of date | You edited the DAX in a way the builder cannot show. The builder keeps its last state and stops rewriting your text. |
+| This query is DAX only | The DAX was written by hand and has no builder behind it. |
+
+In the last two the query is DAX only: the builder cannot change it.
 
 - An edit that keeps the DAX in the builder's own form does not detach it: the builder updates to match.
-- To go back from DAX only, regenerate from the builder. Explore+ asks first, because your hand edits are replaced.
+- To go back, choose **Regenerate from builder**. Explore+ asks first, because your hand edits are replaced.
 - Run always executes the DAX shown, not what the builder would write.
 
 ## Query Measures

@@ -17,7 +17,7 @@ npm run e2e     # browser tests (Playwright), run against fixture mode
 npm run lint
 ```
 
-All three run with no Fabric tenant ([local development](../local-development.md)).
+All three run with no Fabric tenant ([local development](../local-development.md)). The browser tests use the Microsoft Edge already installed on your machine, so there is no browser download.
 
 ## Code
 

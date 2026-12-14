@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 248" width="740" height="248" font-family="'Segoe UI', 'Segoe UI Variable Text', system-ui, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">A query's round trip through Excel</title>
+  <desc id="desc">Export as Linked table writes a workbook with a connection to the semantic model and the DAX query, whose first line is a comment carrying the builder's state. Excel runs the query as the Excel user. Open from Excel reads the comment and restores the builder.</desc>
+  <style>
+    .card { fill: #ffffff; stroke: #d1d1d1; stroke-width: 1.25; }
+    .app { fill: #e6f2ef; stroke: #117865; stroke-width: 1.25; }
+    .chip { fill: #f3f3f3; }
+    .name { font-size: 15px; font-weight: 600; fill: #242424; }
+    .note { font-size: 13px; fill: #616161; }
+    .label { font-size: 13px; fill: #242424; }
+    .code { font-family: Consolas, 'Cascadia Mono', Menlo, monospace; font-size: 12px; fill: #242424; white-space: pre; }
+    .comment { fill: #117865; }
+    .flow { stroke: #8a8a8a; stroke-width: 1.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8a8a"/></marker>
+  </defs>
+  <rect width="740" height="248" rx="10" fill="#ffffff"/>
+
+  <rect class="app" x="20" y="44" width="170" height="92" rx="8"/>
+  <text class="name" x="105" y="84" text-anchor="middle">Explore+</text>
+  <text class="note" x="105" y="104" text-anchor="middle">builder and DAX</text>
+
+  <text class="label" x="235" y="80" text-anchor="middle">Linked table</text>
+  <path class="flow" d="M190 90 H278" marker-end="url(#head)"/>
+
+  <!-- the workbook -->
+  <rect class="card" x="280" y="20" width="250" height="140" rx="8"/>
+  <text class="name" x="296" y="46">.xlsx workbook</text>
+  <text class="note" x="296" y="68">A connection to the semantic model</text>
+  <rect class="chip" x="296" y="80" width="218" height="64" rx="4"/>
+  <text class="code comment" x="306" y="100">// explore+: &lt;builder&gt;</text>
+  <text class="code" x="306" y="118">EVALUATE</text>
+  <text class="code" x="306" y="136">SUMMARIZECOLUMNS ( … )</text>
+
+  <path class="flow" d="M530 90 H568" marker-end="url(#head)"/>
+
+  <rect class="card" x="570" y="44" width="150" height="92" rx="8"/>
+  <text class="name" x="645" y="72" text-anchor="middle">Excel</text>
+  <text class="note" x="645" y="94" text-anchor="middle">runs the query as</text>
+  <text class="note" x="645" y="111" text-anchor="middle">the Excel user</text>
+
+  <!-- and back -->
+  <path class="flow" d="M405 160 V196 H105 V139" marker-end="url(#head)"/>
+  <text class="label" x="255" y="222" text-anchor="middle">Open from Excel reads the comment line and restores the builder</text>
+</svg>

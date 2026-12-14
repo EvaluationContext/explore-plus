@@ -6,7 +6,7 @@ tags:
 
 # The DAX Editor
 
-The editor is [Monaco](https://microsoft.github.io/monaco-editor/), the editor used by Power BI's DAX query view and VS Code, with its own keys kept.
+The editor is [Monaco](https://microsoft.github.io/monaco-editor/), the editor in Power BI's DAX query view and VS Code, and it keeps Monaco's own keys.
 
 ![The DAX editor beside the model view](../assets/screenshots/dax-model.png)
 

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 404" width="740" height="404" font-family="'Segoe UI', 'Segoe UI Variable Text', system-ui, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Fixture mode</title>
+  <desc id="desc">The app calls a semantic model through the ModelClient interface. The deployed app uses RayfinModelClient, which calls the Rayfin connector. npm run dev uses FixtureModelClient, which answers from the fixture files: recorded rows if the query matches a recording, made-up rows if it is in the builder's form, and an error for any other DAX.</desc>
+  <style>
+    .card { fill: #ffffff; stroke: #d1d1d1; stroke-width: 1.25; }
+    .app { fill: #e6f2ef; stroke: #117865; stroke-width: 1.25; }
+    .stop { fill: #fdf3ea; stroke: #bc4b09; stroke-width: 1.25; }
+    .name { font-size: 15px; font-weight: 600; fill: #242424; }
+    .type { font-family: Consolas, 'Cascadia Mono', Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #242424; }
+    .path { font-family: Consolas, 'Cascadia Mono', Menlo, monospace; font-size: 12px; fill: #616161; }
+    .note { font-size: 13px; fill: #616161; }
+    .step { font-size: 13px; fill: #242424; }
+    .num { font-size: 13px; font-weight: 700; fill: #117865; }
+    .flow { stroke: #8a8a8a; stroke-width: 1.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8a8a"/></marker>
+  </defs>
+  <rect width="740" height="404" rx="10" fill="#ffffff"/>
+
+  <rect class="card" x="270" y="16" width="200" height="40" rx="8"/>
+  <text class="name" x="370" y="41" text-anchor="middle">The app</text>
+  <path class="flow" d="M370 56 V82" marker-end="url(#head)"/>
+
+  <rect class="app" x="245" y="84" width="250" height="58" rx="8"/>
+  <text class="type" x="370" y="108" text-anchor="middle">ModelClient</text>
+  <text class="path" x="370" y="128" text-anchor="middle">src/model/types.ts</text>
+
+  <path class="flow" d="M320 142 C320 162 165 158 165 178" marker-end="url(#head)"/>
+  <path class="flow" d="M420 142 C420 162 575 158 575 178" marker-end="url(#head)"/>
+
+  <!-- deployed -->
+  <rect class="card" x="30" y="180" width="270" height="78" rx="8"/>
+  <text class="type" x="44" y="204">RayfinModelClient</text>
+  <text class="note" x="44" y="226">The deployed app. Calls the Rayfin</text>
+  <text class="note" x="44" y="244">connector as the signed-in viewer.</text>
+  <path class="flow" d="M165 258 V286" marker-end="url(#head)"/>
+  <rect class="card" x="30" y="288" width="270" height="44" rx="8"/>
+  <text class="name" x="165" y="315" text-anchor="middle">Semantic model</text>
+
+  <!-- fixture mode -->
+  <rect class="card" x="440" y="180" width="270" height="78" rx="8"/>
+  <text class="type" x="454" y="204">FixtureModelClient</text>
+  <text class="note" x="454" y="226">npm run dev. Answers from</text>
+  <text class="path" x="454" y="244">src/model/fixture/</text>
+  <path class="flow" d="M575 258 V276" marker-end="url(#head)"/>
+
+  <rect class="app" x="440" y="278" width="270" height="34" rx="6"/>
+  <text class="num" x="454" y="300">1</text><text class="step" x="472" y="300">Matches a recording: recorded rows</text>
+  <rect class="app" x="440" y="318" width="270" height="34" rx="6"/>
+  <text class="num" x="454" y="340">2</text><text class="step" x="472" y="340">In the builder's form: made-up rows</text>
+  <rect class="stop" x="440" y="358" width="270" height="34" rx="6"/>
+  <text class="num" x="454" y="380">3</text><text class="step" x="472" y="380">Any other DAX: an error</text>
+</svg>

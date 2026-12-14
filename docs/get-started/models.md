@@ -11,7 +11,9 @@ Explore+ can query the semantic models you register with it, and no others. A vi
 
 ![The model picker listing four registered semantic models under their workspaces, one of them unavailable because the viewer lacks Build permission](../assets/screenshots/model-picker.png)
 
-You list the semantic models in one file, `rayfin/models.yml`, and run one command, which writes everything else. The file holds ids, so git ignores it.
+You list the semantic models in one file, `rayfin/models.yml`, and run one command, which writes everything else. The ids stay in files git ignores, and the file that is tracked only holds placeholders.
+
+![rayfin/models.yml goes into npm run models, which writes connectors with placeholders into rayfin/rayfin.yml and the ids into rayfin/.env, and the deployment checks both before it deploys](../assets/diagrams/register-models.svg)
 
 ## List Your Semantic Models
 
@@ -96,11 +98,11 @@ Add or remove its entry in `rayfin/models.yml`, run `npm run models`, and deploy
 
     Saved queries are kept in each viewer's browser under the connector name. If you change an `id`, its viewers' saved queries stay under the old one, and `npm run models` warns you.
 
-## Deployed Before `models.yml`?
+## Moving From `RAYFIN_PUBLIC_MODELS`
 
 If your clone was deployed when models were listed in `RAYFIN_PUBLIC_MODELS` in `rayfin/.env`, run `npm run models`. Its first run makes `rayfin/models.yml` from that list.
 
-## The Check Before a Deployment
+## Deployment Check
 
 Every deployment build runs `npm run models check` first. It needs no network and writes nothing. It stops the build when:
 
@@ -110,12 +112,12 @@ Every deployment build runs `npm run models check` first. It needs no network an
 
 Each message says what to fix.
 
-## When the Picker Says a Model Is Unavailable
+## Unavailable Semantic Models
 
 | The picker says | What it means |
 | --- | --- |
 | No models are registered with this app | The app was deployed with no semantic model. List some in `rayfin/models.yml`, run `npm run models` and deploy. |
-| You need Build permission on this model | The service refused the viewer. The usual cause is that they lack Read and Build permission on the semantic model. The service's own message is under the hint: the same refusal comes from a tenant setting that is off. See [Permissions](../reference/permissions.md). Once it is fixed, choose **Retry**. |
+| You need Build permission on this model | The service refused the viewer, usually because they lack Read and Build permission on the semantic model. A tenant setting that is off is refused the same way, so the service's own message is shown under the hint. See [Permissions](../reference/permissions.md). Once it is fixed, choose **Retry**. |
 | Any other message | The access check could not be completed, for example because the service could not be reached. Choose **Retry**. |
 
 ## Access

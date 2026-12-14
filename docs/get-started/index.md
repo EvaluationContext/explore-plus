@@ -57,7 +57,9 @@ npx rayfin up --workspace-id <workspace-id>
 
 ## Allow Sign-In
 
-The first deployment prints the app's address as the **Static Hosting URL**. It also writes that address, and two localhost addresses, into `rayfin/rayfin.yml`. Put the address in `rayfin/.env`:
+A deployed app only accepts sign-in from its own address, and you only learn that address from the first deployment, so you deploy twice.
+
+The first deployment prints the address as the **Static Hosting URL**. It also writes that address, and two localhost addresses, into `rayfin/rayfin.yml`. Put the address in `rayfin/.env`:
 
 ```plaintext title="rayfin/.env"
 RAYFIN_HOSTED_ORIGIN=<the Static Hosting URL, without a path>

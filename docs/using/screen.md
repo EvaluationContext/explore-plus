@@ -55,7 +55,7 @@ The view switcher at the bottom left turns **Builder**, **DAX query view** and *
 
 ![The DAX editor beside the model view, with a card describing a measure](../assets/screenshots/model-info-card.png)
 
-A diagram of the model's tables and relationships. Each line shows its cardinality and filter direction, and inactive relationships are drawn differently.
+The model view draws the model's tables and relationships. Each line shows its cardinality and filter direction, and inactive relationships are drawn differently.
 
 - What the current query uses is highlighted.
 - **Tables in query** shows only those tables. **Fit** shows every card.
@@ -78,4 +78,4 @@ Here every table is collapsed, and the field clicked in the diagram, CustomerKey
 
 ## Remembered Settings
 
-Which views are on, their sizes, the collapsed panes, the editor's text size and your arrangement of each model's diagram. Today this is kept in your browser ([where your queries are kept](saved-queries.md#storage)).
+Explore+ remembers which views are on, their sizes, the collapsed panes, the editor's text size and how you arranged each model's diagram. Today they are kept in your browser ([where your queries are kept](saved-queries.md#storage)).
