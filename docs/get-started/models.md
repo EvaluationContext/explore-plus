@@ -11,7 +11,7 @@ Explore+ can query the semantic models you register with it, and no others. A vi
 
 ![The model picker listing four registered semantic models under their workspaces, one of them unavailable because the viewer lacks Build permission](../assets/screenshots/model-picker.png)
 
-You list the semantic models in one file, `rayfin/models.yml`, and run one command, which writes everything else. The ids stay in files git ignores, and the file that is tracked only holds placeholders.
+You list the semantic models in one file, `rayfin/models.yml`, and run one command, which writes the app's configuration from it.
 
 ![rayfin/models.yml goes into npm run models, which writes connectors with placeholders into rayfin/rayfin.yml and the ids into rayfin/.env, and the deployment checks both before it deploys](../assets/diagrams/register-models.svg)
 
@@ -23,7 +23,7 @@ Copy the example:
 cp rayfin/models.example.yml rayfin/models.yml
 ```
 
-Then list each semantic model with a connector name and its two ids. They can be in the same workspace or in different ones.
+Then list each semantic model with a short name you choose and its two ids. They can be in the same workspace or in different ones.
 
 ```yaml title="rayfin/models.yml"
 models:
@@ -37,7 +37,7 @@ models:
 
 | Key | What it is |
 | --- | --- |
-| `id` | The connector name: letters, digits, `-` and `_`. Viewers' saved queries are kept under it, so do not change it once the app is in use. |
+| `id` | A short name you choose: letters, digits, `-` and `_`. The app's configuration calls the semantic model by it, as its connector name. Saved queries are kept under it, so do not change it once the app is in use. |
 | `workspaceId` | The workspace the semantic model is in. |
 | `modelId` | The semantic model. |
 | `name` | What the picker calls the semantic model. Leave it out to use its name in Fabric. |
@@ -82,7 +82,7 @@ Then [deploy](index.md#deploy). A change to the registered semantic models takes
 
 !!! note "`rayfin/rayfin.yml` in Your Clone"
 
-    The connectors the command writes are your deployment's own. They name placeholders, never ids. Before you pull a newer version, put the file back as it was, then write the connectors again: see [Update](index.md#update).
+    The connectors the command writes are your deployment's own. They hold placeholders, and the ids are in `rayfin/models.yml` and `rayfin/.env`, which git ignores, so no id is committed. Before you pull a newer version, put the file back as it was, then write the connectors again: see [Update](index.md#update).
 
 ## Add or Remove a Semantic Model
 
@@ -90,7 +90,7 @@ Add or remove its entry in `rayfin/models.yml`, run `npm run models`, and deploy
 
 !!! warning "Renaming an `id`"
 
-    Saved queries are kept in each viewer's browser under the connector name. If you change an `id`, its viewers' saved queries stay under the old one, and `npm run models` warns you.
+    Saved queries are kept in each viewer's browser under the `id`. If you change an `id`, its viewers' saved queries stay under the old one, and `npm run models` warns you.
 
 ## Moving From `RAYFIN_PUBLIC_MODELS`
 
