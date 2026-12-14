@@ -4,9 +4,9 @@
 
 ![Explore+: explore your model in Fabric, take it to Excel. A DAX query above the same result as an Excel table](docs/assets/images/social-card.png)
 
-A Fabric-native way to explore a Power BI semantic model and take the result to Excel. The idea is [Marco Russo's](https://evaluationcontext.com/posts/rayfin-power-bi-ideas/): build the query in Fabric, send it to Excel, and open it again to change it.
+A Fabric-native way to explore a Power BI semantic model and take the result to Excel: build the query in Fabric, send it to Excel, and open it again to change it.
 
-## Project overview
+## Project Overview
 
 Explore+ is a [Fabric App](https://learn.microsoft.com/en-us/fabric/apps/overview), built with the Rayfin SDK, that you deploy to your own workspace. You pick a semantic model, build a DAX query in a builder shaped like [DAX Studio's](https://daxstudio.org/docs/features/query-builder/) or write it in the editor, read the result as a table or a chart, and export it to Excel as a copy, a linked table or a PivotTable on the model. A linked workbook opens in the app again with its builder. Queries run as you, and saved queries are kept in your browser: the app has no database, which keeps its capacity cost low and lets it run in a Power BI Pro workspace.
 
@@ -38,7 +38,7 @@ npx rayfin login
 npx rayfin up --workspace-id <workspace-id>
 ```
 
-The models the app can query are registered in `rayfin/.env` before you deploy, and sign-in needs one more step after the first deployment. [Get started](https://evaluationcontext.com/explore-plus/get-started/) has both. Nothing that identifies your tenant is committed.
+Before you deploy, list the semantic models the app can query in `rayfin/models.yml` and run `npm run models`. Sign-in needs one more step after the first deployment. [Get started](https://evaluationcontext.com/explore-plus/get-started/) has both. Nothing that identifies your tenant is committed.
 
 To run it with no Fabric tenant, against made-up models and data:
 

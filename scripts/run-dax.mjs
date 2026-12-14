@@ -1,8 +1,10 @@
 // Runs a DAX query against a registered connector through the Rayfin CLI, as the signed-in developer.
 // Useful for checking what a real model returns before the app is deployed.
 //
-//   node scripts/run-dax.mjs model1 "EVALUATE INFO.VIEW.TABLES()"
-//   node scripts/run-dax.mjs model1 path/to/query.dax --rows 5
+//   node scripts/run-dax.mjs sales "EVALUATE INFO.VIEW.TABLES()"
+//   node scripts/run-dax.mjs sales path/to/query.dax --rows 5
+//
+// The connector is the id of an entry in rayfin/models.yml.
 //
 // This is the developer's identity and the CLI's direct route, not the deployed app's route as a viewer.
 

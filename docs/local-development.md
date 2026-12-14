@@ -20,6 +20,8 @@ The browser console logs `[Explore+] starting in fixture mode`. Nothing done in 
 
 Every call the app makes to a semantic model goes through the `ModelClient` interface in `src/model/types.ts`. In fixture mode it is implemented by `FixtureModelClient` (`src/model/fixture/client.ts`), which answers from the files in `src/model/fixture/`. The deployed app uses `RayfinModelClient` (`src/model/rayfin/client.ts`), which calls the Rayfin connector.
 
+![The app calls a semantic model through ModelClient. The deployed app uses RayfinModelClient, and npm run dev uses FixtureModelClient, which answers with recorded rows, made-up rows or an error](assets/diagrams/fixture-mode.svg)
+
 Fixture mode does not evaluate DAX. When you run a query, the client does one of three things, in this order:
 
 1. **Recorded.** If the query text matches a recording in the model's fixture, the recorded rows are returned. Retail Sales has one recording: the margin by year and category query shown in `design/mockup.html`.
@@ -90,19 +92,11 @@ client.controls.failNext = "network";
 
 A deployment leaves `.env.local` behind. `npm run dev` ignores it and stays in fixture mode: the dev server cannot be run against a deployed app, which accepts sign-in from its own address only.
 
-To check a real model from the command line as yourself:
+To check a real semantic model from the command line as yourself:
 
 ```bash
-node scripts/run-dax.mjs model1 "EVALUATE INFO.VIEW.TABLES()"
+node scripts/run-dax.mjs sales "EVALUATE INFO.VIEW.TABLES()"
 npm run test:live     # runs every DAX shape the builder generates against the model
 ```
 
-## Tests
-
-```bash
-npm test        # unit tests (Vitest)
-npm run e2e     # browser tests (Playwright), run against fixture mode
-npm run lint
-```
-
-The browser tests use the Microsoft Edge already installed on your machine, so there is no browser download.
+`run-dax.mjs` takes a connector name, the `id` of an entry in `rayfin/models.yml`. `test:live` uses the first entry, or the connector `LIVE_CONNECTOR` names.

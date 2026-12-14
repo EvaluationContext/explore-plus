@@ -11,7 +11,7 @@ hide:
 
 # Try It
 
-The documentation site shows Explore+ on this page, running in your browser. It runs on made-up data and connects to nothing.
+This is Explore+ running in your browser. It runs on made-up data and connects to nothing.
 
 To run the same thing on your own machine:
 

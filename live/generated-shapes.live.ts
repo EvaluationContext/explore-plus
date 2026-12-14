@@ -1,15 +1,16 @@
 // Runs every DAX shape the builder can generate against a real semantic model.
 //
-//   npm run test:live            (uses the "model1" connector)
-//   LIVE_CONNECTOR=other npm run test:live
+//   npm run test:live            (uses the first semantic model in rayfin/models.yml)
+//   LIVE_CONNECTOR=sales npm run test:live
 //
 // Queries go through the Rayfin CLI as the signed-in developer, so this needs `npx rayfin login`
 // and read access to the model. It is not part of `npm test`.
 
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
+import { parse } from "yaml";
 import { defineAndExpandMeasure, defineDependentMeasures, defineMeasure } from "@/builder/define";
 import { formatFilter, formatMeasure, generateDax, operatorsFor } from "@/builder/generate";
 import { isBuilderDax, limitBuilderDax } from "@/builder/parse";
@@ -21,7 +22,16 @@ import type { DataType, ModelColumn, ModelMeasure, ModelMetadata } from "@/model
 import type { VisualSettings } from "@/results/types";
 import { visualQuery, type RanQuery } from "@/results/visual-query";
 
-const CONNECTOR = process.env.LIVE_CONNECTOR ?? "model1";
+/** The connector to query: LIVE_CONNECTOR, or the id of the first entry in rayfin/models.yml. */
+function connector(): string {
+    if (process.env.LIVE_CONNECTOR) return process.env.LIVE_CONNECTOR;
+    const file = join("rayfin", "models.yml");
+    const first = existsSync(file) ? (parse(readFileSync(file, "utf8")) as { models?: { id?: unknown }[] } | null)?.models?.[0]?.id : undefined;
+    if (typeof first !== "string") throw new Error("rayfin/models.yml lists no semantic model. List one, or name a connector with LIVE_CONNECTOR.");
+    return first;
+}
+
+const CONNECTOR = connector();
 if (!/^[A-Za-z0-9_-]+$/.test(CONNECTOR)) throw new Error(`LIVE_CONNECTOR "${CONNECTOR}" is not a connector name.`);
 // The project's own CLI, started with this Node and no shell, so nothing is fetched from the registry.
 const CLI_FOLDER = join("node_modules", "@microsoft", "rayfin-cli");

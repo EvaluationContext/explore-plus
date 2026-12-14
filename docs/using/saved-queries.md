@@ -11,7 +11,7 @@ Save a query with a name, step back to an earlier version, and reopen what you r
 
 ## Save
 
-**Save**, or Ctrl+S in the editor, saves the query. It needs a name, and can have a description.
+:material-content-save-outline: **Save**, or Ctrl+S in the editor, saves the query. It needs a name, and can have a description.
 
 A saved query keeps its DAX, its builder state, its row limit and its visual. It belongs to the model it was written on, and is listed in the Queries pane under **Saved queries**.
 
@@ -21,22 +21,22 @@ A saved query keeps its DAX, its builder state, its row limit and its visual. It
 
 | Command | What it does |
 |---|---|
-| Rename | Changes the name. |
-| Edit description | Changes the text shown when you hover over the query. |
-| Version history | Lists the earlier versions. |
-| Duplicate | A new query with the same content and no history. |
-| Delete | Removes the query and its versions, after you confirm. |
+| :material-rename-outline: Rename | Changes the name. |
+| :material-text-box-edit-outline: Edit description | Changes the text shown when you hover over the query. |
+| :material-history: Version history | Lists the earlier versions. |
+| :material-content-duplicate: Duplicate | A new query with the same content and no history. |
+| :material-delete-outline: Delete | Removes the query and its versions, after you confirm. |
 
 ## Version History
 
 Saving over a query keeps what it was before. The five most recent versions are kept.
 
-- **Preview** opens a version read only, in its own tab.
-- **Restore** makes a version current. What it replaces is kept as a version, so nothing is lost.
+- :material-eye-outline: **Preview** opens a version read only, in its own tab.
+- :material-restore: **Restore** makes a version current. What it replaces is kept as a version, so nothing is lost.
 
 ## Recent Runs
 
-Every run is listed under **Recent runs** with its time and its row count and duration, or its error. Opening one opens the DAX exactly as it ran, in a new tab. The 50 most recent are kept for each model.
+Every run is listed under :material-clock-outline: **Recent runs** with its time and its row count and duration, or its error. Opening one opens the DAX exactly as it ran, in a new tab. The 50 most recent are kept for each model.
 
 ## Storage
 

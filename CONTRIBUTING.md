@@ -5,7 +5,7 @@ Bug reports, ideas and pull requests are welcome. Explore+ is a community projec
 - A bug or an idea: [open an issue](https://github.com/EvaluationContext/explore-plus/issues/new/choose).
 - A security problem: see [SECURITY.md](SECURITY.md). Do not open an issue for it.
 
-## Making a change
+## Making a Change
 
 1. Fork the repository and make a branch in your fork.
 2. Make the change, with the checks below passing.
@@ -13,7 +13,7 @@ Bug reports, ideas and pull requests are welcome. Explore+ is a community projec
 
 Only the maintainer pushes to `main` directly.
 
-## Running it
+## Running It
 
 You need Node.js 22 or later. No Fabric tenant is needed: the app starts in fixture mode, on made-up models and data.
 
@@ -39,7 +39,7 @@ pip install -r requirements-docs.txt
 npm run docs:build
 ```
 
-## What a change needs
+## What a Change Needs
 
 - **Nothing that identifies a tenant.** No workspace, model, tenant or app ids, no hosted app address, and no real workspace or model names, in code, tests, docs, screenshots or commit messages.
 - **The app only reads.** It runs DAX queries as the signed-in viewer and never changes a model.

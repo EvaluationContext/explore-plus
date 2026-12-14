@@ -7,22 +7,24 @@ tags:
 
 # Excel
 
-A result or a query goes out through **Export**. **Open from Excel** brings a query back so you can change it.
+:material-file-export-outline: **Export** sends a result or a query to Excel. :material-tray-arrow-up: **Open from Excel** brings a query back so you can change it.
+
+![Export as Linked table writes a workbook with a connection to the semantic model and the DAX query, whose first line carries the builder's state. Excel runs the query as the Excel user, and Open from Excel restores the builder](../assets/diagrams/excel-round-trip.svg)
 
 ## Export
 
 | Export | What you get | Needs |
 |---|---|---|
-| Copy to clipboard | The result as text, to paste into a sheet. | A result |
-| Static | A workbook (`.xlsx`) with a copy of the result. No connection to the model. | A result |
-| Linked table | A workbook (`.xlsx`) with a table connected to the model that runs this query. Excel loads the rows when the workbook is opened, and again on Refresh. | A query |
-| PivotTable on the model | A workbook (`.xlsx`) with an empty PivotTable connected to the model, as [Analyze in Excel](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-analyze-in-excel) gives. No query. | A model |
+| :material-content-copy: Copy to clipboard | The result as text, to paste into a sheet. | A result |
+| :material-file-excel-outline: Static | A workbook (`.xlsx`) with a copy of the result. No connection to the model. | A result |
+| :material-link-variant: Linked table | A workbook (`.xlsx`) with a table connected to the model that runs this query. Excel loads the rows when the workbook is opened, and again on Refresh. | A query |
+| :material-table-pivot: PivotTable on the model | A workbook (`.xlsx`) with an empty PivotTable connected to the model, as [Analyze in Excel](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-analyze-in-excel) gives. No query. | A model |
 
 - Copy to clipboard and Static export what the grid shows: rows you filtered out are left out.
 - Numbers and dates arrive as numbers and dates, not text.
-- The Linked table workbook also carries the builder's state, which is how the query can be opened again.
+- The Linked table workbook carries the builder's state in a comment on the query's first line, which is how the query can be opened again.
 - The two connected workbooks hold no rows. When one opens, Excel asks you to enable editing and content, then to sign in. Until then the linked table shows one placeholder column.
-- Excel runs a linked query as the Excel user, not through Explore+.
+- Excel runs a linked query as the Excel user, not through Explore+, so whoever opens the workbook needs Read and Build permission on the semantic model ([permissions](../reference/permissions.md)).
 
 ## Open from Excel
 

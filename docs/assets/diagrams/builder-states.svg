@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 280" width="740" height="280" font-family="'Segoe UI', 'Segoe UI Variable Text', system-ui, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">The builder and the DAX</title>
+  <desc id="desc">A query generated from the builder stays that way while edits keep the DAX in the builder's own form. An edit the builder cannot show leaves the builder out of date. Regenerate from builder goes back, replacing the hand edits.</desc>
+  <style>
+    .on { fill: #e6f2ef; stroke: #117865; stroke-width: 1.25; }
+    .off { fill: #fdf3ea; stroke: #bc4b09; stroke-width: 1.25; }
+    .state { font-size: 15px; font-weight: 600; fill: #242424; }
+    .note { font-size: 13px; fill: #616161; }
+    .label { font-size: 13px; fill: #242424; }
+    .flow { stroke: #8a8a8a; stroke-width: 1.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8a8a"/></marker>
+  </defs>
+  <rect width="740" height="280" rx="10" fill="#ffffff"/>
+
+  <!-- an edit in the builder's own form -->
+  <text class="label" x="145" y="26" text-anchor="middle">An edit in the builder's own form</text>
+  <text class="note" x="145" y="43" text-anchor="middle">updates the builder</text>
+  <path class="flow" d="M105 104 C98 56 192 56 185 102" marker-end="url(#head)"/>
+
+  <rect class="on" x="30" y="104" width="230" height="86" rx="8"/>
+  <text class="state" x="145" y="138" text-anchor="middle">Generated from the builder</text>
+  <text class="note" x="145" y="162" text-anchor="middle">A builder change rewrites the DAX</text>
+
+  <rect class="off" x="480" y="104" width="230" height="86" rx="8"/>
+  <text class="state" x="595" y="134" text-anchor="middle">Builder out of date</text>
+  <text class="note" x="595" y="156" text-anchor="middle">The builder keeps its last state</text>
+  <text class="note" x="595" y="173" text-anchor="middle">and leaves your DAX alone</text>
+
+  <!-- detach -->
+  <text class="label" x="370" y="124" text-anchor="middle">An edit the builder cannot show</text>
+  <path class="flow" d="M262 134 H477" marker-end="url(#head)"/>
+
+  <!-- regenerate -->
+  <path class="flow" d="M478 164 H263" marker-end="url(#head)"/>
+  <text class="label" x="370" y="186" text-anchor="middle">Regenerate from builder</text>
+  <text class="note" x="370" y="203" text-anchor="middle">replaces your edits, after asking</text>
+
+  <text class="note" x="370" y="256" text-anchor="middle">Run always executes the DAX shown.</text>
+</svg>

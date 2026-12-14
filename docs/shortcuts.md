@@ -7,9 +7,9 @@ tags:
 
 # Keyboard Shortcuts in the DAX Editor
 
-Every key in the DAX editor. They work while the editor has focus.
+These are the keys in the DAX editor. They work while the editor has focus.
 
-The editor is [Monaco](https://microsoft.github.io/monaco-editor/), the editor used by Power BI's DAX query view and VS Code, and its own keys are kept. The same list is in the app, on the **Help** tab.
+Most are [Monaco's](https://microsoft.github.io/monaco-editor/) own ([key sources](#key-sources)). The same list is in the app, on the **Help** tab.
 
 ## Running, Saving and Formatting
 

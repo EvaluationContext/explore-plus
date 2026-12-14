@@ -1,6 +1,6 @@
 # Security
 
-## Reporting a problem
+## Reporting a Problem
 
 Report it privately with [Report a vulnerability](https://github.com/EvaluationContext/explore-plus/security/advisories/new) on the repository's Security tab. Do not open an issue or a pull request for it.
 
@@ -8,14 +8,14 @@ Say what you found, how to reproduce it and what it lets someone do. Leave out w
 
 Explore+ is a community project with one maintainer. There is no bounty and no promised response time.
 
-## What is covered
+## Scope
 
-- The code in this repository, in its latest state on `main`. There are no releases yet.
+- The code on `main`, and the newest version in the [Changelog](https://evaluationcontext.com/explore-plus/changelog/).
 - The documentation site and the demo it embeds.
 
 Problems in Microsoft Fabric, Power BI or the Rayfin SDK go to Microsoft, and problems in DAX Formatter go to SQLBI.
 
-## How the app is meant to behave
+## Expected Behaviour
 
 A report is most useful when it shows one of these being broken:
 

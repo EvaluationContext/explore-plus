@@ -11,7 +11,7 @@ What Explore+ cannot do, what it leaves out by design, and what has not been ver
 
 ## Platform Limits
 
-These come from what the platform gives a Fabric App.
+These come from what the platform gives a Fabric App. Explore+ cannot:
 
 - Query a model that is not registered with the app.
 - Change a semantic model.
@@ -35,13 +35,13 @@ These come from what the platform gives a Fabric App.
 
 ## By Design
 
-- **No database.** Saved queries, versions, recent runs and settings are kept in your browser, to keep the app's capacity (CU) cost low and so that it can run in a Power BI Pro workspace. Clearing the browser's cache or site data deletes them. See [where your queries are kept](../using/saved-queries.md#storage).
+- :material-database-off-outline: **No database.** Saved queries, versions, recent runs and settings are kept in your browser, and clearing its site data deletes them. See [where your queries are kept](../using/saved-queries.md#storage) for why.
 
-- **A chart never adds values up.** A chart with fewer columns than the query asks the model for its own rows, which is one more query against the model. A query written by hand is charted from its own rows only. There is no matrix, and a chart cannot sum or average a column: use a measure. See [the visual](../using/results.md#the-visual).
+- :material-chart-bar: **A chart never adds values up.** A chart with fewer columns than the query asks the model for its own rows, which is one more query against the model. A query written by hand is charted from its own rows only. There is no matrix, and a chart cannot sum or average a column: use a measure. See [the visual](../using/results.md#the-visual).
 
 ## Platform Checks
 
-What has and has not been confirmed in a deployed app. **Platform checks**, on the Help tab, test several of these. They are off unless the deployment turns them on with `RAYFIN_PUBLIC_PLATFORM_CHECKS=on` in `rayfin/.env`: they query every registered model and call DAX Formatter once, so they are for the person deploying the app, not for every viewer.
+What has and has not been confirmed in a deployed app. **Platform checks**, on the Help tab, test several of these. They are off unless whoever deploys the app turns them on, with `RAYFIN_PUBLIC_PLATFORM_CHECKS=on` in `rayfin/.env`: they query every registered model and call DAX Formatter once, so they are for the person deploying the app, not for every viewer.
 
 | Question | What is known |
 |---|---|
