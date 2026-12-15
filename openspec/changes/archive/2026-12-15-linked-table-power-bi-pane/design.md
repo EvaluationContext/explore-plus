@@ -27,8 +27,18 @@
 3. **The parts are written as the pane wrote them.** Same element and attribute names, same order of keys in the JSON, the same schema parts and relationships, and `ExcelAddIn` as the source, since that is the only value seen. The ids of the workbook, the table and the two schema parts are made up afresh for each export.
 4. **The connection, the table's name and its place on the sheet stay as they are.** The pane's own workbook names its connection after the model and puts a line of text above the table. Nothing read so far says the pane depends on either, and the query's name on the connection is how the Excel user tells queries apart.
 
+## Checked in Excel
+
+The owner exported a query of one column and two measures from a deployed app and opened it in Excel (2026-12-15).
+
+- The pane listed the table on **In this workbook**.
+- Two fields added there with **Edit table** were saved, and the table stayed on its sheet with its name.
+- The pane replaced what it changed with its own: a new connection named after the model, a new id for the table and for the workbook, its own DAX with a cap of 500,000 rows, and its own column names. The builder's comment was gone, and the table no longer loads when the workbook is opened.
+- The pane wrote a filter with no values for a field it added, beside the empty list of filters the export had written, so an empty list is accepted.
+- Open from Excel reads the changed workbook as a DAX query with no builder state.
+
 ## Risks / Trade-offs
 
-- Whether the pane takes a table it did not make has not been checked. Excel opens the workbook without repairing it and reads the table part, which is all that can be checked without the pane. The owner checks the rest by hand in Excel, and the docs say that it is not confirmed.
+- The check was of one table. A query with many fields, or names with unusual characters, has not been tried in the pane.
 - If the pane rejects the parts, the table still works as a plain linked table: the parts are not what Excel refreshes from.
-- A change made in the pane replaces the query with the pane's own, so Open from Excel then opens it as DAX only.
+- A change made in the pane replaces the query with the pane's own, so the builder's state is lost and Open from Excel then opens it as DAX only. The docs say so.

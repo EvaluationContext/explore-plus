@@ -9,7 +9,7 @@ Excel has a Power BI pane that inserts connected tables and keeps track of the o
 - The Linked table workbook of a query with only columns and the model's own measures carries the two parts Excel's Power BI pane writes: one naming the workbook, and one naming the table, its model, its fields and its query.
 - The table in that workbook has an id, which the second part names.
 - A query with a filter, a sort or a query measure, or one written by hand, gets none of this and is exported as it is today.
-- The docs say what the workbook carries and that the pane's side has not been confirmed.
+- The docs say which Linked tables the pane lists, and what a change made in the pane does to the query.
 
 ## Capabilities
 

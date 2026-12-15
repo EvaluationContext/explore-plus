@@ -15,4 +15,4 @@
 
 ## 4. In Excel, by hand
 
-- [ ] 4.1 Open an exported workbook in Excel against a model and see whether the Power BI pane lists the table, and what a change made there does to the query; record the answer on Limits
+- [x] 4.1 Open an exported workbook in Excel against a model and see whether the Power BI pane lists the table, and what a change made there does to the query; record the answer on Limits
