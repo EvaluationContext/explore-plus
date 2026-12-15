@@ -49,6 +49,7 @@ What has and has not been confirmed in a deployed app. **Platform checks**, on t
 | Do results reflect each viewer's own access? | :material-help: [Documented for the connector](https://learn.microsoft.com/en-us/fabric/apps/connectors). Not checked with a second viewer or row-level security. |
 | Does one app work with models in several workspaces? | :material-check: Yes. Two models in two workspaces answer queries from a deployed app. |
 | Does the row limit bound what is fetched for a builder query? | :material-help: The app has the model stop at the limit. The query it sends was checked against a model from the command line, not yet in a deployed app. |
+| Does Excel's Power BI pane list a Linked table as one of its own? | :material-help: Not known. For a query of columns and the model's own measures, the workbook carries the parts the pane writes for its own tables, as read from one workbook. Excel opens it without repairing it. Not yet checked in the pane. |
 | Does the row limit bound what is fetched for a hand-written query? | :material-close: No. The model returns the whole result and the app keeps the first rows up to the limit, and says how many came back. |
 | Does a chart at a coarser grain show the model's own values? | :material-help: The chart sends a query of its own. That query was checked against a model from the command line, where its values matched the measure asked for directly. Not yet confirmed in a deployed app. |
 | Do file downloads work from the app inside the Fabric portal? | :material-check: Yes. |
