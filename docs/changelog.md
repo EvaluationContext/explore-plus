@@ -10,6 +10,15 @@ hide:
 
 Versions are numbered `<major>.<minor>.<patch>`. Explore+ is not published as a package: you [deploy it](get-started/index.md) from a clone of the [repository](https://github.com/EvaluationContext/explore-plus), so a version is a state of its `main` branch, and the number is the `version` in `package.json`.
 
+## Unreleased
+
+These changes are on `main` and not yet in a numbered version.
+
+### :material-microsoft-excel: Excel
+
+- :material-pencil-outline: **A linked table's query can be edited in Excel.** Excel puts a query on one line when it is changed in the connection's properties, and the comment that carries the builder's state then commented out the whole query. It is now a comment that ends where it should. Workbooks from 0.2.0 still open in Explore+ with their builder. [Export](using/excel.md#export) · [Issue #12](https://github.com/EvaluationContext/explore-plus/issues/12).
+- :material-refresh: **A linked table refreshes in the foreground.** Excel waits for the rows, as it does for a table made from its own Power BI pane.
+
 ## 0.2.0 - December 2026
 
 :fontawesome-brands-github: [Source on GitHub](https://github.com/EvaluationContext/explore-plus) · :material-rocket-launch-outline: [Install in Fabric](get-started/index.md)

@@ -23,6 +23,7 @@ tags:
 - Copy to clipboard and Static export what the grid shows: rows you filtered out are left out.
 - Numbers and dates arrive as numbers and dates, not text.
 - The Linked table workbook carries the builder's state in a comment on the query's first line, which is how the query can be opened again.
+- You can edit a linked query in Excel, in the connection's properties. Excel puts the query on one line when you do, so a `//` or `--` comment in a query you wrote by hand comments out everything after it. Use `/* */` comments in a query you mean to edit in Excel.
 - The two connected workbooks hold no rows. When one opens, Excel asks you to enable editing and content, then to sign in. Until then the linked table shows one placeholder column.
 - Excel runs a linked query as the Excel user, not through Explore+, so whoever opens the workbook needs Read and Build permission on the semantic model ([permissions](../reference/permissions.md)).
 

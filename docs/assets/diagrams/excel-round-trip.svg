@@ -29,7 +29,7 @@
   <text class="name" x="296" y="46">.xlsx workbook</text>
   <text class="note" x="296" y="68">A connection to the semantic model</text>
   <rect class="chip" x="296" y="80" width="218" height="64" rx="4"/>
-  <text class="code comment" x="306" y="100">// explore+: &lt;builder&gt;</text>
+  <text class="code comment" x="306" y="100">/* explore+: &lt;builder&gt; */</text>
   <text class="code" x="306" y="118">EVALUATE</text>
   <text class="code" x="306" y="136">SUMMARIZECOLUMNS ( … )</text>
 
@@ -42,5 +42,5 @@
 
   <!-- and back -->
   <path class="flow" d="M405 160 V196 H105 V139" marker-end="url(#head)"/>
-  <text class="label" x="255" y="222" text-anchor="middle">Open from Excel reads the comment line and restores the builder</text>
+  <text class="label" x="255" y="222" text-anchor="middle">Open from Excel reads the comment and restores the builder</text>
 </svg>
