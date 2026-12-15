@@ -3,7 +3,7 @@
 ## Context
 
 - The Linked table workbook holds a table bound to a connection whose command is the builder's state as a comment, then the DAX. Open from Excel reads the comment back.
-- Excel shows a connection's command in a one-line box. When the command is changed there, Excel stores it with a space for each half of a line break. A command pasted back from that box read `// explore+: <state>  EVALUATE  SUMMARIZECOLUMNS (      'Product'[Category],  …`.
+- Excel has two places to change a linked query. The connection's properties keep the command's line breaks. Edited from the table, the command is put on one line, with a space for each half of a line break. A command copied from there read `// explore+: <state>  EVALUATE  SUMMARIZECOLUMNS (      'Product'[Category],  …`.
 - A workbook holding both a Linked table and a table made from Excel's Power BI pane was read part by part. The connection strings, command type and table formatting were the same. The pane's table had background refresh off and the Linked table had it on.
 
 ## Goals / Non-Goals
@@ -24,4 +24,4 @@
 
 ## Risks / Trade-offs
 
-- An edit made in Excel against the model has been checked by hand with the old comment, where it failed. With the new comment it is covered by unit tests of the command on one line, and by Excel opening the workbook and reading the command back unchanged. It has not yet been repeated in Excel against a model.
+- An edit made in Excel against the model has been checked by hand with the old comment, where it failed. With the new comment it is covered by unit tests of the command on one line, and by Excel opening the workbook and reading the command back unchanged. The owner then repeated the edit in Excel against a model, from the table and in the connection's properties (2026-12-15).

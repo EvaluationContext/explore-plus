@@ -24,7 +24,7 @@ tags:
 - Numbers and dates arrive as numbers and dates, not text.
 - The Linked table workbook carries the builder's state in a comment on the query's first line, which is how the query can be opened again.
 - A Linked table of a query with only columns and the model's own measures is listed in Excel's Power BI pane, on **In this workbook**, where its fields can be changed. A change made there replaces the query with the pane's own, so the builder's state is lost and the workbook then opens in Explore+ as a DAX-only query. A query with a filter, a sort or a query measure, or one written by hand, is not listed.
-- You can edit a linked query in Excel, in the connection's properties. Excel puts the query on one line when you do, so a `//` or `--` comment in a query you wrote by hand comments out everything after it. Use `/* */` comments in a query you mean to edit in Excel.
+- You can edit a linked query in Excel, from the table or in the connection's properties. Edited from the table, Excel puts the query on one line, so a `//` or `--` comment in a query you wrote by hand comments out everything after it. Use `/* */` comments in a query you mean to edit in Excel, or edit it in the connection's properties, which keep its line breaks.
 - The two connected workbooks hold no rows. When one opens, Excel asks you to enable editing and content, then to sign in. Until then the linked table shows one placeholder column.
 - Excel runs a linked query as the Excel user, not through Explore+, so whoever opens the workbook needs Read and Build permission on the semantic model ([permissions](../reference/permissions.md)).
 
