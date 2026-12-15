@@ -75,7 +75,7 @@ The system SHALL let the viewer download the current result as an Excel workbook
 - **THEN** an `.xlsx` file is downloaded whose sheet holds the result with headers, and numeric columns can be summed in Excel
 
 ### Requirement: Query can be exported as a linked table
-The system SHALL let the viewer download a workbook holding a table bound to a connection to the selected model whose command is the query's DAX, so that Excel loads the result into the table when the workbook is opened and on refresh, under the Excel user's own identity. The workbook SHALL also carry the query's builder state.
+The system SHALL let the viewer download a workbook holding a table bound to a connection to the selected model whose command is the query's DAX, so that Excel loads the result into the table when the workbook is opened and on refresh, under the Excel user's own identity. The workbook SHALL also carry the query's builder state, in a form that leaves the query able to run after it has been edited in Excel.
 
 #### Scenario: Linked export
 - **WHEN** the viewer chooses the Linked export, opens the downloaded `.xlsx` in Excel, enables its content and signs in
@@ -101,6 +101,14 @@ The system SHALL let the viewer download a workbook holding a table bound to a c
 - **WHEN** the viewer reads the downloaded workbook
 - **THEN** it holds the query's name, the id of the model, the DAX and the builder state, and no sign-in details and no rows of the result
 
+#### Scenario: A query edited in Excel
+- **WHEN** the Excel user changes a builder query in the connection's properties, where Excel puts the command on one line
+- **THEN** the builder state is still a comment and nothing more, and the changed query runs
+
+#### Scenario: Refresh in the foreground
+- **WHEN** Excel loads or refreshes the linked table
+- **THEN** it waits for the rows, as it does for a table made from Excel's own Power BI pane
+
 ### Requirement: Model can be opened as a PivotTable source
 The system SHALL let the viewer download a workbook with an empty PivotTable connected to the selected model, without a query, with the same parts as the workbook Power BI's Analyze in Excel gives.
 
@@ -118,6 +126,10 @@ The system SHALL let the viewer choose an Excel workbook or connection file and 
 #### Scenario: File exported by the app
 - **WHEN** the viewer opens a file that was produced by the Linked export of a builder query
 - **THEN** a new tab opens with the same builder state and DAX, attached to the builder
+
+#### Scenario: File exported by an earlier version
+- **WHEN** the viewer opens a file whose builder state is in the line comment that versions up to 0.2.0 wrote, on its own line or put on one line with the query by Excel
+- **THEN** the builder state is read as it is from a file exported today
 
 #### Scenario: File with a query but no builder state
 - **WHEN** the viewer opens a workbook whose connection holds a DAX query that the app did not write
