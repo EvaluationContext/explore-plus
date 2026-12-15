@@ -17,6 +17,7 @@ These changes are on `main` and not yet in a numbered version.
 ### :material-microsoft-excel: Excel
 
 - :material-pencil-outline: **A linked table's query can be edited in Excel.** Excel puts a query on one line when it is changed in the connection's properties, and the comment that carries the builder's state then commented out the whole query. It is now a comment that ends where it should. Workbooks from 0.2.0 still open in Explore+ with their builder. [Export](using/excel.md#export) · [Issue #12](https://github.com/EvaluationContext/explore-plus/issues/12).
+- :material-table-row-height: **A linked table stops at the query's row limit.** A query the builder wrote goes to Excel with its row limit applied by the model, so the table in Excel holds what the results hold and Excel no longer asks for every row. Open from Excel restores the limit with the builder. A query written by hand is exported as it is written. [Export](using/excel.md#export) · [Issue #13](https://github.com/EvaluationContext/explore-plus/issues/13).
 - :material-refresh: **A linked table refreshes in the foreground.** Excel waits for the rows, as it does for a table made from its own Power BI pane.
 
 ## 0.2.0 - December 2026
