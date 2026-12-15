@@ -8,6 +8,7 @@ import { canDownloadFiles, downloadFile, DOWNLOADS_UNAVAILABLE, safeFileName } f
 import { buildExportData, copiedMessage, exportClipboardText } from "./export-data";
 import { linkedWorkbook, pivotWorkbook } from "./connected-workbook";
 import { MAX_OPEN_FILE_BYTES, openFromFile } from "./open-from-excel";
+import { paneFields } from "./power-bi-pane";
 import "./excel.css";
 
 type ExportKind = "copy" | "static" | "linked" | "pivot";
@@ -143,7 +144,9 @@ export function ExcelRibbonButtons() {
             // A builder query goes to Excel with its row limit applied by the model, as it runs here. Any other query goes as it is written.
             const metadata = selectMetadata(state);
             const limited = metadata ? limitBuilderDax(tab.content.dax, tab.content.rowLimit, metadata) : null;
-            downloadFile(`${safeFileName(tab.name)}.xlsx`, linkedWorkbook(model, tab.name, limited ?? tab.content.dax, builder), XLSX_TYPE);
+            // A query of columns and the model's own measures is also described to Excel's Power BI pane.
+            const pane = paneFields(builder, metadata);
+            downloadFile(`${safeFileName(tab.name)}.xlsx`, linkedWorkbook(model, tab.name, limited ?? tab.content.dax, builder, pane), XLSX_TYPE);
             succeed();
         } else {
             if (!model) return;

@@ -14,7 +14,7 @@ $started = @(Get-Process EXCEL -ErrorAction SilentlyContinue | Where-Object { $b
 try {
     $excel.Visible = $false
     $excel.DisplayAlerts = $false
-    foreach ($name in "linked", "pivot") {
+    foreach ($name in "linked", "linked-pane", "pivot") {
         try {
             # Excel refuses a workbook it would have to repair when it is opened this way.
             $workbook = $excel.Workbooks.Open((Join-Path $Folder "$name.xlsx"), 0, $true)
@@ -26,11 +26,14 @@ try {
         $sheet = $workbook.Worksheets.Item(1)
         $connection = $workbook.Connections.Item(1).OLEDBConnection
         $command = [string]::Join("", @($connection.CommandText))
-        if ($name -eq "linked") {
+        if ($name -ne "pivot") {
             $refreshOnOpen = $sheet.ListObjects.Count -eq 1 -and $sheet.ListObjects.Item(1).QueryTable.RefreshOnFileOpen
             $background = $sheet.ListObjects.Count -ne 1 -or $sheet.ListObjects.Item(1).QueryTable.BackgroundQuery
-            $ok = $sheet.ListObjects.Count -eq 1 -and $connection.CommandType -eq 4 -and $command -eq $expected -and $refreshOnOpen -and -not $background
-            Write-Output "linked: opened; tables=$($sheet.ListObjects.Count) commandType=$($connection.CommandType) queryUnchanged=$($command -eq $expected) refreshOnOpen=$refreshOnOpen backgroundRefresh=$background"
+            # The part Excel's Power BI pane keeps for a connected table: there for the pane's workbook only.
+            $paneParts = $workbook.CustomXMLParts.SelectByNamespace("http://schemas.microsoft.com/office/powerbi/live-tables").Count
+            $paneOk = $paneParts -eq $(if ($name -eq "linked-pane") { 1 } else { 0 })
+            $ok = $sheet.ListObjects.Count -eq 1 -and $connection.CommandType -eq 4 -and $command -eq $expected -and $refreshOnOpen -and -not $background -and $paneOk
+            Write-Output "${name}: opened; tables=$($sheet.ListObjects.Count) commandType=$($connection.CommandType) queryUnchanged=$($command -eq $expected) refreshOnOpen=$refreshOnOpen backgroundRefresh=$background paneParts=$paneParts"
         } else {
             $ok = $sheet.PivotTables().Count -eq 1 -and $connection.CommandType -eq 1 -and $command -eq "Model" -and $connection.RefreshOnFileOpen
             Write-Output "pivot: opened; pivotTables=$($sheet.PivotTables().Count) commandType=$($connection.CommandType) command=$command refreshOnOpen=$($connection.RefreshOnFileOpen)"
