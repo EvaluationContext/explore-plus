@@ -4,7 +4,8 @@
  * it made.
  *
  * The pane's format is not documented. It was read from one workbook the pane wrote, which held a
- * column and two measures (2026-12-15), so only that much is written here. The pane writes its own
+ * column and two measures (2026-12-15), so only that much is written here. The owner has confirmed
+ * in Excel that the pane lists a table exported this way and can change it. The pane writes its own
  * DAX from the fields when a table is changed in it, and would drop whatever it cannot describe:
  * a query with a filter, a sort or a query measure is therefore given no fields at all.
  */

@@ -18,7 +18,7 @@ These changes are on `main` and not yet in a numbered version.
 
 - :material-pencil-outline: **A linked table's query can be edited in Excel.** Excel puts a query on one line when it is changed in the connection's properties, and the comment that carries the builder's state then commented out the whole query. It is now a comment that ends where it should. Workbooks from 0.2.0 still open in Explore+ with their builder. [Export](using/excel.md#export) · [Issue #12](https://github.com/EvaluationContext/explore-plus/issues/12).
 - :material-refresh: **A linked table refreshes in the foreground.** Excel waits for the rows, as it does for a table made from its own Power BI pane.
-- :material-link-variant: **A linked table is described to Excel's Power BI pane.** For a query of columns and the model's own measures, the workbook carries what the pane keeps for its own tables: the model and the fields. Whether the pane then lists the table is not yet confirmed. [Export](using/excel.md#export) · [Issue #14](https://github.com/EvaluationContext/explore-plus/issues/14).
+- :material-link-variant: **A linked table is listed in Excel's Power BI pane.** For a query of columns and the model's own measures, the workbook carries what the pane keeps for its own tables, so the pane lists the table and its fields can be changed there. A change made in the pane replaces the query with the pane's own, so the builder's state is lost. [Export](using/excel.md#export) · [Issue #14](https://github.com/EvaluationContext/explore-plus/issues/14).
 
 ## 0.2.0 - December 2026
 
