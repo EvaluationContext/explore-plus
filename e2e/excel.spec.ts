@@ -174,9 +174,10 @@ test("Static downloads a workbook with headers, numbers stored as numbers and th
     expect(sheet.getCell("B2").type).toBe(ExcelJS.ValueType.String);
 });
 
-test("Linked table downloads a workbook carrying the model and the query, which Open from Excel opens again attached to the builder", async ({ page }) => {
+test("Linked table downloads a workbook carrying the model and the query with its row limit, which Open from Excel opens again attached to the builder", async ({ page }) => {
     await openApp(page);
     await setDax(page, RECORDED_QUERY);
+    await page.getByTestId("row-limit").fill("50");
     const original = (await appState(page)).tab;
     expect(original.attached).toBe(true);
 
@@ -185,6 +186,8 @@ test("Linked table downloads a workbook carrying the model and the query, which 
     expect(download.suggestedFilename()).toBe("Query 1.xlsx");
     const workbook = await bytesOf(download);
     expect(connectionsOf(workbook)).toContain(`Initial Catalog=${RETAIL_MODEL_ID};`);
+    // Excel is given the query the model is given here: the builder's, stopped at the row limit.
+    expect(connectionsOf(workbook)).toMatch(/EVALUATE_x000d__x000a_TOPN \(_x000d__x000a_ +50,/);
 
     await openFromExcel(page, workbookFile("Margin by category.xlsx", workbook));
 
@@ -195,6 +198,22 @@ test("Linked table downloads a workbook carrying the model and the query, which 
     expect(state.tab).toEqual({ name: "Margin by category", dax: RECORDED_QUERY, builder: original.builder, attached: true });
     expect(state.notice).toBeNull();
     await expect(page.getByTestId("builder-notice")).toHaveAttribute("data-state", "attached");
+    await expect(page.getByTestId("row-limit")).toHaveValue("50");
+});
+
+test("Linked table carries a hand-written query as it is written, with no row limit", async ({ page }) => {
+    const handWritten = "EVALUATE\nTOPN ( 3, 'Product' )";
+    await openApp(page);
+    await setDax(page, handWritten);
+
+    const workbook = await bytesOf(await exportFile(page, "linked"));
+    expect(connectionsOf(workbook)).toContain("*/_x000d__x000a_EVALUATE_x000d__x000a_TOPN ( 3, 'Product' )\"");
+
+    await openFromExcel(page, workbookFile("Three products.xlsx", workbook));
+    await expect(page.getByRole("tab", { name: "Three products" })).toHaveAttribute("aria-selected", "true");
+    const state = await appState(page);
+    expect(state.tab).toMatchObject({ dax: handWritten, attached: false });
+    await expect(page.getByTestId("row-limit")).toHaveValue("1000");
 });
 
 test("a file for another model switches to that model and still opens attached to the builder", async ({ page }) => {

@@ -25,6 +25,8 @@ Where the limit applies depends on who wrote the query:
 
 ![A query the builder wrote is wrapped in TOPN so the semantic model stops at the limit. A query written by hand is sent as written, the model returns the whole result, and Explore+ keeps the first rows](../assets/diagrams/row-limit.svg)
 
+A [Linked table](excel.md#export) carries the limit to Excel in the same way: a query the builder wrote is exported wrapped in `#!dax TOPN`, and a query written by hand is exported as written.
+
 ## Failures
 
 The previous result stays visible until a new query succeeds.
