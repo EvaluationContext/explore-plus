@@ -122,7 +122,7 @@ function workbookXml(sheetName: string, extra = ""): string {
 /** The workbook's one connection. `settings` are further attributes of the connection. */
 function connectionsXml(name: string, modelId: string, command: string, commandType: number, settings: string): string {
     return (
-        `<connections xmlns="${MAIN}"><connection id="1" keepAlive="1" name="${attribute(name)}" type="5" refreshedVersion="6" background="1" ${settings}>` +
+        `<connections xmlns="${MAIN}"><connection id="1" keepAlive="1" name="${attribute(name)}" type="5" refreshedVersion="6" ${settings}>` +
         `<dbPr connection="${attribute(connectionString(modelId))}" command="${attribute(command)}" commandType="${commandType}"/>` +
         `${commandType === COMMAND_CUBE ? `<olapPr rowDrillCount="1000"/>` : ""}</connection></connections>`
     );
@@ -169,7 +169,8 @@ export function linkedWorkbook(model: RegisteredModel, name: string, dax: string
                 type: "queryTable",
                 xml:
                     // A table is told to load when the workbook opens here; a PivotTable is told on its connection.
-                    `<queryTable xmlns="${MAIN}" name="ExternalData_1" refreshOnLoad="1" connectionId="1" autoFormatId="16" applyNumberFormats="0" applyBorderFormats="0" applyFontFormats="0" ` +
+                    // It refreshes in the foreground, as a table from Excel's own Power BI pane does, so that Excel waits for the rows.
+                    `<queryTable xmlns="${MAIN}" name="ExternalData_1" backgroundRefresh="0" refreshOnLoad="1" connectionId="1" autoFormatId="16" applyNumberFormats="0" applyBorderFormats="0" applyFontFormats="0" ` +
                     `applyPatternFormats="0" applyAlignmentFormats="0" applyWidthHeightFormats="0"><queryTableRefresh nextId="2"><queryTableFields count="1">` +
                     `<queryTableField id="1" name="${column}" tableColumnId="1"/></queryTableFields></queryTableRefresh></queryTable>`,
             },
@@ -198,7 +199,7 @@ export function pivotWorkbook(model: RegisteredModel): Uint8Array {
             },
             { path: "xl/worksheets/sheet1.xml", type: "worksheet", xml: `<worksheet xmlns="${MAIN}"><dimension ref="A1"/><sheetData/></worksheet>` },
             { path: "xl/styles.xml", type: "styles", xml: STYLES },
-            { path: "xl/connections.xml", type: "connections", xml: connectionsXml(model.name, model.modelId, CUBE, COMMAND_CUBE, `refreshOnLoad="1"`) },
+            { path: "xl/connections.xml", type: "connections", xml: connectionsXml(model.name, model.modelId, CUBE, COMMAND_CUBE, `background="1" refreshOnLoad="1"`) },
             {
                 path: "xl/pivotCache/pivotCacheDefinition1.xml",
                 type: "pivotCacheDefinition",

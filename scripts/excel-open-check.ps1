@@ -28,8 +28,9 @@ try {
         $command = [string]::Join("", @($connection.CommandText))
         if ($name -eq "linked") {
             $refreshOnOpen = $sheet.ListObjects.Count -eq 1 -and $sheet.ListObjects.Item(1).QueryTable.RefreshOnFileOpen
-            $ok = $sheet.ListObjects.Count -eq 1 -and $connection.CommandType -eq 4 -and $command -eq $expected -and $refreshOnOpen
-            Write-Output "linked: opened; tables=$($sheet.ListObjects.Count) commandType=$($connection.CommandType) queryUnchanged=$($command -eq $expected) refreshOnOpen=$refreshOnOpen"
+            $background = $sheet.ListObjects.Count -ne 1 -or $sheet.ListObjects.Item(1).QueryTable.BackgroundQuery
+            $ok = $sheet.ListObjects.Count -eq 1 -and $connection.CommandType -eq 4 -and $command -eq $expected -and $refreshOnOpen -and -not $background
+            Write-Output "linked: opened; tables=$($sheet.ListObjects.Count) commandType=$($connection.CommandType) queryUnchanged=$($command -eq $expected) refreshOnOpen=$refreshOnOpen backgroundRefresh=$background"
         } else {
             $ok = $sheet.PivotTables().Count -eq 1 -and $connection.CommandType -eq 1 -and $command -eq "Model" -and $connection.RefreshOnFileOpen
             Write-Output "pivot: opened; pivotTables=$($sheet.PivotTables().Count) commandType=$($connection.CommandType) command=$command refreshOnOpen=$($connection.RefreshOnFileOpen)"

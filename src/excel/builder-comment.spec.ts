@@ -15,13 +15,27 @@ const builder: BuilderState = {
 describe("builder comment", () => {
     it("round-trips builder state, including non-ASCII text", () => {
         const comment = encodeBuilderComment(builder);
-        expect(comment).toMatch(/^\/\/ explore\+: [A-Za-z0-9+/]+=*$/);
+        expect(comment).toMatch(/^\/\* explore\+: [A-Za-z0-9+/]+=* \*\/$/);
         expect(decodeBuilderComment(`${comment}\nEVALUATE 'Product'`)).toEqual({ dax: "EVALUATE 'Product'", builder, hadComment: true });
     });
 
     it("records a DAX-only query as none", () => {
-        expect(encodeBuilderComment(null)).toBe("// explore+: none");
-        expect(decodeBuilderComment("// explore+: none\nEVALUATE 'Product'")).toEqual({ dax: "EVALUATE 'Product'", builder: null, hadComment: true });
+        expect(encodeBuilderComment(null)).toBe("/* explore+: none */");
+        expect(decodeBuilderComment("/* explore+: none */\nEVALUATE 'Product'")).toEqual({ dax: "EVALUATE 'Product'", builder: null, hadComment: true });
+    });
+
+    it("is still a comment, and still read, once Excel has put the command on one line", () => {
+        // Excel's connection dialog writes a space for each half of a line break.
+        const flattened = `${encodeBuilderComment(builder)}  EVALUATE  SUMMARIZECOLUMNS (      'Product'[Category]  )`;
+        expect(decodeBuilderComment(flattened)).toEqual({ dax: "EVALUATE  SUMMARIZECOLUMNS (      'Product'[Category]  )", builder, hadComment: true });
+    });
+
+    it("reads the line comment that versions up to 0.2.0 wrote, on its own line or put on one line by Excel", () => {
+        const payload = encodeBuilderComment(builder).slice("/* explore+: ".length, -" */".length);
+        expect(decodeBuilderComment(`// explore+: ${payload}\nEVALUATE 'Product'`)).toEqual({ dax: "EVALUATE 'Product'", builder, hadComment: true });
+        expect(decodeBuilderComment("// explore+: none\r\nEVALUATE 'Product'")).toEqual({ dax: "EVALUATE 'Product'", builder: null, hadComment: true });
+        expect(decodeBuilderComment(`// explore+: ${payload}  EVALUATE  'Product'`)).toEqual({ dax: "EVALUATE  'Product'", builder, hadComment: true });
+        expect(decodeBuilderComment("// explore+: none  define  MEASURE Sales[M] = 1  EVALUATE  'Product'")).toMatchObject({ dax: "define  MEASURE Sales[M] = 1  EVALUATE  'Product'", hadComment: true });
     });
 
     it("returns the text unchanged when there is no comment", () => {
@@ -53,6 +67,7 @@ describe("builder comment", () => {
             "",
         ];
         for (const payload of payloads) {
+            expect(decodeBuilderComment(`/* explore+: ${payload} */\nEVALUATE 'Product'`)).toEqual({ dax: "EVALUATE 'Product'", builder: null, hadComment: true });
             expect(decodeBuilderComment(`// explore+: ${payload}\nEVALUATE 'Product'`)).toEqual({ dax: "EVALUATE 'Product'", builder: null, hadComment: true });
         }
     });
