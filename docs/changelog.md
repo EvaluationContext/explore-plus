@@ -16,9 +16,9 @@ These changes are on `main` and not yet in a numbered version.
 
 ### :material-microsoft-excel: Excel
 
-- :material-pencil-outline: **Edit a linked table's query in Excel.** Editing it from the table failed with a driver error. It now works. [Export](using/excel.md#export) · [Issue #12](https://github.com/EvaluationContext/explore-plus/issues/12).
+- :material-pencil-outline: **Edit a linked table's query in Excel.** Editing it from the table failed with a driver error. It now works. [Export](using/excel.md#export) · :octicons-issue-opened-16: [Issue #12](https://github.com/EvaluationContext/explore-plus/issues/12).
 - :material-refresh: **Linked tables refresh in the foreground.** Excel waits for the rows before it carries on.
-- :material-link-variant: **Linked tables show in Excel's Power BI pane.** A query of columns and model measures is listed there, and its fields can be changed in the pane. [Export](using/excel.md#export) · [Issue #14](https://github.com/EvaluationContext/explore-plus/issues/14).
+- :material-link-variant: **Linked tables show in Excel's Power BI pane.** A query of columns and model measures is listed there, and its fields can be changed in the pane. [Export](using/excel.md#export) · :octicons-issue-opened-16: [Issue #14](https://github.com/EvaluationContext/explore-plus/issues/14).
 
 ## 0.2.0 - December 2026
 
