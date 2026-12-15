@@ -19,5 +19,5 @@ const CHECK_DAX = `EVALUATE\nROW (\n\t"ok", IF ( 1 < 2 && 2 > 1, "a_x000d_b", "<
 mkdirSync(folder, { recursive: true });
 writeFileSync(join(folder, "linked.xlsx"), linkedWorkbook(model, "Excel check", CHECK_DAX, null));
 writeFileSync(join(folder, "pivot.xlsx"), pivotWorkbook(model));
-writeFileSync(join(folder, "expected-command.txt"), `// explore+: none\n${CHECK_DAX}`.replace(/\n/g, "\r\n"));
+writeFileSync(join(folder, "expected-command.txt"), `/* explore+: none */\n${CHECK_DAX}`.replace(/\n/g, "\r\n"));
 console.log(`Wrote linked.xlsx and pivot.xlsx to ${folder}`);

@@ -10,6 +10,15 @@ hide:
 
 Versions are numbered `<major>.<minor>.<patch>`. Explore+ is not published as a package: you [deploy it](get-started/index.md) from a clone of the [repository](https://github.com/EvaluationContext/explore-plus), so a version is a state of its `main` branch, and the number is the `version` in `package.json`.
 
+## Unreleased
+
+These changes are on `main` and not yet in a numbered version.
+
+### :material-microsoft-excel: Excel
+
+- :material-pencil-outline: **Edit a linked table's query in Excel.** Editing it from the table failed with a driver error. It now works. [Export](using/excel.md#export) · :octicons-issue-opened-16: [Issue #12](https://github.com/EvaluationContext/explore-plus/issues/12).
+- :material-refresh: **Linked tables refresh in the foreground.** Excel waits for the rows before it carries on.
+
 ## 0.2.0 - December 2026
 
 :fontawesome-brands-github: [Source on GitHub](https://github.com/EvaluationContext/explore-plus) · :material-rocket-launch-outline: [Install in Fabric](get-started/index.md)

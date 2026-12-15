@@ -54,6 +54,9 @@ describe("linkedWorkbook", () => {
         const files = parts(linkedWorkbook(model, "Bob's P&L: v2", DAX, null));
         expect(files["xl/tables/table1.xml"]).toContain('tableType="queryTable"');
         expect(files["xl/queryTables/queryTable1.xml"]).toContain('connectionId="1"');
+        // Loads when the workbook opens, in the foreground as a table from Excel's own Power BI pane does.
+        expect(files["xl/queryTables/queryTable1.xml"]).toContain('backgroundRefresh="0" refreshOnLoad="1"');
+        expect(files["xl/connections.xml"]).not.toContain("background=");
         // The sheet is named after the query, and the name's range quotes it as a formula has to.
         expect(files["xl/workbook.xml"]).toContain('<sheet name="Bob\'s P&amp;L  v2"');
         expect(files["xl/workbook.xml"]).toContain("<definedName name=\"ExternalData_1\" localSheetId=\"0\" hidden=\"1\">'Bob''s P&amp;L  v2'!$A$1:$A$2</definedName>");
