@@ -3,7 +3,7 @@ import { createStore, useStore, type StoreApi } from "zustand";
 import { columnValuesQuery, readColumnValues, searchesModel, VALUE_LIST_LIMIT, type ColumnValues } from "@/builder/column-values";
 import { defineAndExpandMeasure, defineDependentMeasures, defineMeasure, insertDefinitions } from "@/builder/define";
 import { columnDataType } from "@/builder/generate";
-import { isBuilderDax, parseBuilderDax } from "@/builder/parse";
+import { isBuilderDax, parseBuilderDax, readLimitedBuilderDax } from "@/builder/parse";
 import { EMPTY_BUILDER, sameItem, type BuilderFilter, type BuilderState, type OutputItem, type SortItem } from "@/builder/types";
 import { DEFAULT_LAYOUT, LAYOUT_SETTING_KEY, sanitizeLayout, setCollapsed, toggleView, type LayoutSettings } from "@/layout/layout-settings";
 import { MetadataCache } from "@/model/metadata-cache";
@@ -628,7 +628,11 @@ export function createAppStore(services: Pick<Services, "models" | "store">): Ap
                 // Whether the query attaches to the builder depends on the model's metadata, which a model just switched to has not loaded yet.
                 await get().loadMetadata();
                 if (get().selectedModelId !== modelId) return;
-                addTab(modelId, createTab(name, { content: contentFromDax(dax, builder, readyMetadata()) }));
+                const metadata = readyMetadata();
+                // A Linked table carries a builder query with its row limit in it. It opens as the query it was made from, with that limit.
+                const limited = metadata ? readLimitedBuilderDax(dax, metadata) : null;
+                const content = limited ? { ...contentFromDax(limited.dax, builder, metadata), rowLimit: limited.rowLimit } : contentFromDax(dax, builder, metadata);
+                addTab(modelId, createTab(name, { content }));
             },
         };
     });

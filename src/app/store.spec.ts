@@ -78,6 +78,10 @@ describe("app store", () => {
         expect(tab.name).toBe("From Excel");
         expect(tab.content.attached).toBe(true);
         expect(tab.content.builder).toEqual(ledgerByAccount);
+
+        // A Linked table's query has its row limit in it, and opens as the builder query with that limit.
+        await store.getState().openExternal("financePnl", "Limited", generateDax(ledgerByAccount, financeMetadata, 50), null);
+        expect(selectActiveTab(store.getState())!.content).toMatchObject({ dax, builder: ledgerByAccount, attached: true, rowLimit: 50 });
     });
 
     it("records a run and keeps the last result when the next run fails", async () => {

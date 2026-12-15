@@ -1,6 +1,7 @@
 import { useRef, type ChangeEvent } from "react";
 import { selectActiveTab, selectMetadata, selectSelectedModel, useApp, useAppStore, type AppStore, type Notice } from "@/app/store";
 import { hasQueryToRun } from "@/app/tab";
+import { limitBuilderDax } from "@/builder/parse";
 import { Icon, type IconName } from "@/layout/Icon";
 import { usePopup } from "@/layout/usePopup";
 import { canDownloadFiles, downloadFile, DOWNLOADS_UNAVAILABLE, safeFileName } from "./download";
@@ -139,7 +140,10 @@ export function ExcelRibbonButtons() {
             if (!tab || !model || !hasQueryToRun(tab.content)) return;
             // A detached query's builder state no longer describes its DAX, so it is not sent along.
             const builder = tab.content.attached ? tab.content.builder : null;
-            downloadFile(`${safeFileName(tab.name)}.xlsx`, linkedWorkbook(model, tab.name, tab.content.dax, builder), XLSX_TYPE);
+            // A builder query goes to Excel with its row limit applied by the model, as it runs here. Any other query goes as it is written.
+            const metadata = selectMetadata(state);
+            const limited = metadata ? limitBuilderDax(tab.content.dax, tab.content.rowLimit, metadata) : null;
+            downloadFile(`${safeFileName(tab.name)}.xlsx`, linkedWorkbook(model, tab.name, limited ?? tab.content.dax, builder), XLSX_TYPE);
             succeed();
         } else {
             if (!model) return;

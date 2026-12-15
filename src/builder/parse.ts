@@ -58,10 +58,30 @@ class Parser {
     }
 
     query(): BuilderState {
+        return this.read(false).state;
+    }
+
+    /** The query in the form `generateDax` writes with a row limit: the summary inside TOPN. */
+    limitedQuery(): { state: BuilderState; rowLimit: number } {
+        const { state, rowLimit } = this.read(true);
+        return { state, rowLimit: rowLimit ?? fail() };
+    }
+
+    private read(limited: boolean): { state: BuilderState; rowLimit: number | null } {
         const measures = this.at("DEFINE") ? this.define() : [];
-        // Query measures with nothing in the output are written as the DEFINE block alone.
-        if (measures.length > 0 && !this.peek()) return { items: [], filters: [], measures, sort: [] };
+        // Query measures with nothing in the output are written as the DEFINE block alone, which has nothing to limit.
+        if (measures.length > 0 && !this.peek()) return { state: { items: [], filters: [], measures, sort: [] }, rowLimit: null };
         this.keyword("EVALUATE");
+        let rowLimit: number | null = null;
+        if (limited) {
+            this.keyword("TOPN");
+            this.symbol("(");
+            const count = this.next();
+            if (count.kind !== "number" || !/^\d+$/.test(count.text)) fail();
+            rowLimit = Number(count.text);
+            if (!Number.isSafeInteger(rowLimit) || rowLimit < 1) fail();
+            this.symbol(",");
+        }
         this.keyword("SUMMARIZECOLUMNS");
         this.symbol("(");
 
@@ -77,6 +97,11 @@ class Parser {
             else columns.push({ kind: "column", ...this.column() });
         } while (this.acceptSymbol(","));
         this.symbol(")");
+        if (limited) {
+            // TOPN's own ordering repeats ORDER BY. It is not read here: the caller generates the query again and compares.
+            while (!this.isSymbol(")")) this.next();
+            this.symbol(")");
+        }
 
         let sort: SortItem[] = [];
         if (this.acceptKeyword("ORDER")) {
@@ -85,7 +110,7 @@ class Parser {
         }
         // Nothing may follow, and filters alone are not a query the builder generates.
         if (this.peek() || columns.length + measureItems.length === 0) fail();
-        return { items: [...columns, ...measureItems], filters, measures, sort };
+        return { state: { items: [...columns, ...measureItems], filters, measures, sort }, rowLimit };
     }
 
     private define(): QueryMeasure[] {
@@ -357,4 +382,20 @@ export function limitBuilderDax(text: string, rowLimit: number, metadata: ModelM
     const state = parseBuilderDax(text, metadata);
     if (state === null || normalizeDax(generateDax(state, metadata)) !== normalizeDax(text)) return null;
     return generateDax(state, metadata, rowLimit);
+}
+
+/**
+ * The other way round: the builder query and the row limit that `limitBuilderDax` made the text from.
+ * Null for anything else, so a query someone wrote around TOPN by hand is left as they wrote it.
+ */
+export function readLimitedBuilderDax(text: string, metadata: ModelMetadata): { dax: string; rowLimit: number } | null {
+    let read: { state: BuilderState; rowLimit: number };
+    try {
+        read = new Parser(text, metadata).limitedQuery();
+    } catch (error) {
+        if (error instanceof NotBuilderDax) return null;
+        throw error;
+    }
+    if (normalizeDax(generateDax(read.state, metadata, read.rowLimit)) !== normalizeDax(text)) return null;
+    return { dax: generateDax(read.state, metadata), rowLimit: read.rowLimit };
 }
