@@ -25,7 +25,7 @@ describe("builder comment", () => {
     });
 
     it("is still a comment, and still read, once Excel has put the command on one line", () => {
-        // Excel's connection dialog writes a space for each half of a line break.
+        // Edited from the table, Excel writes a space for each half of a line break.
         const flattened = `${encodeBuilderComment(builder)}  EVALUATE  SUMMARIZECOLUMNS (      'Product'[Category]  )`;
         expect(decodeBuilderComment(flattened)).toEqual({ dax: "EVALUATE  SUMMARIZECOLUMNS (      'Product'[Category]  )", builder, hadComment: true });
     });

@@ -2,7 +2,7 @@
 
 ## Why
 
-A Linked table's query cannot be changed in Excel. Excel's connection dialog puts the command on one line, with spaces where the line breaks were. The command starts with a line comment that carries the builder's state, so on one line the comment runs to the end of the command and the model is sent no query. Excel then says that the database driver does not include necessary capabilities, and the table keeps its old columns. Issue #12 reports it.
+A Linked table's query cannot be changed from its table in Excel. Edited there, Excel puts the command on one line, with spaces where the line breaks were. The command starts with a line comment that carries the builder's state, so on one line the comment runs to the end of the command and the model is sent no query. Excel then says that the database driver does not include necessary capabilities, and the table keeps its old columns. Issue #12 reports it.
 
 The same comparison, with a connected table made from Excel's own Power BI pane in the same workbook, showed that the Linked table refreshes in the background where the pane's table refreshes in the foreground.
 
