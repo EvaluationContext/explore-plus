@@ -75,7 +75,7 @@ The system SHALL let the viewer download the current result as an Excel workbook
 - **THEN** an `.xlsx` file is downloaded whose sheet holds the result with headers, and numeric columns can be summed in Excel
 
 ### Requirement: Query can be exported as a linked table
-The system SHALL let the viewer download a workbook holding a table bound to a connection to the selected model whose command is the query's DAX, so that Excel loads the result into the table when the workbook is opened and on refresh, under the Excel user's own identity. The workbook SHALL also carry the query's builder state, in a form that leaves the query able to run after it has been edited in Excel.
+The system SHALL let the viewer download a workbook holding a table bound to a connection to the selected model whose command is the query's DAX, so that Excel loads the result into the table when the workbook is opened and on refresh, under the Excel user's own identity. A query the builder wrote SHALL carry its row limit, applied by the model. The workbook SHALL also carry the query's builder state, in a form that leaves the query able to run after it has been edited in Excel.
 
 #### Scenario: Linked export
 - **WHEN** the viewer chooses the Linked export, opens the downloaded `.xlsx` in Excel, enables its content and signs in
@@ -89,9 +89,13 @@ The system SHALL let the viewer download a workbook holding a table bound to a c
 - **WHEN** the connection in the Linked or the PivotTable workbook is read
 - **THEN** it is property for property the connection Power BI's Analyze in Excel writes: the model named by its id alone, with the three sign-in details Excel needs for Power BI
 
+#### Scenario: A builder query stops at its row limit
+- **WHEN** the viewer exports a query the builder wrote, with a row limit of 50, as Linked
+- **THEN** the workbook's command has the model keep the first 50 rows in the query's own order, so the table in Excel holds what the results hold
+
 #### Scenario: Unsaved hand-written query
 - **WHEN** the viewer exports a DAX-only query as Linked
-- **THEN** the workbook carries the DAX and records that there is no builder state
+- **THEN** the workbook carries the DAX as it is written, with no row limit added, and records that there is no builder state
 
 #### Scenario: A query whose builder is out of date
 - **WHEN** the viewer exports a query that was detached from the builder by a hand edit
@@ -121,11 +125,23 @@ The system SHALL let the viewer download a workbook with an empty PivotTable con
 - **THEN** it opens it without repairing it and finds one PivotTable on a connection to the model's cube
 
 ### Requirement: A query can be opened from Excel
-The system SHALL let the viewer choose an Excel workbook or connection file and open the query it carries in a new tab, restoring the builder when the file carries builder state and opening as DAX only when it does not.
+The system SHALL let the viewer choose an Excel workbook or connection file and open the query it carries in a new tab, restoring the builder when the file carries builder state and opening as DAX only when it does not. A builder query that the file carries with a row limit applied SHALL open as the builder query, with that row limit.
 
 #### Scenario: File exported by the app
 - **WHEN** the viewer opens a file that was produced by the Linked export of a builder query
-- **THEN** a new tab opens with the same builder state and DAX, attached to the builder
+- **THEN** a new tab opens with the same builder state and DAX, attached to the builder, and with the row limit the query was exported with
+
+#### Scenario: A row limit changed in Excel
+- **WHEN** the Excel user has changed only the number of rows in a linked builder query
+- **THEN** the query opens attached to the builder with that number as its row limit
+
+#### Scenario: A limit the builder did not write
+- **WHEN** the file's query limits its rows in any form other than the one the Linked export writes
+- **THEN** it opens as a DAX-only query, as it is written
+
+#### Scenario: A hand-written query in the export's own form
+- **WHEN** the file's query was written by hand and is exactly a builder query inside the limit the Linked export writes
+- **THEN** it opens attached to the builder with that number as its row limit, as an exported builder query does, because the two cannot be told apart and return the same rows
 
 #### Scenario: File exported by an earlier version
 - **WHEN** the viewer opens a file whose builder state is in the line comment that versions up to 0.2.0 wrote, on its own line or put on one line with the query by Excel

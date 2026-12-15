@@ -23,6 +23,7 @@ tags:
 - Copy to clipboard and Static export what the grid shows: rows you filtered out are left out.
 - Numbers and dates arrive as numbers and dates, not text.
 - The Linked table workbook carries the builder's state in a comment on the query's first line, which is how the query can be opened again.
+- A Linked table of a query the builder wrote stops at the query's [row limit](results.md#row-limit), as the results do, and Excel does not say when it was reached. Raise the limit before you export to get more rows. A query written by hand is exported as it is written, with no limit.
 - A Linked table of a query with only columns and the model's own measures is listed in Excel's Power BI pane, on **In this workbook**, where its fields can be changed. A change made there replaces the query with the pane's own, so the builder's state is lost and the workbook then opens in Explore+ as a DAX-only query. A query with a filter, a sort or a query measure, or one written by hand, is not listed.
 - You can edit a linked query in Excel, from the table or in the connection's properties. Edited from the table, Excel puts the query on one line, so a `//` or `--` comment in a query you wrote by hand comments out everything after it. Use `/* */` comments in a query you mean to edit in Excel, or edit it in the connection's properties, which keep its line breaks.
 - The two connected workbooks hold no rows. When one opens, Excel asks you to enable editing and content, then to sign in. Until then the linked table shows one placeholder column.
@@ -34,7 +35,8 @@ Choose a workbook (`.xlsx`) or a connection file (`.odc`). The query it carries 
 
 | The file | What happens |
 |---|---|
-| Was exported as a Linked table from a builder query | The builder and the DAX are restored. |
+| Was exported as a Linked table from a builder query | The builder, the DAX and the row limit are restored. |
+| Holds a query written by hand in the form the Linked table writes: `#!dax TOPN` around a query the builder could have written | It opens as that builder query, with the number in `#!dax TOPN` as its row limit. The rows are the same. The file cannot say which of the two it was. |
 | Holds a DAX query with no builder state | It opens as a DAX-only query. |
 | Points at a model that is not registered with the app | Nothing opens. A message names the model. |
 | Holds no DAX query | Nothing opens. A message says so. |

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { generateDax } from "./generate";
-import { isBuilderDax, limitBuilderDax, parseBuilderDax } from "./parse";
+import { isBuilderDax, limitBuilderDax, parseBuilderDax, readLimitedBuilderDax } from "./parse";
 import { filterCases, golden, metadata, shapes, stateWithFilter } from "./spec-fixtures";
 import { tokenize } from "./tokenizer";
 
@@ -123,6 +123,33 @@ describe("limitBuilderDax", () => {
     it("rewrites a builder query, however it is laid out, and leaves hand-written DAX alone", () => {
         expect(limitBuilderDax(YEAR_AND_SALES, 50, metadata)).toBe(generateDax(parseBuilderDax(YEAR_AND_SALES, metadata)!, metadata, 50));
         expect(limitBuilderDax(`EVALUATE TOPN ( 5, 'Date' )`, 50, metadata)).toBeNull();
+    });
+});
+
+describe("readLimitedBuilderDax", () => {
+    it.each(shapes)("gives back the builder query and the limit for $name", ({ state }) => {
+        const dax = generateDax(state, metadata);
+        // The DEFINE block alone has nothing to limit, and is never exported.
+        if (state.items.length === 0) return;
+        const limited = generateDax(state, metadata, 250);
+        expect(readLimitedBuilderDax(limited, metadata)).toEqual({ dax, rowLimit: 250 });
+        // Excel puts a command it has edited on one line. A query measure's expression is the viewer's own text, which that can change.
+        if (state.measures.length === 0) expect(readLimitedBuilderDax(limited.replace(/\n/g, "  "), metadata)).toEqual({ dax, rowLimit: 250 });
+    });
+
+    it("leaves alone a query that is not the limited form of a builder query", () => {
+        const limited = generateDax(golden.state, metadata, 250);
+        for (const dax of [
+            golden.dax,
+            `EVALUATE TOPN ( 5, 'Date' )`,
+            `EVALUATE TOPN ( 0, SUMMARIZECOLUMNS ( 'Date'[Year] ) )`,
+            `EVALUATE TOPN ( 2.5, SUMMARIZECOLUMNS ( 'Date'[Year] ) )`,
+            // An ordering the builder would not have written for this query.
+            `EVALUATE TOPN ( 5, SUMMARIZECOLUMNS ( 'Date'[Year] ), 'Date'[Year], DESC )`,
+            `${limited} START AT 1`,
+        ]) {
+            expect(readLimitedBuilderDax(dax, metadata), dax).toBeNull();
+        }
     });
 });
 
