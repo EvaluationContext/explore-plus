@@ -56,6 +56,10 @@ The system SHALL let the viewer choose an Excel workbook or connection file and 
 - **WHEN** the file's query limits its rows in any form other than the one the Linked export writes
 - **THEN** it opens as a DAX-only query, as it is written
 
+#### Scenario: A hand-written query in the export's own form
+- **WHEN** the file's query was written by hand and is exactly a builder query inside the limit the Linked export writes
+- **THEN** it opens attached to the builder with that number as its row limit, as an exported builder query does, because the two cannot be told apart and return the same rows
+
 #### Scenario: File exported by an earlier version
 - **WHEN** the viewer opens a file whose builder state is in the line comment that versions up to 0.2.0 wrote, on its own line or put on one line with the query by Excel
 - **THEN** the builder state is read as it is from a file exported today

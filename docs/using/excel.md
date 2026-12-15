@@ -35,6 +35,7 @@ Choose a workbook (`.xlsx`) or a connection file (`.odc`). The query it carries 
 | The file | What happens |
 |---|---|
 | Was exported as a Linked table from a builder query | The builder, the DAX and the row limit are restored. |
+| Holds a query written by hand in the form the Linked table writes: `#!dax TOPN` around a query the builder could have written | It opens as that builder query, with the number in `#!dax TOPN` as its row limit. The rows are the same. The file cannot say which of the two it was. |
 | Holds a DAX query with no builder state | It opens as a DAX-only query. |
 | Points at a model that is not registered with the app | Nothing opens. A message names the model. |
 | Holds no DAX query | Nothing opens. A message says so. |
