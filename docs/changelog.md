@@ -16,8 +16,8 @@ These changes are on `main` and not yet in a numbered version.
 
 ### :material-microsoft-excel: Excel
 
-- :material-pencil-outline: **Edit a linked table's query in Excel.** Editing it from the table failed with a driver error. It now works. [Export](using/excel.md#export) · [Issue #12](https://github.com/EvaluationContext/explore-plus/issues/12).
-- :material-table-row-height: **Linked tables keep the row limit.** A builder query is exported with its row limit, so Excel fetches no more rows than the results show. [Export](using/excel.md#export) · [Issue #13](https://github.com/EvaluationContext/explore-plus/issues/13).
+- :material-pencil-outline: **Edit a linked table's query in Excel.** Editing it from the table failed with a driver error. It now works. [Export](using/excel.md#export) · :octicons-issue-opened-16: [Issue #12](https://github.com/EvaluationContext/explore-plus/issues/12).
+- :material-table-row-height: **Linked tables keep the row limit.** A builder query is exported with its row limit, so Excel fetches no more rows than the results show. [Export](using/excel.md#export) · :octicons-issue-opened-16: [Issue #13](https://github.com/EvaluationContext/explore-plus/issues/13).
 - :material-refresh: **Linked tables refresh in the foreground.** Excel waits for the rows before it carries on.
 
 ## 0.2.0 - December 2026
