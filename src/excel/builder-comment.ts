@@ -2,9 +2,10 @@
  * The comment that carries the builder's state in a linked query, so the query can be opened
  * in the app again with its builder. It is the first line of the command text Excel sends to the model.
  *
- * It is a block comment because Excel's connection dialog puts a command it edits on one line, with
+ * It is a block comment because Excel puts a command that is edited from the table on one line, with
  * spaces where the line breaks were. A line comment then comments out the query that follows it, and
  * Excel reports that the database driver lacks necessary capabilities (seen in Excel on 2026-12-15).
+ * A command edited in the connection's properties keeps its line breaks.
  */
 import { readBuilderState } from "@/builder/read-state";
 import type { BuilderState } from "@/builder/types";

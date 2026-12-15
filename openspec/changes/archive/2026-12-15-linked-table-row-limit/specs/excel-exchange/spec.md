@@ -34,7 +34,7 @@ The system SHALL let the viewer download a workbook holding a table bound to a c
 - **THEN** it holds the query's name, the id of the model, the DAX and the builder state, and no sign-in details and no rows of the result
 
 #### Scenario: A query edited in Excel
-- **WHEN** the Excel user changes a builder query in the connection's properties, where Excel puts the command on one line
+- **WHEN** the Excel user changes a builder query from the table, where Excel puts the command on one line
 - **THEN** the builder state is still a comment and nothing more, and the changed query runs
 
 #### Scenario: Refresh in the foreground
