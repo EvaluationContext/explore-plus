@@ -17,6 +17,7 @@ import { strToU8, zipSync } from "fflate";
 import type { BuilderState } from "@/builder/types";
 import type { RegisteredModel } from "@/model/types";
 import { encodeBuilderComment } from "./builder-comment";
+import type { PaneField } from "./power-bi-pane";
 import { safeSheetName } from "./sheet-name";
 
 /**
@@ -76,9 +77,13 @@ function content(text: string): string {
 
 interface Part {
     readonly path: string;
-    /** The content type's last word, e.g. `worksheet`. */
-    readonly type: string;
+    /** The content type's last word, e.g. `worksheet`, for a part of the spreadsheet itself. */
+    readonly type?: string;
+    /** The whole content type, for a part that is not the spreadsheet's own. A part with neither is plain XML. */
+    readonly contentType?: string;
     readonly xml: string;
+    /** The XML declaration, where it is not the spreadsheet's. */
+    readonly declaration?: string;
 }
 
 interface Relationship {
@@ -93,7 +98,9 @@ function relationships(entries: readonly Relationship[]): string {
 
 /** Zips the parts with the package's own files: the list of content types and the pointer to the workbook. */
 function pack(parts: readonly Part[], rels: Readonly<Record<string, readonly Relationship[]>>): Uint8Array {
-    const overrides = parts.map((part) => `<Override PartName="/${part.path}" ContentType="${CONTENT}.${part.type}+xml"/>`);
+    const overrides = parts
+        .filter((part) => part.type !== undefined || part.contentType !== undefined)
+        .map((part) => `<Override PartName="/${part.path}" ContentType="${part.contentType ?? `${CONTENT}.${part.type}+xml`}"/>`);
     const files: Record<string, Uint8Array> = {
         "[Content_Types].xml": strToU8(
             `${DECLARATION}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
@@ -102,7 +109,7 @@ function pack(parts: readonly Part[], rels: Readonly<Record<string, readonly Rel
         ),
         "_rels/.rels": strToU8(relationships([{ type: "officeDocument", target: "xl/workbook.xml" }])),
     };
-    for (const part of parts) files[part.path] = strToU8(DECLARATION + part.xml);
+    for (const part of parts) files[part.path] = strToU8((part.declaration ?? DECLARATION) + part.xml);
     for (const [path, entries] of Object.entries(rels)) files[path] = strToU8(relationships(entries));
     return zipSync(files);
 }
@@ -128,19 +135,62 @@ function connectionsXml(name: string, modelId: string, command: string, commandT
     );
 }
 
+const POWER_BI = "http://schemas.microsoft.com/office/powerbi";
+const CUSTOM_XML = "http://schemas.openxmlformats.org/officeDocument/2006/customXml";
+const REVISION = "http://schemas.microsoft.com/office/spreadsheetml/2014/revision";
+
+const guid = () => crypto.randomUUID();
+const bracedGuid = () => `{${guid().toUpperCase()}}`;
+
+/**
+ * The two custom parts Excel's Power BI pane writes for a workbook with a connected table of its own:
+ * the list of connected models, which only names the workbook, and the table itself, with its model,
+ * its fields and the query it last ran. Each is plain XML with a part beside it naming its schema.
+ * They are as the pane wrote them in one workbook (2026-12-15); the format is not documented.
+ */
+function paneParts(model: RegisteredModel, tableUid: string, fields: readonly PaneField[], command: string): Part[] {
+    const rehydration = JSON.stringify({ version: 1, dataSummarizationType: "Summarized", selectedFields: fields, filters: [], lastSuccessfulDax: command });
+    const items = [
+        { schema: `${POWER_BI}/connected-datasets`, xml: `<ConnectedDatasets xmlns="${POWER_BI}/connected-datasets" workbookGuid="${guid()}" schemaVersion="1"/>` },
+        {
+            schema: `${POWER_BI}/live-tables`,
+            xml:
+                `<LiveTables xmlns="${POWER_BI}/live-tables" schemaVersion="1"><LiveTable modelGuid="${attribute(model.modelId)}" modelDisplayName="${attribute(model.name)}" ` +
+                `tableId="${tableUid}" source="ExcelAddIn"><RehydrationParameters>${content(rehydration)}</RehydrationParameters></LiveTable></LiveTables>`,
+        },
+    ];
+    return items.flatMap(({ schema, xml }, index): Part[] => [
+        { path: `customXml/item${index + 1}.xml`, declaration: "", xml },
+        {
+            path: `customXml/itemProps${index + 1}.xml`,
+            contentType: "application/vnd.openxmlformats-officedocument.customXmlProperties+xml",
+            declaration: `<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n`,
+            xml: `<ds:datastoreItem ds:itemID="${bracedGuid()}" xmlns:ds="${CUSTOM_XML}"><ds:schemaRefs><ds:schemaRef ds:uri="${schema}"/></ds:schemaRefs></ds:datastoreItem>`,
+        },
+    ]);
+}
+
 /**
  * A workbook whose one sheet holds a table that runs `dax` against the model when it is refreshed,
  * as the person using Excel. It holds no rows: Excel loads them when the workbook is opened.
+ *
+ * With `pane`, the query's fields as Excel's Power BI pane describes them, the workbook also carries
+ * what the pane keeps for a connected table of its own, and the table an id for the pane to know it by.
  */
-export function linkedWorkbook(model: RegisteredModel, name: string, dax: string, builder: BuilderState | null): Uint8Array {
+export function linkedWorkbook(model: RegisteredModel, name: string, dax: string, builder: BuilderState | null, pane: readonly PaneField[] | null = null): Uint8Array {
     // Excel shows and stores a command with Windows line breaks.
     const command = `${encodeBuilderComment(builder)}\n${dax}`.replace(/\r\n?|\n/g, "\r\n");
     const column = attribute(PLACEHOLDER_COLUMN);
     const sheetName = safeSheetName(name, "Query");
     // Excel refuses a workbook whose query table has no hidden name over its range.
     const range = content(`'${sheetName.replace(/'/g, "''")}'!$A$1:$A$2`);
+    const tableUid = pane ? bracedGuid() : "";
+    // The id is in a namespace of a later Excel, so it is marked as one an older reader may ignore, as Excel marks it.
+    const tableId = pane ? ` xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="xr" xmlns:xr="${REVISION}" xr:uid="${tableUid}"` : "";
+    const custom = pane ? paneParts(model, tableUid, pane, command) : [];
     return pack(
         [
+            ...custom,
             {
                 path: "xl/workbook.xml",
                 type: "sheet.main",
@@ -160,7 +210,7 @@ export function linkedWorkbook(model: RegisteredModel, name: string, dax: string
                 path: "xl/tables/table1.xml",
                 type: "table",
                 xml:
-                    `<table xmlns="${MAIN}" id="1" name="Query" displayName="Query" ref="A1:A2" tableType="queryTable" totalsRowShown="0"><autoFilter ref="A1:A2"/>` +
+                    `<table xmlns="${MAIN}"${tableId} id="1" name="Query" displayName="Query" ref="A1:A2" tableType="queryTable" totalsRowShown="0"><autoFilter ref="A1:A2"/>` +
                     `<tableColumns count="1"><tableColumn id="1" uniqueName="1" name="${column}" queryTableFieldId="1"/></tableColumns>` +
                     `<tableStyleInfo name="TableStyleMedium2" showFirstColumn="0" showLastColumn="0" showRowStripes="1" showColumnStripes="0"/></table>`,
             },
@@ -181,9 +231,11 @@ export function linkedWorkbook(model: RegisteredModel, name: string, dax: string
                 { type: "styles", target: "styles.xml" },
                 { type: "sharedStrings", target: "sharedStrings.xml" },
                 { type: "connections", target: "connections.xml" },
+                ...(pane ? [1, 2].map((item) => ({ type: "customXml", target: `../customXml/item${item}.xml` })) : []),
             ],
             "xl/worksheets/_rels/sheet1.xml.rels": [{ type: "table", target: "../tables/table1.xml" }],
             "xl/tables/_rels/table1.xml.rels": [{ type: "queryTable", target: "../queryTables/queryTable1.xml" }],
+            ...(pane ? Object.fromEntries([1, 2].map((item) => [`customXml/_rels/item${item}.xml.rels`, [{ type: "customXmlProps", target: `itemProps${item}.xml` }]])) : {}),
         },
     );
 }

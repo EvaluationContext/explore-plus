@@ -197,6 +197,22 @@ test("Linked table downloads a workbook carrying the model and the query, which 
     await expect(page.getByTestId("builder-notice")).toHaveAttribute("data-state", "attached");
 });
 
+test("Linked table describes a query of columns and model measures to Excel's Power BI pane, and no other query", async ({ page }) => {
+    const paneParts = (workbook: Buffer) => Object.keys(unzipSync(new Uint8Array(workbook))).filter((path) => path.startsWith("customXml/item"));
+    await openApp(page);
+
+    await setDax(page, "EVALUATE\nSUMMARIZECOLUMNS (\n    'Product'[Category],\n    \"Total Sales\", [Total Sales]\n)");
+    const simple = await bytesOf(await exportFile(page, "linked"));
+    expect(paneParts(simple).sort()).toEqual(["customXml/item1.xml", "customXml/item2.xml", "customXml/itemProps1.xml", "customXml/itemProps2.xml"]);
+    const liveTable = strFromU8(unzipSync(new Uint8Array(simple))["customXml/item2.xml"]);
+    expect(liveTable).toContain(`modelGuid="${RETAIL_MODEL_ID}"`);
+    expect(liveTable).toContain('"selectedFields":[{"EntityName":"Product","PropertyName":"Category","Aggregate":"None"},{"EntityName":"Sales","PropertyName":"Total Sales","Aggregate":"None","HideTotal":false}]');
+
+    // A filter, a sort and query measures: the pane would drop them, so it is told nothing.
+    await setDax(page, RECORDED_QUERY);
+    expect(paneParts(await bytesOf(await exportFile(page, "linked")))).toEqual([]);
+});
+
 test("a file for another model switches to that model and still opens attached to the builder", async ({ page }) => {
     // Written on Retail Sales, where the builder cannot represent it, then pointed at Finance P&L, where it can.
     const financeQuery = "EVALUATE\nSUMMARIZECOLUMNS (\n    'Account'[Account Group]\n)";

@@ -63,6 +63,48 @@ describe("linkedWorkbook", () => {
     });
 });
 
+describe("linkedWorkbook for Excel's Power BI pane", () => {
+    const fields = [
+        { EntityName: "Product", PropertyName: "Category", Aggregate: "None" },
+        { EntityName: "Sales", PropertyName: "Total <Sales> & Co", Aggregate: "None", HideTotal: false },
+    ] as const;
+    const GUID = "[0-9A-Fa-f]{8}(?:-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}";
+
+    it("carries the two parts the pane writes, each with its schema, and ties the table to them by its id", () => {
+        const workbook = linkedWorkbook(model, "By category", DAX, builder, fields);
+        const files = parts(workbook);
+
+        const tableUid = new RegExp(`<table [^>]*mc:Ignorable="xr"[^>]* xr:uid="(\\{${GUID}\\})"`).exec(files["xl/tables/table1.xml"])?.[1];
+        expect(tableUid).toBeDefined();
+
+        expect(files["customXml/item1.xml"]).toMatch(new RegExp(`^<ConnectedDatasets xmlns="http://schemas.microsoft.com/office/powerbi/connected-datasets" workbookGuid="${GUID}" schemaVersion="1"/>$`));
+        const liveTable = new DOMParser().parseFromString(files["customXml/item2.xml"], "application/xml").getElementsByTagName("LiveTable")[0];
+        expect(liveTable.getAttribute("modelGuid")).toBe(model.modelId);
+        expect(liveTable.getAttribute("modelDisplayName")).toBe(model.name);
+        expect(liveTable.getAttribute("tableId")).toBe(tableUid);
+        // The fields as given, and the command the connection holds.
+        const command = connection(workbook).getAttribute("command")!.replace(/_x000d__x000a_/g, "\r\n").replace(/_x0009_/g, "\t").replace(/_x005F_/g, "_");
+        expect(JSON.parse(liveTable.textContent ?? "")).toEqual({ version: 1, dataSummarizationType: "Summarized", selectedFields: fields, filters: [], lastSuccessfulDax: command });
+
+        expect(files["customXml/itemProps1.xml"]).toContain('<ds:schemaRef ds:uri="http://schemas.microsoft.com/office/powerbi/connected-datasets"/>');
+        expect(files["customXml/itemProps2.xml"]).toContain('<ds:schemaRef ds:uri="http://schemas.microsoft.com/office/powerbi/live-tables"/>');
+        expect(files["[Content_Types].xml"]).toContain('<Override PartName="/customXml/itemProps2.xml" ContentType="application/vnd.openxmlformats-officedocument.customXmlProperties+xml"/>');
+        expect(files["[Content_Types].xml"]).not.toContain('PartName="/customXml/item2.xml"');
+        expect(files["xl/_rels/workbook.xml.rels"]).toContain('relationships/customXml" Target="../customXml/item2.xml"');
+        expect(files["customXml/_rels/item2.xml.rels"]).toContain('relationships/customXmlProps" Target="itemProps2.xml"');
+
+        // The query still opens in the app as it did.
+        expect(openFromXlsx(workbook, fixtureModels)).toEqual({ status: "ok", model, dax: DAX, builder });
+    });
+
+    it("carries none of them for a query the pane is not told about", () => {
+        const files = parts(linkedWorkbook(model, "By category", DAX, builder));
+        expect(Object.keys(files).filter((path) => path.startsWith("customXml/"))).toEqual([]);
+        expect(files["xl/tables/table1.xml"]).not.toContain("xr:uid");
+        expect(files["xl/_rels/workbook.xml.rels"]).not.toContain("customXml");
+    });
+});
+
 describe("pivotWorkbook", () => {
     it("connects to the model's cube as Analyze in Excel does, with no query", () => {
         const workbook = pivotWorkbook(model);
@@ -77,7 +119,8 @@ describe("pivotWorkbook", () => {
 describe("both workbooks", () => {
     it("are well-formed XML in every part, whatever the names hold", () => {
         const awkward = { ...model, name: `Finance <P&L> "2026"` };
-        for (const workbook of [linkedWorkbook(awkward, `P&L <draft> "v2"`, DAX, builder), pivotWorkbook(awkward)]) {
+        const fields = [{ EntityName: `P&L "<draft>"`, PropertyName: "Budget <£>", Aggregate: "None" }] as const;
+        for (const workbook of [linkedWorkbook(awkward, `P&L <draft> "v2"`, DAX, builder), linkedWorkbook(awkward, `P&L <draft> "v2"`, DAX, builder, fields), pivotWorkbook(awkward)]) {
             for (const [path, text] of Object.entries(parts(workbook))) {
                 const parsed = new DOMParser().parseFromString(text, "application/xml");
                 expect(parsed.querySelector("parsererror"), path).toBeNull();

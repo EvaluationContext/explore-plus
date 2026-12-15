@@ -7,6 +7,7 @@ import { canDownloadFiles, downloadFile, DOWNLOADS_UNAVAILABLE, safeFileName } f
 import { buildExportData, copiedMessage, exportClipboardText } from "./export-data";
 import { linkedWorkbook, pivotWorkbook } from "./connected-workbook";
 import { MAX_OPEN_FILE_BYTES, openFromFile } from "./open-from-excel";
+import { paneFields } from "./power-bi-pane";
 import "./excel.css";
 
 type ExportKind = "copy" | "static" | "linked" | "pivot";
@@ -139,7 +140,9 @@ export function ExcelRibbonButtons() {
             if (!tab || !model || !hasQueryToRun(tab.content)) return;
             // A detached query's builder state no longer describes its DAX, so it is not sent along.
             const builder = tab.content.attached ? tab.content.builder : null;
-            downloadFile(`${safeFileName(tab.name)}.xlsx`, linkedWorkbook(model, tab.name, tab.content.dax, builder), XLSX_TYPE);
+            // A query of columns and the model's own measures is also described to Excel's Power BI pane.
+            const pane = paneFields(builder, selectMetadata(state));
+            downloadFile(`${safeFileName(tab.name)}.xlsx`, linkedWorkbook(model, tab.name, tab.content.dax, builder, pane), XLSX_TYPE);
             succeed();
         } else {
             if (!model) return;
