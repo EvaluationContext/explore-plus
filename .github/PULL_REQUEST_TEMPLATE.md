@@ -2,6 +2,10 @@
 
 <!-- What this changes, and the problem or idea behind it. Link the issue if there is one. -->
 
+## Verification
+
+<!-- What you ran or clicked through, and what you saw. "Tests pass" alone is not enough. Add before and after pictures if the screen changed. -->
+
 ## Checks
 
 - [ ] `npm run lint`, `npm test` and `npm run e2e` pass

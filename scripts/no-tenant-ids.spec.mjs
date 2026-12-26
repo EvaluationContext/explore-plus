@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { parse } from "yaml";
 
 // The repository is public, so a workspace, model, tenant or app id must never be committed.
 // Every GUID in a file git tracks, or would add, has to be made up or one of these published constants.
@@ -54,4 +55,11 @@ describe("ids in the repository", () => {
         expect(tenantIds("a.txt", "aaaaaaaa-0001-4000-8000-000000000001 11111111-1111-4111-8111-111111111111")).toEqual([]);
         expect(tenantIds("a.txt", [...PUBLISHED.keys()].join(" ").toUpperCase())).toEqual([]);
     });
+});
+
+// A deployment writes its connectors into its own copy of rayfin.yml, so this reads what is staged or
+// committed and not the file on disk. Their names come from real semantic models, and the repository is public.
+it("ships with no connector", () => {
+    const staged = execFileSync("git", ["show", ":rayfin/rayfin.yml"], { cwd: root, encoding: "utf8" });
+    expect(parse(staged).connectors, "Keep a deployment's connectors out of the commit: git restore --staged rayfin/rayfin.yml").toEqual([]);
 });
