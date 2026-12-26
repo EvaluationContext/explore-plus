@@ -10,6 +10,14 @@ hide:
 
 Versions are numbered `<major>.<minor>.<patch>`. Explore+ is not published as a package: you [deploy it](get-started/index.md) from a clone of the [repository](https://github.com/EvaluationContext/explore-plus), so a version is a state of its `main` branch, and the number is the `version` in `package.json`.
 
+## Unreleased
+
+These changes are on `main` and not yet in a numbered version.
+
+### :material-download-outline: Installing
+
+- :material-shield-check-outline: **The Rayfin CLI's `tar` package is moved to a fixed version.** The CLI only uses it to unpack project templates, and it is not in the app. The CLI's other packages are left as Rayfin ships them. [Clone and Install](get-started/index.md#clone-and-install).
+
 ## 0.3.0 - December 2026
 
 :fontawesome-brands-github: [Source on GitHub](https://github.com/EvaluationContext/explore-plus) · :material-rocket-launch-outline: [Install in Fabric](get-started/index.md)
