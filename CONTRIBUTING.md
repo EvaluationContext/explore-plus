@@ -50,6 +50,24 @@ npm run docs:build
 
 [Contributing](https://evaluationcontext.com/explore-plus/contributing/) on the site has the layout of the code and how the site is built.
 
+## Releasing
+
+Only the maintainer releases. A version is a tagged commit on `main`, and every merge to `main` already publishes the site and the demo, so the demo is where a version is tried first.
+
+1. Open a pull request named `Release <version>`. It sets the version in `package.json` and `package-lock.json`, and turns the changelog's newest entry into that version. Head the entry `## [<version>](https://github.com/EvaluationContext/explore-plus/releases/tag/<version>) - <month> <year>`: the release is published right after the merge.
+2. Merge it, and wait for `ci` and `docs` to pass on `main`.
+3. Try the [demo](https://evaluationcontext.com/explore-plus/try-it/): build a query, run it and export it. For a change that fixture mode cannot show, deploy the commit to a test workspace and check it there.
+4. Tag that same commit and push the tag:
+
+   ```bash
+   git tag <version> <commit>
+   git push origin <version>
+   ```
+
+[release.yml](.github/workflows/release.yml) then publishes the GitHub release, with the changelog entry as its notes. It publishes nothing if the commit is not on `main`, `ci` has not passed on it, or the tag is not the version in `package.json`.
+
+If a version turns out to be bad, fix it with a new patch version. Do not move a tag or reuse a number. Until the fix is out, people can deploy the tag before it.
+
 ## Licence
 
 Explore+ is under the [MIT licence](LICENSE). By opening a pull request you agree that your contribution is too.
