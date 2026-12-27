@@ -32,7 +32,7 @@
 
 5. **Explore+ has its own mark and palette.** The palette comes from the app's own colours. No Microsoft, Power BI or Fabric logos.
 
-6. **Files that reuse MIT-licensed work keep its copyright line.** Three files (the site-wide stylesheet, the home page stylesheet and the base template override) reuse parts of an MIT-licensed site by the same author, copyright Zure. Each keeps a one-line copyright and licence notice, which the licence requires.
+6. **Files that reuse MIT-licensed work keep its copyright line.** The licence requires it.
 
 7. **Long material leaves the site, not the repository.** The feasibility research stays in `docs/` for contributors and is excluded from the build, with a short reference page on limits in its place.
 

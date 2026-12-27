@@ -3,8 +3,6 @@
    come from the app's own --xp-brand in src/styles/tokens.css.
    Layout, sidebars, admonitions and code blocks stay the theme's own.
 
-   Portions copyright (c) 2026 Zure, used under the MIT licence.
-
    The palette sets link colours per primary colour, on the same two
    attributes used here; this file loads after it, so these win. */
 

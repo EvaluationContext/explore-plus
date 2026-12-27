@@ -2,8 +2,7 @@
    docs pages are untouched. Text, background and fonts are the theme's own
    variables, so the palette toggle switches this page with the rest.
 
-   Portions copyright (c) 2026 Zure, used under the MIT licence. The colours are
-   Explore+'s own, from src/styles/tokens.css: the brand green, the first two
+   The colours are Explore+'s own, from src/styles/tokens.css: the brand green, the first two
    chart colours and the warning orange of the "Query override" badge. */
 
 .xh {

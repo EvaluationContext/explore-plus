@@ -55,4 +55,4 @@ npm run dev
 
 [MIT](LICENSE).
 
-A few files come from other MIT-licensed work and keep their own copyright lines: the sign-in and Rayfin client wiring from Microsoft's Rayfin data app template, and parts of the documentation site's templates and stylesheets, copyright Zure.
+The sign-in and Rayfin client wiring comes from Microsoft's Rayfin data app template, also under the MIT licence, and keeps Microsoft's copyright lines.
