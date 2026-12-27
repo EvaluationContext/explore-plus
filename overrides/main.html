@@ -1,26 +1,23 @@
-{#-
-  Portions copyright (c) 2026 Zure, used under the MIT licence.
--#}
 {% extends "base.html" %}
 
-{#- Link previews (LinkedIn, Slack, X). extra.og_image is an absolute URL. -#}
+{#-
+  What a chat or social app shows when someone pastes a link to the site.
+  X reads the og: values too, so the card's size is the only tag it needs of its own.
+-#}
 {% block extrahead %}
-  {{ super() }}
-  {% set meta = page.meta if page and page.meta else {} %}
-  {% set og_title = (page.title ~ " - " ~ config.site_name) if page and page.title and page.canonical_url != config.site_url else config.site_name %}
-  {% set og_desc = meta.description | default(config.site_description, true) %}
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="{{ page.canonical_url }}" />
-  <meta property="og:title" content="{{ og_title }}" />
-  <meta property="og:description" content="{{ og_desc }}" />
-  <meta property="og:site_name" content="{{ config.site_name }}" />
-  {% if config.extra.og_image %}
-  <meta property="og:image" content="{{ config.extra.og_image }}" />
-  {% endif %}
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{{ og_title }}" />
-  <meta name="twitter:description" content="{{ og_desc }}" />
-  {% if config.extra.og_image %}
-  <meta name="twitter:image" content="{{ config.extra.og_image }}" />
-  {% endif %}
+{{ super() }}
+{% set is_home = not page or not page.title or page.canonical_url == config.site_url %}
+{% set summary = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
+{% set preview = {
+  "type": "website",
+  "site_name": config.site_name,
+  "title": config.site_name if is_home else page.title ~ " - " ~ config.site_name,
+  "description": summary,
+  "url": page.canonical_url if page else config.site_url,
+  "image": config.extra.og_image,
+} %}
+{% for key, value in preview | items %}
+<meta property="og:{{ key }}" content="{{ value }}">
+{% endfor %}
+<meta name="twitter:card" content="summary_large_image">
 {% endblock %}
