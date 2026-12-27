@@ -10,11 +10,11 @@ hide:
 
 Versions are numbered `<major>.<minor>.<patch>`. Explore+ is not published as a package: you [deploy it](get-started/index.md) from a clone of the [repository](https://github.com/EvaluationContext/explore-plus), so a version is a state of its `main` branch, and the number is the `version` in `package.json`.
 
-## 0.3.0 - December 2026
+## [0.3.0](https://github.com/EvaluationContext/explore-plus/releases/tag/0.3.0) - December 2026
 
 :fontawesome-brands-github: [Source on GitHub](https://github.com/EvaluationContext/explore-plus) · :material-rocket-launch-outline: [Install in Fabric](get-started/index.md)
 
-This version is about the Linked table export. Its query can be edited in Excel and keeps the row limit, and Excel's Power BI pane lists the table. It is tagged [`0.3.0`](https://github.com/EvaluationContext/explore-plus/tree/0.3.0) in the repository, and has not been published as a GitHub release.
+This version is about the Linked table export. Its query can be edited in Excel and keeps the row limit, and Excel's Power BI pane lists the table.
 
 ### :material-microsoft-excel: Excel
 
