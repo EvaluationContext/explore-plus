@@ -1,6 +1,6 @@
 # Explore+
 
-[![Docs](https://img.shields.io/badge/docs-evaluationcontext.com-teal)](https://evaluationcontext.com/explore-plus/) [![Try it](https://img.shields.io/badge/try%20it-in%20your%20browser-teal)](https://evaluationcontext.com/explore-plus/try-it/) [![Fabric App](https://img.shields.io/badge/Fabric%20App-Rayfin%20SDK-blue)](https://learn.microsoft.com/en-us/fabric/apps/overview) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/github/v/release/EvaluationContext/explore-plus?label=version&color=teal)](https://github.com/EvaluationContext/explore-plus/releases/latest) [![Docs](https://img.shields.io/badge/docs-evaluationcontext.com-teal)](https://evaluationcontext.com/explore-plus/) [![Try it](https://img.shields.io/badge/try%20it-in%20your%20browser-teal)](https://evaluationcontext.com/explore-plus/try-it/) [![Fabric App](https://img.shields.io/badge/Fabric%20App-Rayfin%20SDK-blue)](https://learn.microsoft.com/en-us/fabric/apps/overview) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
 ![Explore+: explore your model in Fabric, take it to Excel. A DAX query above the same result as an Excel table](docs/assets/images/social-card.png)
 
